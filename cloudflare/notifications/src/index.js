@@ -7,7 +7,33 @@ const JSON_HEADERS = {
 const SYNC_CHUNK_LIMIT = 20;
 
 function json(data, status = 200, extra = {}) {
-  return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extra } });
+  const cacheControl = status >= 400 ? "no-store" : JSON_HEADERS["cache-control"];
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { ...JSON_HEADERS, "cache-control": cacheControl, ...extra }
+  });
+}
+
+function constantTimeEqual(left, right) {
+  const a = new TextEncoder().encode(String(left || ""));
+  const b = new TextEncoder().encode(String(right || ""));
+  let difference = a.length ^ b.length;
+  const length = Math.max(a.length, b.length);
+  for (let index = 0; index < length; index++) {
+    difference |= (a[index] || 0) ^ (b[index] || 0);
+  }
+  return difference === 0;
+}
+
+function isSafeHttpUrl(value) {
+  if (typeof value !== "string" || value.length > 2048) return false;
+  try {
+    const parsed = new URL(value);
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+      !parsed.username && !parsed.password;
+  } catch (_error) {
+    return false;
+  }
 }
 
 function rowToNotification(row) {
@@ -54,10 +80,21 @@ function upsertStatement(db, item, now) {
 
 async function syncPayload(request, env) {
   const expected = env.SYNC_SECRET;
-  if (!expected) return json({ error: "SYNC_SECRET is not configured" }, 503);
-  if ((request.headers.get("authorization") || "") !== "Bearer " + expected) return json({ error: "Unauthorized" }, 401);
+  if (!expected) return json({ error: "SYNC_SECRET is not configured" }, 503, { "cache-control": "no-store" });
+  const supplied = request.headers.get("authorization") || "";
+  if (!constantTimeEqual(supplied, "Bearer " + expected)) {
+    return json({ error: "Unauthorized" }, 401, { "cache-control": "no-store" });
+  }
 
-  const body = await request.json();
+  let body;
+  try {
+    body = await request.json();
+  } catch (_error) {
+    return json({ error: "Malformed JSON body" }, 400, { "cache-control": "no-store" });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "JSON body must be an object" }, 400, { "cache-control": "no-store" });
+  }
   const items = Array.isArray(body.items) ? body.items : [];
   const archiveIds = Array.isArray(body.archiveIds) ? body.archiveIds : [];
   const pruneIds = Array.isArray(body.pruneIds) ? body.pruneIds : [];
@@ -65,8 +102,19 @@ async function syncPayload(request, env) {
     return json({ error: "Sync accepts at most " + SYNC_CHUNK_LIMIT + " items, archive IDs, and prune IDs per request." }, 413);
   }
 
+  for (const item of items) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      return json({ error: "Each notification must be an object" }, 400, { "cache-control": "no-store" });
+    }
+    for (const field of ["url", "sourceUrl"]) {
+      if (item[field] && !isSafeHttpUrl(String(item[field]))) {
+        return json({ error: "Notification URLs must use HTTP or HTTPS without embedded credentials" }, 400, { "cache-control": "no-store" });
+      }
+    }
+  }
+
   const now = new Date().toISOString();
-  const statements = items.map(item => upsertStatement(env.DB, item || {}, now));
+  const statements = items.map(item => upsertStatement(env.DB, item, now));
   for (const id of archiveIds) {
     statements.push(
       env.DB.prepare("UPDATE notifications SET archived_at=COALESCE(archived_at,?), archive_reason=COALESCE(archive_reason,'exam-date-passed'), status='archived', updated_at=? WHERE id=?")
@@ -79,7 +127,7 @@ async function syncPayload(request, env) {
   if (!statements.length) return json({ ok: true, synced: 0, archived: 0, deleted: 0 });
 
   await env.DB.batch(statements);
-  return json({ ok: true, synced: items.length, archived: archiveIds.length, deleted: pruneIds.length, chunkLimit: SYNC_CHUNK_LIMIT });
+  return json({ ok: true, synced: items.length, archived: archiveIds.length, deleted: pruneIds.length, chunkLimit: SYNC_CHUNK_LIMIT }, 200, { "cache-control": "no-store" });
 }
 
 export default {
