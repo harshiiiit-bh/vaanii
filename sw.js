@@ -61,7 +61,7 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(request);
+    const cached = await cache.match(request, { ignoreSearch: true });
     try {
       const response = await fetch(request);
       const control = (response.headers.get('cache-control') || '').toLowerCase();
