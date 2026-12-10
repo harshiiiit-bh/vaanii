@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 112" role="img" aria-labelledby="title desc">
+<title id="title">VAANI AIR FORCE service progress badge</title>
+<desc id="desc">Decorative VAANI AIR FORCE progress marker. This is not an official military insignia.</desc>
+<defs><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fc5e8"/><stop offset="1" stop-color="#8c672d"/></linearGradient></defs>
+<rect x="3" y="3" width="174" height="106" rx="15" fill="#17334c" stroke="url(#accent)" stroke-width="4"/>
+<path d="M15 18h150M15 94h150" stroke="#8fc5e8" stroke-opacity=".5" stroke-width="1"/>
+<circle cx="90" cy="56" r="22" fill="none" stroke="url(#accent)" stroke-width="3"/>
+<path d="M90 38l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#8fc5e8" opacity=".95"/>
+<text x="90" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#8fc5e8">AIR FORCE</text>
+<text x="90" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.8" fill="#f5f1e7">SERVICE RECORD</text>
+</svg>
