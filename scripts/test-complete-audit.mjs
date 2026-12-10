@@ -142,6 +142,13 @@ async function runAuditTests() {
       assert.equal(fs.existsSync(path.join(ROOT, 'assets', 'officer-vaani.svg')), true, 'assets/officer-vaani.svg must exist');
       assert.equal(fs.existsSync(path.join(ROOT, 'assets', 'vaani-icon.svg')), true, 'assets/vaani-icon.svg must exist');
       assert.equal(fs.existsSync(path.join(ROOT, 'assets', 'vaani-emblem-favicon.png')), true, 'assets/vaani-emblem-favicon.png must exist');
+      const rankAssets = ['army.svg', 'navy.svg', 'airforce.svg'];
+      for (const asset of rankAssets) {
+        assert.equal(fs.existsSync(path.join(ROOT, 'assets', 'ranks', asset)), true, 'assets/ranks/' + asset + ' must exist');
+      }
+      const serverSource = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
+      assert.doesNotMatch(serverSource, /assets\\/ranks\\/(?:army|navy|airforce)-[^']+\\.svg/,
+        'Rank progression must not reference missing per-level badge files');
     });
 
     // 4. Deep-Link Router (?v=...&id=...) & Cross-Device Login Fallback Verification
