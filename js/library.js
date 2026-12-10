@@ -332,13 +332,34 @@ async function saveData(){
   return ok;
 }
 
-/* ---- API key (device-level setting, not tied to any one account; only needed once this page lives outside Claude) ---- */
+/* ---- Optional personal API key: tab-scoped so it is not left in persistent storage. ---- */
+const API_KEY_SESSION_STORAGE_KEY = 'vaani_anthropic_api_key';
 async function getApiKey(){
-  try{ const res = await Store.get('anthropic_api_key', false); return (res && res.value) ? res.value : ''; }
-  catch(e){ return ''; }
+  try {
+    const current = window.sessionStorage.getItem(API_KEY_SESSION_STORAGE_KEY);
+    if (current) return current;
+  } catch (_e) {}
+  // One-time migration for users who previously saved the key persistently.
+  let legacy = '';
+  try {
+    const res = await Store.get('anthropic_api_key', false);
+    legacy = (res && res.value) ? String(res.value) : '';
+  } catch (_e) {}
+  if (!legacy) return '';
+  try { window.sessionStorage.setItem(API_KEY_SESSION_STORAGE_KEY, legacy); } catch (_e) {}
+  try { await Store.delete('anthropic_api_key', false); } catch (_e) {}
+  return legacy;
 }
 async function setApiKeyStored(key){
-  try{ await Store.set('anthropic_api_key', key, false); return true; } catch(e){ return false; }
+  const value = String(key || '').trim();
+  try {
+    if (value) window.sessionStorage.setItem(API_KEY_SESSION_STORAGE_KEY, value);
+    else window.sessionStorage.removeItem(API_KEY_SESSION_STORAGE_KEY);
+    try { await Store.delete('anthropic_api_key', false); } catch (_e) {}
+    return true;
+  } catch (_e) {
+    return false;
+  }
 }
 
 async function logout(){
@@ -1534,8 +1555,8 @@ function openSettings(){
       <div class="goal-box">
         <p style="font-size:13px; line-height:1.6; color:var(--navy-soft);">The Vocab Register looks a word up in this order: a built-in offline word bank (zero internet needed) → Claude, when this page is inside Claude → two free public dictionary/thesaurus APIs that need no key at all → your own API key below, if you've added one → manual entry, if every automatic option comes up empty. In practice almost every word gets filled in automatically, with or without a key.</p>
         <label style="margin-top:6px;">Anthropic API key (optional)</label>
-        <input type="text" id="api-key-input" placeholder="sk-ant-..." value="${escapeHtml(key)}">
-        <p style="font-size:11px; color:var(--navy-soft); margin-top:8px;">Get one free at console.anthropic.com → API Keys. Stored only in this browser — never uploaded anywhere by this site. Don't share a copy of this file after typing your key in; export a clean copy first if you plan to send it to someone else.</p>
+        <input type="password" id="api-key-input" autocomplete="off" placeholder="sk-ant-..." value="${escapeHtml(key)}">
+        <p style="font-size:11px; color:var(--navy-soft); margin-top:8px;">Get one at console.anthropic.com → API Keys. This key is kept only in this browser tab's session, is never synced to your account, and is cleared when the tab session ends.</p>
         <div class="modal-actions">
           <button class="vbv-btn btn-outline btn-sm" onclick="clearApiKey()">Clear Key</button>
           <button class="vbv-btn btn-maroon btn-sm" onclick="saveApiKeyFromSettings()">Save Key</button>
