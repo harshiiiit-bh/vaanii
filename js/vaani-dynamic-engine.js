@@ -676,6 +676,8 @@
       this.setStatus('syncing');
       try {
         const payload = {
+          // Merge progress maps so a stale tab does not replace unrelated fields saved elsewhere.
+          merge: true,
           record: {
             vaani: typeof State !== 'undefined' ? State : {},
             vbv: typeof DATA !== 'undefined' ? DATA : {}
