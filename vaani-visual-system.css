@@ -1,0 +1,509 @@
+/* VAANI Officer's Study visual foundation.
+   Loaded last so shared, semantic tokens can harmonize the existing feature
+   styles without replacing their markup, handlers, routes or data contracts. */
+
+:root {
+  color-scheme: light;
+  --vaani-canvas: #f7f4ec;
+  --vaani-surface: #fff;
+  --vaani-surface-soft: #fbf7ed;
+  --vaani-surface-raised: #fff;
+  --vaani-ink: #1f2937;
+  --vaani-heading: #111827;
+  --vaani-muted: #374151;
+  --vaani-muted-soft: #4b5563;
+  --vaani-brass: #9a6715;
+  --vaani-brass-dark: #784f0f;
+  --vaani-brass-light: #b87d1e;
+  --vaani-navy: #1c2b3a;
+  --vaani-line: rgba(22, 33, 46, .14);
+  --vaani-success: #15803d;
+  --vaani-error: #b91c1c;
+  --vaani-info: #1d4ed8;
+  --vaani-radius-control: 12px;
+  --vaani-radius-card: 18px;
+  --vaani-radius-panel: 22px;
+  --vaani-shadow-card: 0 8px 24px rgba(22, 33, 46, .055);
+  --vaani-shadow-raised: 0 18px 42px rgba(22, 33, 46, .11);
+  --vaani-focus: 0 0 0 3px rgba(154, 103, 21, .25);
+
+  /* Keep established aliases so existing feature CSS and JavaScript agree. */
+  --bg: var(--vaani-canvas);
+  --bg2: #efe8d8;
+  --panel: var(--vaani-surface);
+  --panel2: var(--vaani-surface-soft);
+  --line: var(--vaani-line);
+  --border: var(--vaani-line);
+  --gold: var(--vaani-brass);
+  --gold-d: var(--vaani-brass-dark);
+  --gold-l: var(--vaani-brass-light);
+  --green: var(--vaani-success);
+  --red: var(--vaani-error);
+  --blue: var(--vaani-info);
+  --heading-color: var(--vaani-heading);
+  --text: var(--vaani-ink);
+  --ink: var(--vaani-ink);
+  --text-primary: var(--vaani-ink);
+  --muted: var(--vaani-muted);
+  --text-secondary: var(--vaani-muted);
+  --muted2: var(--vaani-muted-soft);
+  --text-muted: var(--vaani-muted-soft);
+  --placeholder-color: #525b6c;
+  --card-bg: var(--vaani-surface);
+  --radius: var(--vaani-radius-card);
+}
+
+:root[data-theme="dark"],
+body[data-theme="dark"] {
+  color-scheme: dark;
+  --vaani-canvas: #0b1218;
+  --vaani-surface: #121e27;
+  --vaani-surface-soft: #17252f;
+  --vaani-surface-raised: #1b2a35;
+  --vaani-ink: #e8edf2;
+  --vaani-heading: #f6f3ec;
+  --vaani-muted: #c3cdd6;
+  --vaani-muted-soft: #aab7c2;
+  --vaani-brass: #dfc16e;
+  --vaani-brass-dark: #b58c42;
+  --vaani-brass-light: #f2db96;
+  --vaani-navy: #0b1218;
+  --vaani-line: rgba(220, 192, 133, .22);
+  --vaani-success: #68d59a;
+  --vaani-error: #ff8e88;
+  --vaani-info: #8ebcf0;
+  --vaani-shadow-card: 0 8px 24px rgba(0, 0, 0, .2);
+  --vaani-shadow-raised: 0 18px 42px rgba(0, 0, 0, .3);
+  --vaani-focus: 0 0 0 3px rgba(223, 193, 110, .3);
+  --bg: var(--vaani-canvas);
+  --bg2: #111b23;
+  --panel: var(--vaani-surface);
+  --panel2: var(--vaani-surface-soft);
+  --line: var(--vaani-line);
+  --border: var(--vaani-line);
+  --gold: var(--vaani-brass);
+  --gold-d: var(--vaani-brass-dark);
+  --gold-l: var(--vaani-brass-light);
+  --green: var(--vaani-success);
+  --red: var(--vaani-error);
+  --blue: var(--vaani-info);
+  --heading-color: var(--vaani-heading);
+  --text: var(--vaani-ink);
+  --ink: var(--vaani-ink);
+  --text-primary: var(--vaani-ink);
+  --muted: var(--vaani-muted);
+  --text-secondary: var(--vaani-muted);
+  --muted2: var(--vaani-muted-soft);
+  --text-muted: var(--vaani-muted-soft);
+  --placeholder-color: #afbac5;
+  --card-bg: var(--vaani-surface);
+}
+
+html { background: var(--vaani-canvas); scroll-padding-top: 1rem; }
+body { background: var(--vaani-canvas); color: var(--vaani-ink); }
+main { color: var(--vaani-ink); }
+
+/* Shared frame and primary navigation */
+header > .topbar {
+  gap: clamp(10px, 1.4vw, 20px);
+  padding: 10px clamp(14px, 2.5vw, 32px);
+  border-bottom: 1px solid var(--vaani-line);
+  background: var(--vaani-surface);
+  box-shadow: 0 3px 14px rgba(22, 33, 46, .035);
+}
+.brand { flex: 0 0 auto; }
+.brand-name { color: var(--vaani-navy); }
+[data-theme="dark"] .brand-name { color: var(--vaani-heading); }
+#vaaniMainNav {
+  flex: 1 1 540px;
+  min-width: 0;
+  justify-content: center;
+  gap: 3px;
+}
+#vaaniMainNav button {
+  min-height: 40px;
+  padding: 8px clamp(8px, .9vw, 13px);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vaani-muted);
+  font-size: .72rem;
+  letter-spacing: .025em;
+  text-transform: none;
+  white-space: nowrap;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+#vaaniMainNav button:hover {
+  border-color: var(--vaani-line);
+  background: var(--vaani-surface-soft);
+  color: var(--vaani-ink);
+}
+#vaaniMainNav button.active,
+#vaaniMainNav button[aria-current="page"] {
+  border-color: rgba(154, 103, 21, .24);
+  background: rgba(154, 103, 21, .1);
+  box-shadow: none;
+  color: var(--vaani-brass-dark);
+  font-weight: 750;
+}
+[data-theme="dark"] #vaaniMainNav button.active,
+[data-theme="dark"] #vaaniMainNav button[aria-current="page"] {
+  border-color: rgba(223, 193, 110, .32);
+  background: rgba(223, 193, 110, .12);
+  color: var(--vaani-brass-light);
+}
+.top-right { flex: 0 0 auto; }
+.xp-pill, .streak-pill, .theme-toggle {
+  border-color: var(--vaani-line);
+  background: var(--vaani-surface);
+  color: var(--vaani-ink);
+  box-shadow: none;
+}
+.theme-toggle:hover { border-color: var(--vaani-brass); }
+
+/* Shared component language: restrained borders, quiet elevation, clear states. */
+.card, .panel, .vaani-soft-card {
+  border-color: var(--vaani-line);
+  border-radius: var(--vaani-radius-card);
+  background-color: var(--vaani-surface);
+  box-shadow: var(--vaani-shadow-card);
+  color: var(--vaani-ink);
+}
+.panel-title { color: var(--vaani-heading); }
+.panel-title .bar { background: var(--vaani-brass); }
+.section-head h1, .section-head h2, .section-head h3,
+.section-head .eyebrow, .section-desc { color: var(--vaani-ink); }
+.section-desc { color: var(--vaani-muted); line-height: 1.65; }
+.btn, button.btn {
+  border-radius: var(--vaani-radius-control);
+  font-weight: 700;
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.btn:not(.ghost), button.btn:not(.ghost) {
+  border-color: var(--vaani-brass-dark);
+  background: var(--vaani-brass-dark);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(120, 79, 15, .16);
+}
+[data-theme="dark"] .btn:not(.ghost),
+[data-theme="dark"] button.btn:not(.ghost) {
+  border-color: var(--vaani-brass);
+  background: var(--vaani-brass);
+  color: #15202a;
+}
+.btn.ghost, button.btn.ghost {
+  border: 1px solid var(--vaani-line);
+  background: var(--vaani-surface);
+  color: var(--vaani-ink);
+  box-shadow: none;
+}
+.btn.ghost:hover, button.btn.ghost:hover {
+  border-color: var(--vaani-brass);
+  background: var(--vaani-surface-soft);
+  color: var(--vaani-brass-dark);
+}
+[data-theme="dark"] .btn.ghost:hover,
+[data-theme="dark"] button.btn.ghost:hover { color: var(--vaani-brass-light); }
+button:disabled, .btn:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border-color: var(--vaani-line);
+  border-radius: var(--vaani-radius-control);
+  background-color: var(--vaani-surface);
+  color: var(--vaani-ink);
+}
+input::placeholder, textarea::placeholder { color: var(--placeholder-color); opacity: 1; }
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--vaani-brass);
+  outline-offset: 2px;
+  box-shadow: var(--vaani-focus);
+}
+
+/* Dashboard: the navy briefing stays distinctive; its surrounding canvas and
+   progress panels now follow the active global theme. */
+#view-dashboard {
+  --bg: var(--vaani-canvas);
+  --bg2: var(--vaani-surface-soft);
+  --panel: var(--vaani-surface);
+  --panel2: var(--vaani-surface-soft);
+  --line: var(--vaani-line);
+  --gold: var(--vaani-brass);
+  --gold-d: var(--vaani-brass-dark);
+  --gold-l: var(--vaani-brass-light);
+  --text: var(--vaani-ink);
+  --ink: var(--vaani-ink);
+  --muted: var(--vaani-muted);
+  --muted2: var(--vaani-muted-soft);
+  border: 0;
+  border-radius: 0;
+  background: var(--vaani-canvas);
+  box-shadow: none;
+  color: var(--vaani-ink);
+}
+#view-dashboard .vd-hero {
+  border-color: rgba(184, 134, 47, .32);
+  border-radius: var(--vaani-radius-panel);
+  background: radial-gradient(100% 120% at 92% 0%, rgba(184, 134, 47, .17), transparent 48%),
+    linear-gradient(135deg, #20364a, #142536 72%);
+  box-shadow: 0 20px 44px rgba(22, 33, 46, .14);
+}
+#view-dashboard .vd-card, #view-dashboard .card:not(.vd-hero) {
+  border-color: var(--vaani-line);
+  border-radius: var(--vaani-radius-card);
+  background: var(--vaani-surface);
+  box-shadow: var(--vaani-shadow-card);
+  color: var(--vaani-ink);
+}
+#view-dashboard .vd-briefing {
+  border-color: var(--vaani-line);
+  border-radius: var(--vaani-radius-panel);
+  background: var(--vaani-surface-soft);
+  color: var(--vaani-ink);
+}
+#view-dashboard .vd-briefing-head h2,
+#view-dashboard .vd-brief-col h3,
+#view-dashboard .vd-brief-col p { color: var(--vaani-ink); }
+#view-dashboard .vd-briefing .fc-eyebrow { color: var(--vaani-brass-dark); }
+[data-theme="dark"] #view-dashboard .vd-briefing .fc-eyebrow { color: var(--vaani-brass-light); }
+#view-dashboard .vd-qa-btn {
+  border-color: var(--vaani-line);
+  border-radius: 15px;
+  background: var(--vaani-surface);
+  color: var(--vaani-ink);
+}
+#view-dashboard .vd-qa-ico {
+  border-color: var(--vaani-line);
+  background: var(--vaani-surface-soft);
+  color: var(--vaani-brass-dark);
+}
+[data-theme="dark"] #view-dashboard .vd-qa-ico { color: var(--vaani-brass-light); }
+
+/* Grammar: preserve the tree and lesson controls; bring its frame, labels and
+   progress surfaces into the shared paper/ink/brass family. */
+#view-grammar .gt-root {
+  --gt-bg0: var(--vaani-canvas);
+  --gt-bg1: var(--vaani-surface);
+  --gt-bg2: var(--vaani-surface-soft);
+  --gt-panel: var(--vaani-surface);
+  --gt-panel-b: var(--vaani-line);
+  --gt-line: var(--vaani-line);
+  --gt-gold: var(--vaani-brass);
+  --gt-gold-l: var(--vaani-brass-light);
+  --gt-gold-d: var(--vaani-brass-dark);
+  --gt-teal: #516b73;
+  --gt-teal-l: #36525a;
+  --gt-teal-d: #30464d;
+  --gt-green: var(--vaani-success);
+  --gt-amber: var(--vaani-brass);
+  --gt-grey: var(--vaani-muted-soft);
+  --gt-red: var(--vaani-error);
+  --gt-text: var(--vaani-ink);
+  --gt-muted: var(--vaani-muted);
+  --gt-muted2: var(--vaani-muted-soft);
+  border: 1px solid var(--vaani-line);
+  border-radius: var(--vaani-radius-panel);
+  background: linear-gradient(180deg, var(--vaani-surface), var(--vaani-surface-soft));
+  color: var(--vaani-ink);
+}
+[data-theme="dark"] #view-grammar .gt-root {
+  --gt-teal: #8eb5b7;
+  --gt-teal-l: #b2d3d1;
+  --gt-teal-d: #638f91;
+}
+#view-grammar .gt-header { border-color: var(--vaani-line); }
+#view-grammar .gt-eyebrow,
+#view-grammar .gt-title,
+#view-grammar .gt-chip-lbl,
+#view-grammar .gt-sidebar h3 { color: var(--vaani-ink); }
+#view-grammar .gt-headchips .gt-chip,
+#view-grammar .gt-sidebar .gt-card,
+#view-grammar .gt-progress-card {
+  border-color: var(--vaani-line);
+  background: var(--vaani-surface);
+  color: var(--vaani-ink);
+  box-shadow: var(--vaani-shadow-card);
+}
+#view-grammar .gt-tree-wrap { border-color: var(--vaani-line); background: var(--vaani-surface-soft); }
+#view-grammar .gt-firefly { box-shadow: 0 0 6px 2px currentColor; }
+
+/* Vocabulary: emphasize discovery and readable word cards without changing
+   search, filters, word details, quizzes or capture actions. */
+#view-vocab .vv-book-link {
+  border-color: var(--vaani-line);
+  border-left-color: var(--vaani-brass);
+  border-radius: var(--vaani-radius-card);
+  background: var(--vaani-surface-soft);
+}
+#view-vocab .v90-entry,
+#view-vocab .word-card,
+#view-vocab .single-card,
+#view-vocab .cw-card {
+  border-color: var(--vaani-line);
+  border-radius: var(--vaani-radius-card);
+  background: var(--vaani-surface);
+  color: var(--vaani-ink);
+  box-shadow: var(--vaani-shadow-card);
+}
+#view-vocab .word-card h3,
+#view-vocab .single-card h3 { color: var(--vaani-heading); }
+#view-vocab .wc-imp, #view-vocab .wc-stars { color: var(--vaani-brass-dark); }
+[data-theme="dark"] #view-vocab .wc-imp,
+[data-theme="dark"] #view-vocab .wc-stars { color: var(--vaani-brass-light); }
+
+/* Book Reading keeps its scoped identity and account-specific controls. */
+#view-books > .section-head,
+#view-books > .section-desc,
+#view-books > .bc-global-link { max-width: 1440px; margin-inline: auto; }
+#view-books .vbv-scope {
+  border: 1px solid var(--vaani-line);
+  border-radius: var(--vaani-radius-panel);
+  box-shadow: var(--vaani-shadow-card);
+}
+#view-books .vbv-scope :where(button, input, select, textarea) { font-family: inherit; }
+#view-books .vbv-scope :where(button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--vaani-brass);
+  outline-offset: 2px;
+}
+
+/* PYQ: clarify the browse → question → feedback hierarchy and retain every
+   official source field and practice control. */
+#view-pyq .pv-app { min-width: 0; color: var(--vaani-ink); }
+#view-pyq :where(.pv-topic-tools, .pv-topic-group, .pv-qcard, .pv-paper-card, .pv-session-card) {
+  border-color: var(--vaani-line);
+  border-radius: var(--vaani-radius-card);
+}
+#view-pyq .pv-qcard { background: var(--vaani-surface); box-shadow: var(--vaani-shadow-card); }
+#view-pyq .pv-qtext { border-left-color: var(--vaani-brass); }
+#view-pyq .pv-topic-card { border-color: var(--vaani-line); background: var(--vaani-surface); }
+#view-pyq .pv-topic-card:hover { border-color: var(--vaani-brass); }
+#view-pyq :where(.pv-topic-search, .pv-filter-row, .pv-select-row) { min-width: 0; }
+#view-pyq table { max-width: 100%; border-color: var(--vaani-line); }
+
+/* Arena: retain its dark briefing/competition artwork as a contained feature
+   accent while bringing setup, history and result surfaces into the shell. */
+#view-games {
+  --vx-card: var(--vaani-surface);
+  --vx-ink: var(--vaani-ink);
+  --vx-muted: var(--vaani-muted);
+  --vx-line: var(--vaani-line);
+  --vx-gold: var(--vaani-brass-dark);
+  --vx-ok: var(--vaani-success);
+  --vx-danger: var(--vaani-error);
+}
+[data-theme="dark"] #view-games { --vx-gold: var(--vaani-brass-light); }
+#view-games :where(.vx-arena-setup, .vx-briefing-rules, .vx-briefing-stat, .vx-mode-card, .vx-brief-card, .vx-history-card) {
+  border-color: var(--vaani-line);
+  border-radius: var(--vaani-radius-card);
+  background-color: var(--vaani-surface);
+  color: var(--vaani-ink);
+  box-shadow: var(--vaani-shadow-card);
+}
+#view-games :where(.vx-btn, .vx-back, .vx-briefing-start):focus-visible {
+  outline: 3px solid var(--vaani-brass);
+  outline-offset: 2px;
+}
+#view-games table { max-width: 100%; border-color: var(--vaani-line); }
+
+/* Other views inherit the same semantic page canvas, borders and type colors. */
+:where(#view-info, #view-journey, #view-topic, #view-compare, #view-compare-detail,
+  #view-vocab90, #view-worddetail, #view-leaderboard, #view-profile, #view-notifications) {
+  color: var(--vaani-ink);
+}
+
+/* Mobile navigation, cards, forms and tables */
+@media (max-width: 1024px) {
+  header > .topbar { flex-wrap: wrap; }
+  #vaaniMainNav { flex: 1 1 100%; order: 3; justify-content: flex-start; }
+  .top-right { margin-left: auto; }
+}
+@media (max-width: 767px) {
+  header > .topbar { padding: 8px 12px; gap: 8px; }
+  #vaaniMainNav { display: none; }
+  .top-right { gap: 5px; }
+  .top-right .streak-pill, .top-right .xp-pill { padding: 6px 9px; font-size: .62rem; }
+  .bottomnav {
+    background: var(--vaani-surface);
+    border-top-color: var(--vaani-line);
+    box-shadow: 0 -5px 20px rgba(22, 33, 46, .09);
+  }
+  .bottomnav button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 2px;
+    border: 0;
+    color: var(--vaani-muted);
+    font-size: clamp(.52rem, 2.2vw, .62rem);
+    letter-spacing: .015em;
+  }
+  .bottomnav button.active, .bottomnav button[aria-current="page"] {
+    background: rgba(154, 103, 21, .1);
+    color: var(--vaani-brass-dark);
+  }
+  [data-theme="dark"] .bottomnav button.active,
+  [data-theme="dark"] .bottomnav button[aria-current="page"] { color: var(--vaani-brass-light); }
+  .bottomnav .bn-ico { font-size: 1rem; line-height: 1.1; }
+  .bottom-sheet {
+    max-height: min(86dvh, 720px);
+    padding-bottom: calc(12px + var(--safe-b, 0px));
+    border: 1px solid var(--vaani-line);
+    border-radius: 22px 22px 0 0;
+    background: var(--vaani-surface);
+    color: var(--vaani-ink);
+  }
+  .gsearch-box { max-width: min(680px, calc(100vw - 24px)); }
+  #view-dashboard, #view-grammar, #view-vocab, #view-books, #view-pyq, #view-games {
+    padding-inline: clamp(12px, 3.5vw, 20px);
+  }
+  #view-dashboard .vd-hero { min-height: 0; }
+  #view-dashboard .vd-hero-inner { padding: 28px 20px 24px; }
+  #view-dashboard .vd-hero-title { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  #view-dashboard .vd-hero-stats { gap: 14px 22px; }
+  #view-dashboard .vd-briefing-grid { grid-template-columns: 1fr; }
+  #view-dashboard .vd-brief-col { min-width: 0; }
+  #view-dashboard .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  #view-grammar .gt-headchips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #view-grammar .gt-header { gap: 12px; }
+  #view-vocab .vv-book-link { align-items: flex-start; }
+  #view-vocab .vv-book-link button { width: 100%; margin-left: 0; }
+  #view-books .vbv-scope { border-radius: 16px; }
+  #view-pyq .pv-topic-tools { align-items: stretch; }
+  #view-pyq .pv-topic-search { flex: 1 1 100%; max-width: none; min-width: 0; }
+  #view-pyq .pv-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-compare .cmp-wrap,
+  #view-books .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  #view-compare .compare-table,
+  #view-books .logtable { max-width: 100%; }
+  #view-games .vx-briefing-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-games .vx-briefing-lower { grid-template-columns: minmax(0, 1fr); }
+  #view-games .vx-arena-setup, #view-games .vx-briefing, #view-games .vx-championship { min-width: 0; }
+  :where(#view-pyq, #view-games) table { display: block; width: 100%; overflow-x: auto; }
+  main { padding-bottom: calc(var(--bottomnav-h, 64px) + var(--safe-b, 0px) + 18px); }
+}
+@media (max-width: 380px) {
+  header > .topbar { gap: 6px; }
+  header .vaani-brand-logo { width: 34px; height: 34px; }
+  .top-right .streak-pill { display: flex; min-width: 30px; justify-content: center; padding-inline: 6px; }
+  .top-right .xp-pill { padding-inline: 6px; font-size: .54rem; }
+  .bottomnav button { font-size: .5rem; }
+  #view-dashboard .vd-hero-inner { padding: 23px 15px 20px; }
+  #view-dashboard .vd-stat-num { font-size: 1.35rem; }
+  #view-grammar .gt-headchips { grid-template-columns: 1fr; }
+  #view-pyq .pv-topic-grid { grid-template-columns: minmax(0, 1fr); }
+  #view-pyq .pv-topic-card { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; }
+  #view-pyq .pv-topic-emoji { width: 34px; height: 34px; }
+  #view-pyq .pv-topic-side { grid-column: 2; min-height: 0; flex-direction: row; align-items: center; }
+  #view-games .vx-briefing-stats { grid-template-columns: minmax(0, 1fr); }
+  #view-games .vx-briefing-code { margin-left: 0; overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

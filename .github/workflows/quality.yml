@@ -41,6 +41,7 @@ jobs:
           node --check scripts/test-backend-master.mjs
           node --check scripts/test-api-sessions.mjs
           node --check scripts/test-exam-detail.mjs
+          node --check scripts/test-vaani-visual-system.mjs
           node --check scripts/test-infrastructure-master.mjs
           node --check supabase/functions/_shared/arena-leaderboard.mjs
       - name: Test Arena leaderboard contract
@@ -63,6 +64,8 @@ jobs:
         run: node scripts/test-api-sessions.mjs
       - name: Test exam detail route fallback and navigation
         run: node scripts/test-exam-detail.mjs
+      - name: Test VAANI visual system tokens and responsive hooks
+        run: node scripts/test-vaani-visual-system.mjs
       - name: Test Backend Master APIs and progression rules
         run: node scripts/test-backend-master.mjs
       - name: Test Infrastructure, CORS, Health Probes, Disaster Recovery & 23 User Journeys
