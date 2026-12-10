@@ -2445,7 +2445,7 @@ function isPublicStaticAssetPath(normalizedPath) {
   if (parts[0] === 'data') return ['.js', '.json'].includes(extension);
   if (parts[0] === 'js') return ['.js', '.mjs'].includes(extension);
   if (parts.length !== 1) return false;
-  return PUBLIC_ROOT_FILES.has(parts[0]) || /^vaani-[a-z0-9-]+\\.css$/i.test(parts[0]);
+  return PUBLIC_ROOT_FILES.has(parts[0]) || /^vaani-[a-z0-9-]+\.css$/i.test(parts[0]);
 }
 
 const publicStaticMiddleware = express.static(rootDir, {
