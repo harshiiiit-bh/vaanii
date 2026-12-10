@@ -322,44 +322,44 @@ const VAANI_STREAK_DAILY_XP = 22;
 
 const VAANI_SERVICE_RANKS = {
   army: [
-    { name: 'Lieutenant', xp: 100, file: 'assets/ranks/army-01-lieutenant.svg' },
-    { name: 'Captain', xp: 400, file: 'assets/ranks/army-02-captain.svg' },
-    { name: 'Major', xp: 900, file: 'assets/ranks/army-03-major.svg' },
-    { name: 'Lieutenant Colonel', xp: 1700, file: 'assets/ranks/army-04-lt-colonel.svg' },
-    { name: 'Colonel', xp: 3000, file: 'assets/ranks/army-05-colonel.svg' },
-    { name: 'Brigadier', xp: 4800, file: 'assets/ranks/army-06-brigadier.svg' },
-    { name: 'Major General', xp: 7200, file: 'assets/ranks/army-07-major-general.svg' },
-    { name: 'Lieutenant General', xp: 10500, file: 'assets/ranks/army-08-lt-general.svg' },
-    { name: 'General', xp: 14500, file: 'assets/ranks/army-09-general.svg' }
+    { name: 'Lieutenant', xp: 100, file: 'assets/ranks/army.svg' },
+    { name: 'Captain', xp: 400, file: 'assets/ranks/army.svg' },
+    { name: 'Major', xp: 900, file: 'assets/ranks/army.svg' },
+    { name: 'Lieutenant Colonel', xp: 1700, file: 'assets/ranks/army.svg' },
+    { name: 'Colonel', xp: 3000, file: 'assets/ranks/army.svg' },
+    { name: 'Brigadier', xp: 4800, file: 'assets/ranks/army.svg' },
+    { name: 'Major General', xp: 7200, file: 'assets/ranks/army.svg' },
+    { name: 'Lieutenant General', xp: 10500, file: 'assets/ranks/army.svg' },
+    { name: 'General', xp: 14500, file: 'assets/ranks/army.svg' }
   ],
   navy: [
-    { name: 'Sub Lieutenant', xp: 100, file: 'assets/ranks/navy-01-sub-lieutenant.svg' },
-    { name: 'Lieutenant', xp: 400, file: 'assets/ranks/navy-02-lieutenant.svg' },
-    { name: 'Lieutenant Commander', xp: 900, file: 'assets/ranks/navy-03-lt-commander.svg' },
-    { name: 'Commander', xp: 1700, file: 'assets/ranks/navy-04-commander.svg' },
-    { name: 'Captain', xp: 3000, file: 'assets/ranks/navy-05-captain.svg' },
-    { name: 'Commodore', xp: 4800, file: 'assets/ranks/navy-06-commodore.svg' },
-    { name: 'Rear Admiral', xp: 7200, file: 'assets/ranks/navy-07-rear-admiral.svg' },
-    { name: 'Vice Admiral', xp: 10500, file: 'assets/ranks/navy-08-vice-admiral.svg' },
-    { name: 'Admiral', xp: 14500, file: 'assets/ranks/navy-09-admiral.svg' }
+    { name: 'Sub Lieutenant', xp: 100, file: 'assets/ranks/navy.svg' },
+    { name: 'Lieutenant', xp: 400, file: 'assets/ranks/navy.svg' },
+    { name: 'Lieutenant Commander', xp: 900, file: 'assets/ranks/navy.svg' },
+    { name: 'Commander', xp: 1700, file: 'assets/ranks/navy.svg' },
+    { name: 'Captain', xp: 3000, file: 'assets/ranks/navy.svg' },
+    { name: 'Commodore', xp: 4800, file: 'assets/ranks/navy.svg' },
+    { name: 'Rear Admiral', xp: 7200, file: 'assets/ranks/navy.svg' },
+    { name: 'Vice Admiral', xp: 10500, file: 'assets/ranks/navy.svg' },
+    { name: 'Admiral', xp: 14500, file: 'assets/ranks/navy.svg' }
   ],
   airforce: [
-    { name: 'Flying Officer', xp: 100, file: 'assets/ranks/airforce-01-flying-officer.svg' },
-    { name: 'Flight Lieutenant', xp: 400, file: 'assets/ranks/airforce-02-flight-lieutenant.svg' },
-    { name: 'Squadron Leader', xp: 900, file: 'assets/ranks/airforce-03-squadron-leader.svg' },
-    { name: 'Wing Commander', xp: 1700, file: 'assets/ranks/airforce-04-wing-commander.svg' },
-    { name: 'Group Captain', xp: 3000, file: 'assets/ranks/airforce-05-group-captain.svg' },
-    { name: 'Air Commodore', xp: 4800, file: 'assets/ranks/airforce-06-air-commodore.svg' },
-    { name: 'Air Vice Marshal', xp: 7200, file: 'assets/ranks/airforce-07-air-vice-marshal.svg' },
-    { name: 'Air Marshal', xp: 10500, file: 'assets/ranks/airforce-08-air-marshal.svg' },
-    { name: 'Air Chief Marshal', xp: 14500, file: 'assets/ranks/airforce-09-air-chief-marshal.svg' }
+    { name: 'Flying Officer', xp: 100, file: 'assets/ranks/airforce.svg' },
+    { name: 'Flight Lieutenant', xp: 400, file: 'assets/ranks/airforce.svg' },
+    { name: 'Squadron Leader', xp: 900, file: 'assets/ranks/airforce.svg' },
+    { name: 'Wing Commander', xp: 1700, file: 'assets/ranks/airforce.svg' },
+    { name: 'Group Captain', xp: 3000, file: 'assets/ranks/airforce.svg' },
+    { name: 'Air Commodore', xp: 4800, file: 'assets/ranks/airforce.svg' },
+    { name: 'Air Vice Marshal', xp: 7200, file: 'assets/ranks/airforce.svg' },
+    { name: 'Air Marshal', xp: 10500, file: 'assets/ranks/airforce.svg' },
+    { name: 'Air Chief Marshal', xp: 14500, file: 'assets/ranks/airforce.svg' }
   ]
 };
 
 const VAANI_HONORARY_RANKS = {
-  army: { name: 'Field Marshal', xp: 19000, file: 'assets/ranks/army-10-field-marshal.svg', honorary: true },
-  navy: { name: 'Admiral of the Fleet', xp: 19000, file: 'assets/ranks/navy-10-admiral-of-the-fleet.svg', honorary: true },
-  airforce: { name: 'Marshal of the Indian Air Force', xp: 19000, file: 'assets/ranks/airforce-10-marshal-of-the-air-force.svg', honorary: true }
+  army: { name: 'Field Marshal', xp: 19000, file: 'assets/ranks/army.svg', honorary: true },
+  navy: { name: 'Admiral of the Fleet', xp: 19000, file: 'assets/ranks/navy.svg', honorary: true },
+  airforce: { name: 'Marshal of the Indian Air Force', xp: 19000, file: 'assets/ranks/airforce.svg', honorary: true }
 };
 
 function getServiceRankProgress(xpInput, forceInput) {
