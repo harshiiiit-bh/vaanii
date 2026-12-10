@@ -413,114 +413,12 @@
   let svgInstanceCounter = 0;
   function renderOfficerRigSVG(poseInput) {
     const poseKey = normalizePoseKey(poseInput);
-    const p = OFFICER_POSES[poseKey] || OFFICER_POSES.welcome;
-    const uid = 'ov' + (++svgInstanceCounter);
-
+    const pose = OFFICER_POSES[poseKey] || OFFICER_POSES.welcome;
+    const label = escHtml(pose.label || 'ready');
     return (
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" role="img" aria-label="Officer VAANI — ' + escHtml(p.label) + ' pose">' +
-        '<defs>' +
-          '<radialGradient id="bgGlow_' + uid + '" cx="50%" cy="42%" r="54%">' +
-            '<stop offset="0%" stop-color="' + p.accentColor + '" stop-opacity="0.32"/>' +
-            '<stop offset="65%" stop-color="#18303c" stop-opacity="0.08"/>' +
-            '<stop offset="100%" stop-color="#0b1520" stop-opacity="0"/>' +
-          '</radialGradient>' +
-          '<linearGradient id="tunicMain_' + uid + '" x1="0.15" y1="0" x2="0.85" y2="1">' +
-            '<stop offset="0%" stop-color="#4e6343"/>' +
-            '<stop offset="45%" stop-color="#384b31"/>' +
-            '<stop offset="100%" stop-color="#22301e"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="tunicLapel_' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#5d7450"/>' +
-            '<stop offset="100%" stop-color="#2d3e27"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="shirtKhaki_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#f2ead7"/>' +
-            '<stop offset="100%" stop-color="#d5c6a5"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="brassGold_' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#f9e498"/>' +
-            '<stop offset="50%" stop-color="#d4a849"/>' +
-            '<stop offset="100%" stop-color="#8f681e"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="leatherStrap_' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#6e3b23"/>' +
-            '<stop offset="50%" stop-color="#4d2614"/>' +
-            '<stop offset="100%" stop-color="#2e150a"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="skinFace_' + uid + '" x1="0.2" y1="0.1" x2="0.85" y2="0.95">' +
-            '<stop offset="0%" stop-color="#e5ae86"/>' +
-            '<stop offset="55%" stop-color="#cf9167"/>' +
-            '<stop offset="100%" stop-color="#a86b44"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="skinNeck_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#b87851"/>' +
-            '<stop offset="100%" stop-color="#935936"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="beretGreen_' + uid + '" x1="0.1" y1="0" x2="0.9" y2="1">' +
-            '<stop offset="0%" stop-color="#3f5538"/>' +
-            '<stop offset="60%" stop-color="#293924"/>' +
-            '<stop offset="100%" stop-color="#182315"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="hairDark_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#2b2623"/>' +
-            '<stop offset="100%" stop-color="#12100e"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        '<circle cx="160" cy="158" r="134" fill="url(#bgGlow_' + uid + ')"/>' +
-        '<ellipse cx="160" cy="346" rx="106" ry="8" fill="#09131a" opacity="0.28"/>' +
-        /* Athletic Torso & Ceremonial Olive Tunic */
-        '<path d="M34 348 C40 268, 72 226, 118 214 L202 214 C248 226, 280 268, 286 348 Z" fill="url(#tunicMain_' + uid + ')" stroke="#1e2b1a" stroke-width="2.5"/>' +
-        '<path d="M62 232 L118 213 L122 227 L68 245 Z" fill="url(#tunicLapel_' + uid + ')" stroke="url(#brassGold_' + uid + ')" stroke-width="1.8"/>' +
-        '<path d="M258 232 L202 213 L198 227 L252 245 Z" fill="url(#tunicLapel_' + uid + ')" stroke="url(#brassGold_' + uid + ')" stroke-width="1.8"/>' +
-        '<circle cx="84" cy="232" r="4" fill="url(#brassGold_' + uid + ')"/>' +
-        '<circle cx="100" cy="226" r="4" fill="url(#brassGold_' + uid + ')"/>' +
-        '<circle cx="236" cy="232" r="4" fill="url(#brassGold_' + uid + ')"/>' +
-        '<circle cx="220" cy="226" r="4" fill="url(#brassGold_' + uid + ')"/>' +
-        /* Neck, Khaki Collar & Tie */
-        '<path d="M132 178 L188 178 L194 224 L160 242 L126 224 Z" fill="url(#skinNeck_' + uid + ')"/>' +
-        '<path d="M126 212 L160 256 L194 212 L184 202 L160 228 L136 202 Z" fill="url(#shirtKhaki_' + uid + ')" stroke="#bfb08e" stroke-width="1.2"/>' +
-        '<path d="M153 224 L167 224 L170 278 L160 292 L150 278 Z" fill="#1e2a19"/>' +
-        '<path d="M116 212 L160 288 L134 296 L102 242 Z" fill="url(#tunicLapel_' + uid + ')" stroke="#23311e" stroke-width="1.5"/>' +
-        '<path d="M204 212 L160 288 L186 296 L218 242 Z" fill="url(#tunicLapel_' + uid + ')" stroke="#23311e" stroke-width="1.5"/>' +
-        '<polygon points="114,234 128,228 135,248 121,253" fill="#8f2424" stroke="url(#brassGold_' + uid + ')" stroke-width="1"/>' +
-        '<polygon points="206,234 192,228 185,248 199,253" fill="#8f2424" stroke="url(#brassGold_' + uid + ')" stroke-width="1"/>' +
-        /* Sam Browne Strap & Ribbons */
-        '<path d="M96 222 L208 348 L226 348 L112 216 Z" fill="url(#leatherStrap_' + uid + ')" stroke="#281107" stroke-width="1.2"/>' +
-        '<rect x="76" y="267" width="52" height="10" rx="2" fill="#101820" stroke="url(#brassGold_' + uid + ')" stroke-width="1.2"/>' +
-        '<text x="102" y="274.5" text-anchor="middle" fill="#f6df96" font-family="monospace" font-size="6.2" font-weight="700">VAANI</text>' +
-        '<g transform="translate(194, 266)">' +
-          '<rect x="0" y="0" width="16" height="7" rx="1" fill="#b83227"/>' +
-          '<rect x="17" y="0" width="16" height="7" rx="1" fill="#1d4e89"/>' +
-          '<rect x="34" y="0" width="16" height="7" rx="1" fill="#2e6f40"/>' +
-          '<rect x="0" y="0" width="50" height="7" rx="1" fill="none" stroke="url(#brassGold_' + uid + ')" stroke-width="1"/>' +
-        '</g>' +
-        '<circle cx="160" cy="304" r="4" fill="url(#brassGold_' + uid + ')"/>' +
-        '<circle cx="160" cy="328" r="4" fill="url(#brassGold_' + uid + ')"/>' +
-        /* Head & Dynamic Facial Expression */
-        '<g transform="' + p.headTransform + '">' +
-          '<path d="M107 118 C98 116, 95 130, 99 142 C102 150, 108 153, 113 149 Z" fill="url(#skinFace_' + uid + ')" stroke="#9b5f3b" stroke-width="1.8"/>' +
-          '<path d="M213 118 C222 116, 225 130, 221 142 C218 150, 212 153, 207 149 Z" fill="url(#skinFace_' + uid + ')" stroke="#9b5f3b" stroke-width="1.8"/>' +
-          '<path d="M110 88 C110 56, 130 42, 160 42 C190 42, 210 56, 210 88 L210 132 C210 158, 193 182, 160 190 C127 182, 110 158, 110 132 Z" fill="url(#skinFace_' + uid + ')" stroke="#935836" stroke-width="2"/>' +
-          '<path d="M108 106 C106 78, 116 54, 146 48 C174 44, 206 56, 212 86 C213 94, 212 102, 210 108 C207 92, 199 82, 184 78 C162 74, 136 82, 120 92 C114 96, 111 101, 108 106 Z" fill="url(#hairDark_' + uid + ')"/>' +
-          '<path d="' + p.browLeft + '" fill="none" stroke="#221d1a" stroke-width="4.2" stroke-linecap="round"/>' +
-          '<path d="' + p.browRight + '" fill="none" stroke="#221d1a" stroke-width="4.2" stroke-linecap="round"/>' +
-          '<ellipse cx="137" cy="122" rx="8.5" ry="5.2" fill="#ffffff"/>' +
-          '<ellipse cx="183" cy="122" rx="8.5" ry="5.2" fill="#ffffff"/>' +
-          '<circle cx="137" cy="122" r="4.3" fill="#2a1e17"/>' +
-          '<circle cx="183" cy="122" r="4.3" fill="#2a1e17"/>' +
-          '<circle cx="139" cy="120.2" r="1.4" fill="#ffffff"/>' +
-          '<circle cx="185" cy="120.2" r="1.4" fill="#ffffff"/>' +
-          '<path d="M160 116 L157 142 Q160 146 166 143" fill="none" stroke="#8f5331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<path d="' + p.mouth + '" fill="none" stroke="#7d4324" stroke-width="3" stroke-linecap="round"/>' +
-          (p.teeth ? '<path d="M149 160 Q160 165 171 160" fill="#ffffff" opacity="0.75"/>' : '') +
-          '<path d="M98 82 C96 44, 134 22, 178 26 C214 29, 234 48, 228 76 C206 70, 174 68, 138 74 C120 77, 108 80, 98 82 Z" fill="url(#beretGreen_' + uid + ')" stroke="#172214" stroke-width="2.2"/>' +
-          '<path d="M104 78 Q160 66 216 78 L214 87 Q160 76 106 87 Z" fill="#141a14" stroke="url(#brassGold_' + uid + ')" stroke-width="1"/>' +
-          '<g transform="translate(136, 46)">' +
-            '<circle cx="0" cy="12" r="11" fill="#8f2424" stroke="url(#brassGold_' + uid + ')" stroke-width="2"/>' +
-            '<polygon points="0,4 2.5,9.5 8.5,10 4,14 5.2,20 0,16.8 -5.2,20 -4,14 -8.5,10 -2.5,9.5" fill="url(#brassGold_' + uid + ')"/>' +
-          '</g>' +
-        '</g>' +
-        renderPoseForegroundSVG(p.gestureType, uid) +
+      '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 360" role="img" aria-label="Officer VAANI — ' + label + '" data-vaani-pose="' + escHtml(poseKey) + '">' +
+        '<title>Officer VAANI — ' + label + '</title>' +
+        '<image href="assets/officer-vaani.svg" xlink:href="assets/officer-vaani.svg" x="0" y="0" width="320" height="360" preserveAspectRatio="xMidYMid meet"/>' +
       '</svg>'
     );
   }
