@@ -755,7 +755,7 @@ try {
   if (!/v !== 2 && v !== CODE_VERSION/.test(arena)) throw new Error('Arena match-code decoder is not backward compatible with v2 invites.');
   if (!arena.includes('codeVersion: v')) throw new Error('Arena decoded matches do not retain the code version.');
   if (!pageSource.includes('vaani-arena-briefing.css?v=20261004-structure3')) throw new Error('Arena question-parts CSS cache key is outdated.');
-  if (!pageSource.includes('js/vaani-arena.js?v=20261004-accountscope5')) throw new Error('Arena question-parts JS cache key is outdated.');
+  if (!pageSource.includes('js/vaani-arena.js?v=20261210-arena-sync2')) throw new Error('Arena question-parts JS cache key is outdated.');
   if (!arena.includes('function copyText(value, onSuccess)')) throw new Error('Arena invite copy fallback is missing.');
   if (!arena.includes('var share=actionButton(\'Share invite\'')) throw new Error('Arena share action is not always rendered.');
   if (!arena.includes('navigator.share')) throw new Error('Native share action is missing.');
@@ -813,7 +813,7 @@ try{
   if(!character.includes('window.vaaniCharacterEnsure=ensure')||!eliteCharacter.includes("window.vaaniCharacterEnsure==='function'"))throw new Error('Officer VAANI mount handshake is missing.');
   if(!character.includes('assets/officer-vaani.svg'))throw new Error('Officer VAANI base local art fallback is missing.');
  if(!character.includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png')||!characterCss.includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png')||!eliteCharacterCss.includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png'))throw new Error('AI-cleaned Officer VAANI pose sheet is missing from the character renderers.');
- if(!characterCss.includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/2a136339-4163-42a0-b366-0541c84cc19a.png')||!eliteCharacterCss.includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/2a136339-4163-42a0-b366-0541c84cc19a.png'))throw new Error('AI-cleaned Officer VAANI portrait is missing from compact art.');
+ if(!characterCss.includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png')||!eliteCharacterCss.includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png'))throw new Error('Canonical Officer VAANI pose sheet is missing from compact art.');
   if(!eliteCharacter.includes("window.addEventListener('hashchange',()=>queueRouteBrief(180)"))throw new Error('Officer VAANI route-close hook is missing.');
   const routeBriefStart=eliteCharacter.indexOf('function queueRouteBrief('),routeBriefEnd=eliteCharacter.indexOf('function polishFromCurrent(',routeBriefStart);
   if(routeBriefStart<0||routeBriefEnd<0||/\bbrief\s*\(\s*\)/.test(eliteCharacter.slice(routeBriefStart,routeBriefEnd)))throw new Error('Officer VAANI route changes must not trigger unsolicited briefings.');
@@ -827,7 +827,7 @@ try{
   const appForReports=readFileSync('js/app.js','utf8'),dashboardCss=readFileSync('vaani-dashboard.css','utf8');
   if(!appForReports.includes('function vaaniResultBriefingNode(')||!appForReports.includes("PV.screen='summary';pvRender();")||!appForReports.includes("completedCard.appendChild(briefing)"))throw new Error('Inline end-of-attempt report and Officer VAANI briefing are incomplete.');
   if(!html.includes('assets/indian-flag-backdrop.svg')||!dashboardCss.includes('.vd-flag-backdrop'))throw new Error('Dashboard Indian flag backdrop is missing.');
-  if(!html.includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/2a136339-4163-42a0-b366-0541c84cc19a.png')||!appForReports.includes("portrait.src='https://cdn-ai-hs.picsart.com/ai-hot-storage/2a136339-4163-42a0-b366-0541c84cc19a.png'"))throw new Error('AI-cleaned Officer VAANI cutout is not integrated across dashboard and result cards.');
+  if(!html.includes('vd-officer-image-sprite')||!appForReports.includes("portrait.className='vaani-officer-cutout'"))throw new Error('Canonical Officer VAANI pose sheet is not integrated across dashboard and result cards.');
   if(appForReports.includes('vaaniCharacterSpeak(name),700'))throw new Error('PYQ page rendering must not open a briefing during an attempt.');
   if(!appForReports.includes("const liveQuiz=step==='practice'&&!!document.querySelector('#pane-quiz .quiz-live-card')")||!appForReports.includes('window.VAANI_SET_ASSESSMENT_ACTIVE(liveQuiz)'))throw new Error('Grammar practice flow must activate and release assessment focus.');
   if(!appForReports.includes("XP in the '+(progress.current?progress.current.name:'starting')+' → '+progress.next.name+' band")||!appForReports.includes("' total XP · '+progress.remainingXP.toLocaleString('en-IN')+' XP to '+progress.next.name"))throw new Error('Service-rank labels must distinguish band progress from total XP.');
