@@ -28,8 +28,8 @@ assert.match(library, /function optionalRequestTimeout\(ms\)/);
 assert.match(library, /if\(INSIDE_CLAUDE\)/);
 assert.ok((library.match(/signal: optionalRequestTimeout\(8000\)/g) || []).length >= 5,
   'All optional online lookups should have bounded requests');
-assert.match(library, /sessionStorage\\.setItem\\(API_KEY_SESSION_STORAGE_KEY/);
-assert.doesNotMatch(library, /Store\\.set\\('anthropic_api_key'/);
+assert.match(library, /sessionStorage\.setItem\(API_KEY_SESSION_STORAGE_KEY/);
+assert.doesNotMatch(library, /Store\.set\('anthropic_api_key'/);
 
 const server = await new Promise(resolve => {
   const instance = app.listen(0, '127.0.0.1', () => resolve(instance));
