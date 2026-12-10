@@ -29,7 +29,7 @@ assert.doesNotMatch(shareFlow, /registerSharedMatchMetadata\(m\);/,
 const verifyFlow = section(arena, "function ensureSharedMatchRegistered(m)", "function fetchSharedMatchMetadata(m)");
 assert.match(verifyFlow, /registerSharedMatchMetadata\(m\)/);
 assert.match(verifyFlow, /A\.sync\.getMatchMetadata\(m\.code\)/);
-assert.match(verifyFlow, /question_snapshot/);
+assert.match(verifyFlow, /applySharedMatchMetadata\(m, meta\)/);
 
 const briefingFlow = section(arena, "function screenBriefing(w)", "/* ---------------------------------------------------------\n     RUN");
 assert.match(briefingFlow, /ensureSharedMatchRegistered\(m\)/);
