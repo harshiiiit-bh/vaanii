@@ -504,7 +504,7 @@
   /* =========================================================
      VIEW STATE
      ========================================================= */
-  var S = { screen: 'home', match: null, draft: null, run: null, result: null, rows: [], hostSpectate: false, recoverySnapshot: null, practiceSummary: null, _metadataRequests: Object.create(null), _metadataLoaded: Object.create(null) };
+  var S = { screen: 'home', match: null, draft: null, run: null, result: null, rows: [], hostSpectate: false, recoverySnapshot: null, practiceSummary: null, _metadataRequests: Object.create(null), _metadataLoaded: Object.create(null), _boardError: false, _boardErrorMessage: '' };
 
   function resetArenaForAccountChange(){
     clearQTimer();
@@ -863,9 +863,30 @@
     if (!m || !m.code || !isHost(m.code) || !A.sync || typeof A.sync.registerMatch !== 'function') {
       return Promise.resolve(null);
     }
+
+    // Older local matches may have been created while Supabase rejected
+    // registration. Their compact local history stores only the match code,
+    // not the frozen question payload. Rebuild that deterministic snapshot
+    // before trying to register the match again.
+    try {
+      freezeMatchQuestions(m);
+      var ids = Array.isArray(m.frozenQuestionIds) ? m.frozenQuestionIds : [];
+      var questions = Array.isArray(m.frozenQuestions) ? m.frozenQuestions : [];
+      if (!ids.length || ids.length !== questions.length || ids.length < Number(m.count || 0)) {
+        throw new Error('This match question set could not be reconstructed. Create a new match to enable shared results.');
+      }
+    } catch (error) {
+      S._boardErrorMessage = error && error.message ? error.message : 'Match question snapshot could not be rebuilt.';
+      console.error('[Arena] Match registration preparation failed:', error);
+      return Promise.resolve(null);
+    }
+
     return A.sync.registerMatch(m).then(function(payload) {
+      S._boardErrorMessage = '';
       return applySharedMatchMetadata(m, payload);
-    }).catch(function() {
+    }).catch(function(error) {
+      S._boardErrorMessage = error && error.message ? error.message : 'Match registration failed.';
+      console.error('[Arena] Shared match registration failed:', error);
       return null;
     });
   }
@@ -1843,7 +1864,14 @@
 
   function freezeMatchQuestions(m) {
     if (!m) return m;
-    if (Array.isArray(m.frozenQuestions) && m.frozenQuestions.length) return m;
+    if (Array.isArray(m.frozenQuestions) && m.frozenQuestions.length) {
+      if (!Array.isArray(m.frozenQuestionIds) || !m.frozenQuestionIds.length) {
+        m.frozenQuestionIds = m.frozenQuestions.map(function (q) {
+          return String(q && q._id || '');
+        }).filter(Boolean);
+      }
+      return m;
+    }
     var qs = A.questionsFor(m, '');
     m.frozenQuestionIds = qs.map(function (q) { return String(q._id || ''); }).filter(Boolean);
     m.frozenQuestions = qs.map(snapshotArenaQuestion).filter(Boolean);
@@ -2490,19 +2518,35 @@
   }
 
   function loadBoard() {
-    if (!S.match) { S.rows = []; S._boardError = true; return Promise.resolve(S.rows); }
+    if (!S.match) {
+      S.rows = [];
+      S._boardError = true;
+      S._boardErrorMessage = 'No active match is available.';
+      return Promise.resolve(S.rows);
+    }
+
     S._boardError = false;
+    S._boardErrorMessage = '';
     var own = S.result || previousAttempt(S.match.code);
-    var register = isHost(S.match.code) ? registerSharedMatchMetadata(S.match) : Promise.resolve(null);
-    // Retry a local attempt against the shared board whenever the result page
-    // is opened/refreshed. A transient network failure must not permanently
-    // strand an otherwise completed submission on one device.
-    var syncOwn = own && own.pid ? A.sync.submit(S.match.code, own).catch(function () { return false; }) : Promise.resolve(true);
-    return register.then(function () {
-      return syncOwn;
-    }).then(function () {
+    var hostMustRegister = isHost(S.match.code);
+    var register = hostMustRegister ? registerSharedMatchMetadata(S.match) : Promise.resolve(true);
+
+    // IMPORTANT: submit only after registration has completed. Starting the
+    // fetch while constructing this chain caused the score request to race
+    // ahead of the match insert, so the RPC rejected it as "match not found".
+    return register.then(function(registered) {
+      if (hostMustRegister && !registered) {
+        throw new Error(S._boardErrorMessage || 'The match could not be registered on the shared board.');
+      }
+      if (own && own.pid) {
+        return A.sync.submit(S.match.code, own);
+      }
+      return true;
+    }).then(function() {
       return A.sync.fetch(S.match.code);
-    }).then(function (rows) {
+    }).then(function(rows) {
+      S._boardError = false;
+      S._boardErrorMessage = '';
       S.rows = reconcileLocalAttempt(rows);
       if (S.match && S.match.hostPid && S.match.hostAvatar) {
         S.rows.forEach(function(row) {
@@ -2510,9 +2554,11 @@
         });
       }
       return S.rows;
-    }, function () {
+    }).catch(function(error) {
       S.rows = reconcileLocalAttempt([]);
       S._boardError = true;
+      S._boardErrorMessage = error && error.message ? error.message : 'Shared leaderboard sync failed.';
+      console.error('[Arena] Shared leaderboard sync failed:', error);
       return S.rows;
     });
   }
@@ -3106,7 +3152,9 @@
           mobileList.appendChild(item);
         });
       }
-      mobileStatus.textContent=visible.length+' '+(visible.length===1?'cadet':'cadets')+' shown';
+      mobileStatus.textContent = S._boardError
+        ? 'LOCAL ONLY · ' + (S._boardErrorMessage || 'Shared sync failed') + ' · Tap refresh'
+        : visible.length + ' ' + (visible.length === 1 ? 'cadet' : 'cadets') + ' shown';
     }
 
     w.appendChild(mobileBoard);
@@ -3194,7 +3242,9 @@
           board.appendChild(tr);
         });
       }
-      status.textContent = visible.length + ' player' + (visible.length === 1 ? '' : 's') + ' shown';
+      status.textContent = S._boardError
+        ? 'LOCAL ONLY · ' + (S._boardErrorMessage || 'Shared sync failed') + ' · Select Refresh board to retry.'
+        : visible.length + ' player' + (visible.length === 1 ? '' : 's') + ' shown';
       drawMobileBoard();
     }
     search.addEventListener('input', drawBoard);
