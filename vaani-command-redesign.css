@@ -207,8 +207,7 @@
   -webkit-backdrop-filter: none !important;
   color: #1c2b36 !important;
 }
-#view-dashboard .vd-officer-heading::before,
-#view-dashboard .vd-officer-heading::after {
+#view-dashboard .vd-officer-heading::before {
   content: none !important;
   display: none !important;
 }
