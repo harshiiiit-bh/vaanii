@@ -303,6 +303,8 @@ app.use((req, _res, next) => {
 // available in development for local tests while an authenticated migration
 // (Supabase Auth + ownership checks) is being implemented.
 const LEGACY_CODE_AUTH_ROUTES = [
+  '/api/metrics',
+  '/api/status',
   '/api/accounts',
   '/api/pyq/solve',
   '/api/pyq/bookmark',
