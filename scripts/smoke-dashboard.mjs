@@ -105,13 +105,36 @@ async function clickMainView(name) {
     await bottomButton.click();
   } else {
     const moreButton = page.locator('#bottomNav button').filter({ hasText: 'More' });
-    const moreLabels = { books:'Book Reading', profile:'Profile', leaderboard:'Statistics', games:'Achievements', compare:'Comparisons', notifications:'Notifications' };
-    const moreLabel = moreLabels[name];
-    if (moreLabel && await moreButton.isVisible()) {
-      await moreButton.click();
-      await page.locator('#sheetBody .sheet-menu-item').filter({ hasText: moreLabel }).click();
-    } else {
+    if (!await moreButton.isVisible()) {
       throw new Error('No mobile navigation entry is available for ' + name);
+    }
+    await moreButton.click();
+
+    // V3 exposes destinations directly; V2 groups them into categories.
+    const directItem = page.locator(
+      '#sheetBody .mobile-more-item[data-more-type="view"][data-more-value="' + name + '"]'
+    );
+    if (await directItem.count()) {
+      await directItem.click();
+    } else {
+      const legacyRoutes = {
+        grammar:['Learn','Grammar'],
+        vocab:['Learn','Vocabulary'],
+        compare:['Learn','Comparisons'],
+        pyq:['Practice','PYQ Command Vault'],
+        games:['Practice','Arena'],
+        books:['Library','Book Reading'],
+        profile:['Progress & account','Profile'],
+        leaderboard:['Progress & account','Statistics'],
+        notifications:['Updates','Notifications']
+      };
+      const destination = legacyRoutes[name];
+      if (!destination) {
+        throw new Error('No mobile More-menu destination is mapped for ' + name);
+      }
+      const category = page.locator('#sheetBody .sheet-category').filter({ hasText: destination[0] });
+      await category.click();
+      await page.locator('#sheetBody .sheet-menu-item').filter({ hasText: destination[1] }).click();
     }
   }
   await page.waitForFunction(view => {
