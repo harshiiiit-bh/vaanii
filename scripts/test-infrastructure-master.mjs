@@ -23,6 +23,13 @@ const {
 } = serverModule;
 
 function requestRaw(server, method, reqPath, { body = undefined, headers = {} } = {}) {
+  const sessionTokens = requestRaw.sessionTokens || (requestRaw.sessionTokens = new Map());
+  let requestedCode = '';
+  try {
+    const requestUrl = new URL(reqPath, 'http://localhost');
+    requestedCode = requestUrl.searchParams.get('code') || requestUrl.pathname.match(/^\/api\/accounts\/(\d{6})(?:\/|$)/)?.[1] || '';
+  } catch (_e) {}
+  if (!requestedCode && body && typeof body === 'object' && typeof body.code === 'string') requestedCode = body.code;
   return new Promise((resolve, reject) => {
     const addr = server.address();
     const payload = body !== undefined
@@ -33,6 +40,9 @@ function requestRaw(server, method, reqPath, { body = undefined, headers = {} } 
       Accept: 'application/json',
       ...headers
     };
+    if (requestedCode && sessionTokens.has(requestedCode) && !reqHeaders.Authorization && !reqHeaders.authorization) {
+      reqHeaders.Authorization = 'Bearer ' + sessionTokens.get(requestedCode);
+    }
     if (payload !== null && !reqHeaders['Content-Type'] && !reqHeaders['content-type']) {
       reqHeaders['Content-Type'] = 'application/json';
     }
@@ -60,6 +70,9 @@ function requestRaw(server, method, reqPath, { body = undefined, headers = {} } 
             json = raw ? JSON.parse(raw) : null;
           } catch (_e) {
             json = null;
+          }
+          if (json && json.ok && json.sessionToken && /^\d{6}$/.test(String(json.code || ''))) {
+            sessionTokens.set(json.code, json.sessionToken);
           }
           resolve({
             status: res.statusCode,
@@ -130,6 +143,9 @@ async function runInfrastructureSuite() {
         PORT: '99999'
       });
       assert.equal(invalidPortReport.ok, false);
+
+      const invalidModeReport = validateEnvironmentConfig({ NODE_ENV: 'prod', PORT: '3000' });
+      assert.equal(invalidModeReport.ok, false, 'Unrecognized deployment modes must fail validation');
     });
 
     await step('Zero leaked secrets in repository source files', async () => {

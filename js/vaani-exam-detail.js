@@ -2,7 +2,9 @@
   'use strict';
 
   var q = new URLSearchParams(location.search);
-  var title = q.get('title') || 'Career / exam pathway';
+  var requestedTitle = String(q.get('title') || '').trim();
+  var hasRoute = Boolean(requestedTitle);
+  var title = requestedTitle || 'Pathway not found';
   var sector = q.get('sector') || 'other';
   var group = q.get('group') || 'Government Exam Desk';
   var eyebrow = q.get('eyebrow') || '';
@@ -59,6 +61,25 @@
   setText('detailSector', sectorLabels[sector] || sector);
   setText('detailDescription', desc || groupDescription || 'Open the official source to review the current route.');
   setText('detailGroupDescription', groupDescription || 'This route belongs to the ' + (sectorLabels[sector] || sector) + ' career family.');
+
+  var backLink = document.querySelector('.vx-detail-back');
+  if (backLink) backLink.href = './index.html?v=notifications';
+
+  if (!hasRoute) {
+    setText('detailType', 'NOT FOUND');
+    setText('detailGroup', 'Government Exam Desk');
+    setText('detailSector', 'No route selected');
+    setText('detailDescription', 'No pathway was selected. Return to Government Exam Desk and choose an exam or career route.');
+    setText('detailEligibility', 'Select a pathway to view its route-specific entry requirements.');
+    setText('detailDates', 'No route selected.');
+    setText('detailStatus', 'A current notification cannot be matched until you select a route.');
+    setText('detailGroupDescription', 'The Government Exam Desk organizes exam and career pathways by sector.');
+    setText('detailNotes', 'Choose a specific route from the desk to see its official portal and current notice.');
+    el('detailPortal').style.display = 'none';
+    el('detailNotice').style.display = 'none';
+    document.title = 'Pathway not found | VAANI';
+    return;
+  }
 
   if (portal && safeUrl(portal)) {
     el('detailPortal').href = safeUrl(portal);
@@ -127,7 +148,33 @@
     });
   }
 
+  function routeIdentityAliases() {
+    var route = [title, group, eyebrow].join(' ').toLowerCase();
+    if (/\bnda\b|national\s+defen[cs]e\s+academy/.test(route)) {
+      return ['nda', 'national defence academy', 'national defense academy'];
+    }
+    if (/\bcds\b|combined\s+defen[cs]e\s+services/.test(route)) {
+      return ['cds', 'combined defence services', 'combined defense services'];
+    }
+    if (/\bafcat\b|air\s+force\s+common\s+admission\s+test/.test(route)) {
+      return ['afcat', 'air force common admission test'];
+    }
+    return [];
+  }
+
+  function matchesRouteIdentity(item) {
+    var aliases = routeIdentityAliases();
+    if (!aliases.length) return true;
+    var primary = [item && item.title, item && item.organization, item && item.sourceName]
+      .filter(Boolean).join(' ').toLowerCase();
+    return aliases.some(function (alias) {
+      var escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp('(^|[^a-z0-9])' + escaped + '([^a-z0-9]|$)', 'i').test(primary);
+    });
+  }
+
   function score(item) {
+    if (!matchesRouteIdentity(item)) return 0;
     var hay = textOf(item);
     var words = meaningfulWords(title + ' ' + (group || '') + ' ' + (quals || []).join(' '));
     var scoreValue = 0;

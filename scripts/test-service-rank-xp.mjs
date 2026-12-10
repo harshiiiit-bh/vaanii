@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-const appPath=path.resolve(new URL('.',import.meta.url).pathname,'..','js','app.js');
+const appPath=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..','js','app.js');
 const source=fs.readFileSync(appPath,'utf8');
 
 function sliceBetween(start,end){

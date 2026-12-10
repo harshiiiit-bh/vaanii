@@ -58,6 +58,7 @@ The site uses relative paths. Keep `index.html`, its local assets, scripts and d
 
 - VAANI saves learning progress in browser storage and synchronizes with the Express `/api/accounts/:code` endpoint when a backend is available.
 - Book Reading uses the same six-digit profile code as the main site. On GitHub Pages without a backend URL configured, the code separates profiles **in the current browser only**; it is not a password and does not provide cross-device cloud sync.
+- With the Express backend configured, the six-digit code is the account's bearer sign-in credential. Keep it private. Login and registration attempts are rate-limited, and successful access receives a 12-hour server session held in the current browser tab and revoked on logout. The session is memory-only on the server, so a server restart requires signing in again. This is not password-based or multi-factor authentication.
 - Use **Book Reading → Settings → Download Backup** before clearing browser data or moving to another browser. Restore a Book Reading backup from the same Settings panel.
 - Server-side state snapshots can be created, checksum-verified, and restored with `npm run backup` and `npm run backup:drill` (`scripts/backup-recovery.mjs`).
 - Optional online dictionary, writing-check and Arena services may be unavailable. Curated learning content and supported offline features remain available.
@@ -76,7 +77,8 @@ Keep data in the format used by neighbouring entries. PYQ questions should be tr
 ## Project map
 
 - `index.html` — page structure, navigation and script loading.
-- `server.js` — Node.js/Express backend server, content registry, progression engine, health/readiness probes (`/health`, `/api/health/ready`, `/api/metrics`), and persistent store.
+- `server.js` — Node.js/Express backend server, account session enforcement, content registry, progression engine, health/readiness probes (`/health`, `/api/health/ready`, `/api/metrics`), and persistent store.
+- `server-auth.js` — bounded in-memory account sessions and sliding-window rate-limit primitives.
 - `js/app.js` — main VAANI interface and learning logic.
 - `js/vaani-dynamic-engine.js` — reactive state bus, Officer Vaani 8-pose SVG rig, PYQ Explorer, Vocab Mastery filters, Cohort Leaderboard, and multi-origin API sync.
 - `js/library.js` — Book Reading, its register, profile storage and Academy gallery.

@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const crypto = require('crypto');
+const { createAccountSessionManager, createSlidingWindowRateLimiter } = require('./server-auth');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -19,11 +20,14 @@ const storeFilePath = process.env.VAANI_RUNTIME_STORE_PATH
    1. ENVIRONMENT VALIDATION, CORS, SECURITY & RATE LIMITING
 ============================================================= */
 function validateEnvironmentConfig(env = process.env) {
-  const mode = ['development', 'staging', 'production', 'test'].includes(env.NODE_ENV)
-    ? env.NODE_ENV
-    : 'development';
+  const supportedModes = ['development', 'staging', 'production', 'test'];
+  const mode = supportedModes.includes(env.NODE_ENV) ? env.NODE_ENV : 'development';
   const warnings = [];
   const errors = [];
+
+  if (env.NODE_ENV && !supportedModes.includes(env.NODE_ENV)) {
+    errors.push('NODE_ENV must be development, staging, production, or test.');
+  }
 
   const portNum = Number(env.PORT || 3000);
   if (!Number.isInteger(portNum) || portNum < 1 || portNum > 65535) {
@@ -197,9 +201,42 @@ app.use((req, res, next) => {
 });
 
 // Per-IP sliding-window rate limiter for API routes
-const rateBuckets = new Map();
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX_REQUESTS = 600;
+const apiRateLimiter = createSlidingWindowRateLimiter({
+  windowMs: RATE_WINDOW_MS,
+  maxRequests: RATE_MAX_REQUESTS,
+  maxKeys: 10000
+});
+const loginRateLimiter = createSlidingWindowRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  maxRequests: 30,
+  maxKeys: 10000
+});
+const registerRateLimiter = createSlidingWindowRateLimiter({
+  windowMs: 60 * 60 * 1000,
+  maxRequests: 20,
+  maxKeys: 10000
+});
+const accountSessions = createAccountSessionManager({
+  ttlMs: 12 * 60 * 60 * 1000,
+  maxSessions: 10000
+});
+const queryAccountPaths = new Set([
+  '/api/grammar/topics',
+  '/api/pyq/questions',
+  '/api/vocab/words',
+  '/api/leaderboard/global',
+  '/api/officer-vaani/briefing'
+]);
+const bodyAccountPaths = new Set([
+  '/api/pyq/solve',
+  '/api/pyq/bookmark',
+  '/api/pyq/drill',
+  '/api/vocab/mastery',
+  '/api/vocab/bookmark',
+  '/api/leaderboard/sync'
+]);
 
 function checkRateLimit(req, res, next) {
   if (!req.path.startsWith('/api/')) return next();
@@ -213,15 +250,10 @@ function checkRateLimit(req, res, next) {
     });
   }
   const ip = String(req.ip || req.socket?.remoteAddress || 'local');
-  const now = Date.now();
-  let bucket = rateBuckets.get(ip);
-  if (!bucket || now - bucket.windowStart >= RATE_WINDOW_MS) {
-    bucket = { windowStart: now, count: 0 };
-    rateBuckets.set(ip, bucket);
-  }
-  bucket.count++;
-  if (bucket.count > RATE_MAX_REQUESTS) {
+  const limit = apiRateLimiter.consume(ip);
+  if (!limit.allowed) {
     serverMetrics.rateLimitHits++;
+    res.setHeader('Retry-After', String(limit.retryAfterSeconds));
     return res.status(429).json({
       ok: false,
       code: 'RATE_LIMIT_EXCEEDED',
@@ -286,6 +318,72 @@ function sanitizeCode(raw) {
   const s = String(raw || '').trim();
   return /^\d{6}$/.test(s) ? s : '';
 }
+
+function sendAuthError(res, status, code, message) {
+  return res.status(status).json({ ok: false, code, error: message });
+}
+
+function getBearerToken(req) {
+  const value = String(req.headers.authorization || '');
+  const match = value.match(/^Bearer ([a-f0-9]{64})$/i);
+  return match ? match[1].toLowerCase() : '';
+}
+
+function enforceAccountSession(req, res, next) {
+  let requestPath;
+  try {
+    requestPath = decodeURIComponent(req.path || '');
+  } catch (_err) {
+    return res.status(400).json({ ok: false, code: 'INVALID_PATH', error: 'Request path is invalid.' });
+  }
+
+  if (requestPath === '/api/accounts/register' || requestPath === '/api/accounts/login') {
+    const limiter = requestPath.endsWith('/login') ? loginRateLimiter : registerRateLimiter;
+    const ip = String(req.ip || req.socket?.remoteAddress || 'local');
+    const limit = limiter.consume(ip);
+    if (!limit.allowed) {
+      serverMetrics.rateLimitHits++;
+      res.setHeader('Retry-After', String(limit.retryAfterSeconds));
+      return res.status(429).json({ ok: false, code: 'AUTH_RATE_LIMITED', error: 'Too many account attempts. Please wait before trying again.' });
+    }
+    return next();
+  }
+
+  const accountPath = requestPath.match(/^\/api\/accounts\/(\d{6})(?:\/|$)/);
+  let accountCode = accountPath ? accountPath[1] : '';
+  let protectedRequest = Boolean(accountPath) || requestPath === '/api/accounts/logout';
+
+  if (!protectedRequest && req.method === 'GET' && queryAccountPaths.has(requestPath) && Object.prototype.hasOwnProperty.call(req.query || {}, 'code')) {
+    accountCode = sanitizeCode(req.query.code);
+    protectedRequest = Boolean(accountCode);
+  }
+
+  const drillSubmit = requestPath.match(/^\/api\/pyq\/drill\/([^/]+)\/submit$/);
+  if (!protectedRequest && (bodyAccountPaths.has(requestPath) || drillSubmit)) {
+    accountCode = sanitizeCode(req.body && (req.body.code || req.body.sessionCode));
+    if (!accountCode && drillSubmit) {
+      let sessionId = drillSubmit[1];
+      try { sessionId = decodeURIComponent(sessionId); } catch (_err) {}
+      const drillSession = runtimeStore.drillSessions[sessionId];
+      accountCode = sanitizeCode(drillSession && drillSession.code);
+    }
+    protectedRequest = Boolean(accountCode);
+  }
+
+  if (!protectedRequest) return next();
+
+  const token = getBearerToken(req);
+  const session = accountSessions.resolve(token);
+  if (!session) return sendAuthError(res, 401, 'AUTH_REQUIRED', 'A valid account session is required.');
+  if (accountCode && session.code !== accountCode) {
+    return sendAuthError(res, 403, 'ACCOUNT_SESSION_MISMATCH', 'This session cannot access the requested account.');
+  }
+  req.vaaniSession = session;
+  req.vaaniSessionToken = token;
+  return next();
+}
+
+app.use(enforceAccountSession);
 
 function computeInitials(name) {
   const parts = String(name || 'Cadet').trim().split(/\s+/).filter(Boolean);
@@ -1202,11 +1300,14 @@ app.post('/api/accounts/register', (req, res) => {
     return res.status(503).json({ ok: false, error: 'Unable to allocate account code.' });
   }
 
+  const requestedRecord = isPlainRecord(body.record) ? body.record : {};
+  const requestedVaani = isPlainRecord(requestedRecord.vaani) ? requestedRecord.vaani : {};
   const initialVaani = normalizeVaaniState({
-    name: body.name || 'Cadet',
-    serviceForce: body.serviceForce || 'army',
-    streak: 1,
-    lastActive: new Date().toDateString()
+    ...requestedVaani,
+    name: body.name || requestedVaani.name || 'Cadet',
+    serviceForce: body.serviceForce || requestedVaani.serviceForce || 'army',
+    streak: requestedVaani.streak === undefined ? 1 : requestedVaani.streak,
+    lastActive: requestedVaani.lastActive || new Date().toDateString()
   });
   appendUserNotification(initialVaani, {
     key: 'welcome_commission',
@@ -1217,12 +1318,18 @@ app.post('/api/accounts/register', (req, res) => {
 
   const updatedAt = Date.now();
   runtimeStore.accounts[code] = {
-    record: { vaani: initialVaani, vbv: isPlainRecord(body.vbv) ? body.vbv : {} },
+    record: {
+      vaani: initialVaani,
+      vbv: isPlainRecord(requestedRecord.vbv)
+        ? requestedRecord.vbv
+        : (isPlainRecord(body.vbv) ? body.vbv : {})
+    },
     updatedAt
   };
   const summary = extractCadetSummary(code, initialVaani);
   runtimeStore.cadets[code] = summary;
   scheduleSaveStore();
+  const session = accountSessions.issue(code);
 
   return res.status(201).json({
     ok: true,
@@ -1230,7 +1337,9 @@ app.post('/api/accounts/register', (req, res) => {
     record: runtimeStore.accounts[code].record,
     summary,
     rank: getServiceRankProgress(initialVaani.xp, initialVaani.serviceForce),
-    updatedAt
+    updatedAt,
+    sessionToken: session.token,
+    sessionExpiresAt: session.expiresAt
   });
 });
 
@@ -1239,11 +1348,11 @@ app.post('/api/accounts/login', (req, res) => {
   const body = isPlainRecord(req.body) ? req.body : {};
   const code = sanitizeCode(body.code);
   if (!code) {
-    return res.status(400).json({ ok: false, error: 'Invalid 6-digit account code.' });
+    return sendAuthError(res, 401, 'INVALID_CREDENTIALS', 'The account code is invalid.');
   }
   const entry = runtimeStore.accounts[code];
   if (!entry || !isPlainRecord(entry.record)) {
-    return res.status(404).json({ ok: false, error: 'No account found with that code.' });
+    return sendAuthError(res, 401, 'INVALID_CREDENTIALS', 'The account code is invalid.');
   }
   const vaani = normalizeVaaniState(entry.record.vaani);
   applyDailyStreakOnLogin(vaani, new Date());
@@ -1252,6 +1361,7 @@ app.post('/api/accounts/login', (req, res) => {
   const summary = extractCadetSummary(code, vaani);
   runtimeStore.cadets[code] = summary;
   scheduleSaveStore();
+  const session = accountSessions.issue(code);
 
   return res.json({
     ok: true,
@@ -1259,8 +1369,15 @@ app.post('/api/accounts/login', (req, res) => {
     record: entry.record,
     summary,
     rank: getServiceRankProgress(vaani.xp, vaani.serviceForce),
-    updatedAt: entry.updatedAt
+    updatedAt: entry.updatedAt,
+    sessionToken: session.token,
+    sessionExpiresAt: session.expiresAt
   });
+});
+
+app.post('/api/accounts/logout', (req, res) => {
+  accountSessions.revoke(req.vaaniSessionToken);
+  return res.json({ ok: true });
 });
 
 // Account Sync — GET /api/accounts/:code
@@ -1300,6 +1417,9 @@ app.put('/api/accounts/:code', (req, res) => {
   }
 
   const existing = runtimeStore.accounts[code];
+  if (!existing || !isPlainRecord(existing.record)) {
+    return res.status(404).json({ ok: false, code: 'ACCOUNT_NOT_FOUND', error: 'Account must be registered before it can be synchronized.' });
+  }
   const shouldMerge = Boolean(body && body.merge === true);
   const nextVaani = existing && shouldMerge
     ? mergeAccountVaaniState(existing.record?.vaani, record.vaani)
@@ -2471,13 +2591,15 @@ function gracefulShutdown(signal) {
 if (require.main === module) {
   const envCheck = validateEnvironmentConfig();
   if (!envCheck.ok) {
-    console.warn('[VAANI server] Environment configuration warnings/errors:', envCheck.errors.join('; '));
+    console.error('[VAANI server] Invalid environment configuration:', envCheck.errors.join('; '));
+    process.exitCode = 1;
+  } else {
+    activeHttpServer = app.listen(PORT, '0.0.0.0', () => {
+      console.log(`VAANI server (${NODE_ENV}) listening on http://0.0.0.0:${PORT}`);
+    });
+    process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+    process.on('SIGINT', () => gracefulShutdown('SIGINT'));
   }
-  activeHttpServer = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`VAANI server (${NODE_ENV}) listening on http://0.0.0.0:${PORT}`);
-  });
-  process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
-  process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 }
 
 module.exports = {

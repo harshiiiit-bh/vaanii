@@ -29,11 +29,21 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 function requestJson(serverUrl, reqPath, options = {}) {
   const method = options.method || 'GET';
+  const sessionTokens = requestJson.sessionTokens || (requestJson.sessionTokens = new Map());
+  let requestedCode = '';
+  try {
+    const requestUrl = new URL(reqPath, serverUrl);
+    requestedCode = requestUrl.searchParams.get('code') || requestUrl.pathname.match(/^\/api\/accounts\/(\d{6})(?:\/|$)/)?.[1] || '';
+  } catch (_e) {}
+  if (!requestedCode && options.body && typeof options.body.code === 'string') requestedCode = options.body.code;
   const headers = {
     Accept: 'application/json',
     ...((options.body !== undefined || options.rawBody !== undefined) ? { 'Content-Type': 'application/json' } : {}),
     ...(options.headers || {})
   };
+  if (!options.noAuth && requestedCode && sessionTokens.has(requestedCode) && !headers.Authorization && !headers.authorization) {
+    headers.Authorization = 'Bearer ' + sessionTokens.get(requestedCode);
+  }
   const bodyStr = options.rawBody !== undefined
     ? options.rawBody
     : (options.body !== undefined ? JSON.stringify(options.body) : undefined);
@@ -49,6 +59,9 @@ function requestJson(serverUrl, reqPath, options = {}) {
         res.on('end', () => {
           let parsed = null;
           try { parsed = JSON.parse(data); } catch (_e) {}
+          if (parsed && parsed.ok && parsed.sessionToken && /^\d{6}$/.test(String(parsed.code || ''))) {
+            sessionTokens.set(parsed.code, parsed.sessionToken);
+          }
           resolve({ status: res.statusCode, headers: res.headers, body: parsed, raw: data });
         });
       }
@@ -97,7 +110,11 @@ async function runTests() {
     assert.equal(regRes.body.ok, true);
     const codeA = regRes.body.code;
     assert.match(codeA, /^\d{6}$/, 'Allocated code must be 6 digits');
+    assert.match(regRes.body.sessionToken, /^[a-f0-9]{64}$/, 'Registration must return an opaque session token');
     assert.equal(regRes.body.summary.name, 'Lt. Vikram Rathore');
+
+    const unauthenticatedRead = await requestJson(baseUrl, `/api/accounts/${codeA}`, { noAuth: true });
+    assert.equal(unauthenticatedRead.status, 401, 'Account reads require a server session');
 
     const dupReg = await requestJson(baseUrl, '/api/accounts/register', {
       method: 'POST',
@@ -117,8 +134,9 @@ async function runTests() {
       method: 'POST',
       body: { code: '000000' }
     });
-    assert.equal(badLogin.status, 404, 'Unknown account login must return 404');
-    console.log('✓ [1] Authentication (registration, collision guard, login, 404 check) passed');
+    assert.equal(badLogin.status, 401, 'Unknown account login must not reveal whether the code exists');
+    assert.match(loginRes.body.sessionToken, /^[a-f0-9]{64}$/);
+    console.log('✓ [1] Authentication (registration, session login, and non-enumerating failure) passed');
 
     // -------------------------------------------------------------------------
     // 2. Authorisation, Account Isolation & Prototype Pollution Protection
@@ -129,6 +147,10 @@ async function runTests() {
     });
     const codeB = regB.body.code;
     assert.notEqual(codeA, codeB, 'Each registered cadet must receive an isolated 6-digit code');
+    const crossAccountRead = await requestJson(baseUrl, `/api/accounts/${codeB}`, {
+      headers: { Authorization: 'Bearer ' + loginRes.body.sessionToken }
+    });
+    assert.equal(crossAccountRead.status, 403, 'A session cannot access a different account');
 
     const pollutedBody = '{"record":{"vaani":{"name":"Cadet A","xp":250,"__proto__":{"polluted":true}}}}';
     const putPolluted = await requestJson(baseUrl, `/api/accounts/${codeA}`, {
@@ -477,6 +499,18 @@ async function runTests() {
     assert.equal(briefingRes.body.ok, true);
     assert.ok(briefingRes.body.pose);
     assert.ok(briefingRes.body.directive);
+
+    const logout = await requestJson(baseUrl, '/api/accounts/logout', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + loginRes.body.sessionToken },
+      body: {}
+    });
+    assert.equal(logout.status, 200);
+    const revokedSessionRead = await requestJson(baseUrl, `/api/accounts/${codeA}`, {
+      noAuth: true,
+      headers: { Authorization: 'Bearer ' + loginRes.body.sessionToken }
+    });
+    assert.equal(revokedSessionRead.status, 401, 'Logout revokes the server-side session');
     console.log('✓ [24] Arena checksum/scoring/privacy, Officer Vaani briefing API, and frontend compatibility passed');
 
     console.log('\nPASS: All 24 VAANI Backend Master test suites succeeded.');

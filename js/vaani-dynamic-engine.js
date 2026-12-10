@@ -18,6 +18,7 @@
   // Capture native fetch at startup so synthetic test stubs on window.fetch
   // are never polluted by background account/leaderboard sync calls.
   const nativeFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+  const API_SESSION_KEY = 'vaani_api_session_v1';
 
   // Capture initial URL deep-link parameters before boot replaceState can run
   let initialBootParams = { v: '', id: '' };
@@ -63,17 +64,119 @@
     return base ? base + cleanPath : cleanPath;
   }
 
+  function readApiSession() {
+    try {
+      const session = JSON.parse(window.sessionStorage.getItem(API_SESSION_KEY) || 'null');
+      if (!session || !/^\d{6}$/.test(String(session.code || '')) || !/^[a-f0-9]{64}$/i.test(String(session.token || '')) || Number(session.expiresAt) <= Date.now()) {
+        window.sessionStorage.removeItem(API_SESSION_KEY);
+        return null;
+      }
+      return session;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function storeApiSession(code, payload) {
+    if (!payload || !/^[a-f0-9]{64}$/i.test(String(payload.sessionToken || '')) || !Number.isFinite(Number(payload.sessionExpiresAt))) return false;
+    try {
+      window.sessionStorage.setItem(API_SESSION_KEY, JSON.stringify({
+        code: String(code),
+        token: String(payload.sessionToken).toLowerCase(),
+        expiresAt: Number(payload.sessionExpiresAt)
+      }));
+      return true;
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function clearApiSession() {
+    try { window.sessionStorage.removeItem(API_SESSION_KEY); } catch (_e) {}
+  }
+
+  async function ensureApiAccountSession(code, registerIfMissing) {
+    const clean = String(code || '').trim();
+    if (!nativeFetch || isStaticOnlyHostWithoutApiBase() || !/^\d{6}$/.test(clean)) return false;
+    const existing = readApiSession();
+    if (existing && existing.code === clean) return true;
+
+    async function requestSession(path, body) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(function () { controller.abort(); }, 3500) : null;
+      try {
+        const response = await nativeFetch(resolveApiUrl(path), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(body),
+          signal: controller ? controller.signal : undefined
+        });
+        const payload = await response.json();
+        return { response: response, payload: payload };
+      } catch (_e) {
+        return null;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    const login = await requestSession('/api/accounts/login', { code: clean });
+    if (login && login.response.ok && storeApiSession(clean, login.payload)) return true;
+    if (!registerIfMissing || !login || login.response.status !== 401) return false;
+
+    const registration = await requestSession('/api/accounts/register', {
+      code: clean,
+      name: typeof State !== 'undefined' ? State.name : 'Cadet',
+      serviceForce: typeof State !== 'undefined' ? State.serviceForce : 'army',
+      record: {
+        vaani: typeof State !== 'undefined' ? State : {},
+        vbv: typeof DATA !== 'undefined' ? DATA : {}
+      }
+    });
+    if (registration && registration.response.ok && storeApiSession(clean, registration.payload)) return true;
+    if (registration && registration.response.status === 409) {
+      const retry = await requestSession('/api/accounts/login', { code: clean });
+      return Boolean(retry && retry.response.ok && storeApiSession(clean, retry.payload));
+    }
+    return false;
+  }
+
+  async function endApiAccountSession() {
+    const session = readApiSession();
+    if (!session) return false;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
+    try {
+      await callVaaniApi('/api/accounts/logout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
+        signal: controller ? controller.signal : undefined
+      });
+    } catch (_e) {}
+    finally { if (timer) clearTimeout(timer); }
+    clearApiSession();
+    return true;
+  }
+
   function callVaaniApi(apiPath, options) {
     if (!nativeFetch || isStaticOnlyHostWithoutApiBase()) {
       return Promise.reject(new Error('STATIC_HOST_NO_BACKEND'));
     }
-    return nativeFetch(resolveApiUrl(apiPath), options);
+    const session = readApiSession();
+    const nextOptions = Object.assign({}, options || {});
+    const headers = Object.assign({}, nextOptions.headers || {});
+    if (session) headers.Authorization = 'Bearer ' + session.token;
+    nextOptions.headers = headers;
+    return nativeFetch(resolveApiUrl(apiPath), nextOptions);
   }
 
   window.VaaniApiConfig = {
     getApiBase: getConfiguredApiBase,
     resolveApiUrl: resolveApiUrl,
-    isStaticOnlyHost: isStaticOnlyHostWithoutApiBase
+    isStaticOnlyHost: isStaticOnlyHostWithoutApiBase,
+    ensureAccountSession: ensureApiAccountSession,
+    endAccountSession: endApiAccountSession
   };
 
   function escHtml(val) {
@@ -666,6 +769,14 @@
         if (manual && typeof toast === 'function') toast('Sign in with your 6-digit code to sync with the server.');
         return false;
       }
+      if (window.VaaniApiConfig && typeof window.VaaniApiConfig.ensureAccountSession === 'function') {
+        const authenticated = await window.VaaniApiConfig.ensureAccountSession(code, true);
+        if (!authenticated) {
+          this.setStatus('local');
+          if (manual && typeof toast === 'function') toast('Saved on this device. Server sync will retry when online.');
+          return false;
+        }
+      }
       if (manual && Date.now() - this.lastManualSyncAt < 2000) {
         if (typeof toast === 'function') toast('Score is already synchronized with the server.');
         return true;
@@ -711,6 +822,8 @@
     async fetchRemoteAccount(code) {
       if (!nativeFetch || isStaticOnlyHostWithoutApiBase() || !/^\d{6}$/.test(String(code || ''))) return null;
       try {
+        if (window.VaaniApiConfig && typeof window.VaaniApiConfig.ensureAccountSession === 'function' &&
+            !await window.VaaniApiConfig.ensureAccountSession(code, false)) return null;
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
         const res = await callVaaniApi('/api/accounts/' + encodeURIComponent(code), {
@@ -732,6 +845,17 @@
   window.VaaniSync = VaaniSync;
 
   function bindAccountAndStateHooks() {
+    if (typeof window.createNewAccount === 'function' && !window.createNewAccount.__vaaniDynamicWrapped) {
+      const origCreate = window.createNewAccount;
+      const wrappedCreate = async function () {
+        const code = await origCreate.apply(this, arguments);
+        await ensureApiAccountSession(code, true);
+        return code;
+      };
+      wrappedCreate.__vaaniDynamicWrapped = true;
+      window.createNewAccount = wrappedCreate;
+    }
+
     if (typeof window.persistCombinedAccount === 'function' && !window.persistCombinedAccount.__vaaniDynamicWrapped) {
       const origPersist = window.persistCombinedAccount;
       const wrappedPersist = async function () {
@@ -758,6 +882,7 @@
         } catch (_e) {}
         const res = await origLogin.apply(this, arguments);
         if (res && res.ok) {
+          await ensureApiAccountSession(clean, true);
           VaaniSync.schedulePush();
           emitStateChanged({ source: 'loginWithCode', code: clean });
           return res;
@@ -776,6 +901,7 @@
             if (savedLocally) {
               const retryRes = await origLogin.call(this, clean);
               if (retryRes && retryRes.ok) {
+                await ensureApiAccountSession(clean, false);
                 VaaniSync.setStatus('synced', Date.now());
                 emitStateChanged({ source: 'loginWithCodeRemote', code: clean });
               }

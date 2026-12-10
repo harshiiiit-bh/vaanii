@@ -356,6 +356,15 @@ async function logout(){
       return false;
     }
   }
+  try{
+    if(window.VaaniSync&&typeof window.VaaniSync.pushNow==='function'){
+      if(window.VaaniSync.syncTimer){clearTimeout(window.VaaniSync.syncTimer);window.VaaniSync.syncTimer=null;}
+      const deadline=Date.now()+5000;
+      while(window.VaaniSync.inFlight&&Date.now()<deadline) await new Promise(resolve=>setTimeout(resolve,50));
+      if(!window.VaaniSync.inFlight) await window.VaaniSync.pushNow(false);
+    }
+    if(window.VaaniApiConfig&&typeof window.VaaniApiConfig.endAccountSession==='function') await window.VaaniApiConfig.endAccountSession();
+  }catch(e){}
   clearSessionCode();
   ACTIVE_CODE = null;
   dataLoaded = false;

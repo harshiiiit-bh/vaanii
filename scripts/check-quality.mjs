@@ -693,7 +693,7 @@ try{
 
 /* Arena command-console integrity audit. */
 try {
-  const arena = readFileSync('js/vaani-arena.js','utf8');
+  const arena = readFileSync('js/vaani-arena.js','utf8').replace(/\r\n/g, '\n');
   const arenaCss = readFileSync('vaani-arena-briefing.css','utf8');
   const officerSource = readFileSync('js/vaani-character-elite.js','utf8');
   const pageSource = readFileSync('index.html','utf8');
@@ -769,7 +769,7 @@ try {
   if (!arena.includes('Leaderboard after attempt')) throw new Error('Fair-play lock copy is missing.');
   if (!arena.includes('function questionPromptHtml(q)')) throw new Error('Official question segmentation renderer is missing.');
   if (!arena.includes('vx-question-parts')) throw new Error('Arena question segmentation markup is missing.');
-  if (!readFileSync('data/pyq/cds-2013-II.js','utf8').includes('"parts": [\n      "When the artist had started",\n      "singing a popular song",\n      "in chorus",\n      "everyone in the audience joined"')) throw new Error('CDS 2013-II Q75 P/Q/R/S source parts are missing.');
+  if (!readFileSync('data/pyq/cds-2013-II.js','utf8').replace(/\r\n/g, '\n').includes('"parts": [\n      "When the artist had started",\n      "singing a popular song",\n      "in chorus",\n      "everyone in the audience joined"')) throw new Error('CDS 2013-II Q75 P/Q/R/S source parts are missing.');
   if (!pageSource.includes('js/vaani-info-center.js?v=20261004-release7')) throw new Error('Question-parts feature release cache key is outdated.');
   if (!readFileSync('data/pyq/cds-2009-II.js','utf8').includes('from behind a curtain (P) he held it in such a manner (Q) bringing the light (R) that it fell slantwise on her face. (S)')) throw new Error('CDS 2009-II Q73 P/Q/R/S source correction is missing.');
   const fairPlayInfo=readFileSync('js/vaani-info-center.js','utf8');
