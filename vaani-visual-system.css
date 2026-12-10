@@ -99,6 +99,19 @@ body[data-theme="dark"] {
   --card-bg: var(--vaani-surface);
 }
 
+.gsearch-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.gsearch-item:focus-visible {
+  outline: 2px solid var(--vaani-brass);
+  outline-offset: 2px;
+}
+
 html { background: var(--vaani-canvas); scroll-padding-top: 1rem; }
 body { background: var(--vaani-canvas); color: var(--vaani-ink); }
 main { color: var(--vaani-ink); }

@@ -2930,6 +2930,29 @@ function closeGlobalSearch(restoreFocus){
   __gsearchReturnFocus = null;
   if(restoreFocus !== false && wasOpen && target && target.isConnected && typeof target.focus === 'function') target.focus();
 }
+function activateGlobalSearchResult(kind,id){
+  closeGlobalSearch();
+  if(kind==='lesson') return openTopic(id);
+  if(kind==='vocabulary') return openWord(id);
+  if(kind==='pyq') return pvOpenSearchResult(id);
+  if(kind==='practice'){
+    const item=PRACTICE.find(entry=>entry.id===id);
+    if(item) return openPractice(item);
+  }
+  if(kind==='reading'){
+    const item=READING.find(entry=>entry.id===id);
+    if(item) return openReading(item);
+  }
+}
+const globalSearchResults=document.getElementById('gsearchResults');
+if(globalSearchResults) globalSearchResults.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-search-kind][data-search-id]');
+  if(!button || !globalSearchResults.contains(button)) return;
+  activateGlobalSearchResult(button.dataset.searchKind,button.dataset.searchId);
+});
+function globalSearchItem(kind,id,title,description){
+  return `<button class="gsearch-item" type="button" data-search-kind="${escapeHtmlVaani(kind)}" data-search-id="${escapeHtmlVaani(id)}"><span class="gi-title">${escapeHtmlVaani(title)}</span><span class="gi-sub">${escapeHtmlVaani(description)}</span></button>`;
+}
 function renderGlobalSearch(){
   const term = (document.getElementById('globalSearch').value||'').trim().toLowerCase();
   const results = document.getElementById('gsearchResults');
@@ -2949,23 +2972,23 @@ function renderGlobalSearch(){
   let html='';
   if(lessons.length){
     html += `<div class="gsearch-group-label">Lessons</div>` + lessons.map(g=>
-      `<div class="gsearch-item" onclick="closeGlobalSearch();openTopic('${g.id}')"><span class="gi-title">${g.icon} ${g.title}</span><span class="gi-sub">${g.desc}</span></div>`).join('');
+      globalSearchItem('lesson',g.id,`${g.icon} ${g.title}`,g.desc)).join('');
   }
   if(vocab.length){
     html += `<div class="gsearch-group-label">Vocabulary</div>` + vocab.map(v=>
-      `<div class="gsearch-item" onclick="closeGlobalSearch();openWord('${v.id}')"><span class="gi-title">${v.w}</span><span class="gi-sub">${v.meanEn}</span></div>`).join('');
+      globalSearchItem('vocabulary',v.id,v.w,v.meanEn)).join('');
   }
   if(pyqs.length){
     html += `<div class="gsearch-group-label">Previous Year Questions (${pyqs.length}${pyqs.length===6?'+':''})</div>` + pyqs.map(q=>
-      `<div class="gsearch-item" onclick="closeGlobalSearch();pvOpenSearchResult('${q._id}')"><span class="gi-title">${(PYQ_EXAM_INFO[q._exam]&&PYQ_EXAM_INFO[q._exam].short)||'NDA'} ${q.s} ${q.y} · ${q.sec}</span><span class="gi-sub">${q.q.slice(0,90)}${q.q.length>90?'…':''}</span></div>`).join('');
+      globalSearchItem('pyq',q._id,`${(PYQ_EXAM_INFO[q._exam]&&PYQ_EXAM_INFO[q._exam].short)||'NDA'} ${q.s} ${q.y} · ${q.sec}`,`${q.q.slice(0,90)}${q.q.length>90?'…':''}`)).join('');
   }
   if(practice.length){
     html += `<div class="gsearch-group-label">Practice</div>` + practice.map(p=>
-      `<div class="gsearch-item" onclick="closeGlobalSearch();switchView('pyq')"><span class="gi-title">${p.icon} ${p.title}</span><span class="gi-sub">${p.desc}</span></div>`).join('');
+      globalSearchItem('practice',p.id,`${p.icon} ${p.title}`,p.desc)).join('');
   }
   if(reading.length){
     html += `<div class="gsearch-group-label">Reading</div>` + reading.map(r=>
-      `<div class="gsearch-item" onclick="closeGlobalSearch();switchView('pyq')"><span class="gi-title">${r.icon} ${r.title}</span><span class="gi-sub">${r.time}</span></div>`).join('');
+      globalSearchItem('reading',r.id,`${r.icon} ${r.title}`,r.time)).join('');
   }
   results.innerHTML = html;
 }
@@ -4320,7 +4343,7 @@ function openPractice(p){
   });
   currentTopic={id:p.id,title:p.title};
   renderQuizPane(p.id, quiz);
-  lastListView='practice';
+  lastListView='pyq';
   switchView('topic');
 }
 function renderReadingGrid(){
@@ -4350,7 +4373,7 @@ function openReading(r){
   setTimeout(()=>renderQuizPane(r.id, r.q.map(q=>({q:q.s,opts:q.opts,ans:q.ans,exp:q.exp}))),0);
   document.getElementById('pane-quiz').style.display='block';
   document.getElementById('pane-quiz').classList.add('active');
-  lastListView='reading';
+  lastListView='pyq';
   switchView('topic');
 }
 function renderTestsGrid(){
@@ -4368,7 +4391,7 @@ function renderTestsGrid(){
       document.getElementById('pane-quiz').classList.add('active');
       currentTopic={id:t.id,title:t.title};
       renderQuizPane(t.id, buildGenericQuiz(t.n));
-      lastListView='tests';
+       lastListView='pyq';
       switchView('topic');
     };
     grid.appendChild(div);
