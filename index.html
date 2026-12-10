@@ -69,7 +69,7 @@
 <link rel="stylesheet" href="vaani-mobile-redesign-v3.css?v=20261004-deepclean1">
 <link rel="stylesheet" href="vaani-stability.css?v=20261015-stability1">
 <link rel="stylesheet" href="vaani-dynamic.css?v=20261030-dynamic1">
-<link rel="stylesheet" href="vaani-visual-system.css?v=20261210-3">
+<link rel="stylesheet" href="vaani-visual-system.css?v=20261210-dashboard1">
 </head>
 <body data-theme="light">
 
@@ -199,6 +199,7 @@
       <button class="info-trigger" id="infoBtn" onclick="openInfoCenter()" aria-label="Open Officer VAANI information guide" title="Officer VAANI Guide"><span class="info-i">i</span></button>
       <div class="brand"><img class="vaani-brand-logo" src="https://gcdn.picsart.com/cloud-storage/139d6748-1bf1-4286-b8d6-03414b61deb6.png" alt="" width="42" height="42" loading="eager" decoding="async" fetchpriority="high"><span class="brand-name">VAANI</span></div>
     </div>
+      <button class="hamburger" id="hamburgerBtn" type="button" onclick="toggleMobileNav()" aria-label="Open navigation menu" aria-controls="vaaniMainNav" aria-expanded="false">☰</button>
     <nav class="mainnav" id="vaaniMainNav" aria-label="Main">
       <button data-view="dashboard" class="active" aria-current="page">Dashboard</button>
       <button data-view="grammar">Grammar</button>
@@ -239,10 +240,11 @@
 
 <!-- BOTTOM NAV (mobile/tablet <1024px) -->
 <nav class="bottomnav" id="bottomNav" aria-label="Primary">
-  <button data-view="dashboard" class="active" aria-current="page" onclick="switchView('dashboard')"><span class="bn-ico">🏠</span>Home</button>
-  <button data-view="grammar" onclick="switchView('grammar')"><span class="bn-ico">📘</span>Learn</button>
-  <button data-view="pyq" onclick="switchView('pyq')"><span class="bn-ico">🎯</span>Practice</button>
-  <button data-view="vocab" onclick="switchView('vocab')"><span class="bn-ico">🗂️</span>Vocab</button>
+  <button data-view="dashboard" class="active" aria-current="page" onclick="switchView('dashboard')"><span class="bn-ico">🏠</span>Dashboard</button>
+  <button data-view="grammar" onclick="switchView('grammar')"><span class="bn-ico">📘</span>Grammar</button>
+  <button data-view="journey" onclick="switchView('journey')"><span class="bn-ico">🎓</span>Academy</button>
+  <button data-view="pyq" onclick="switchView('pyq')"><span class="bn-ico">🎯</span>PYQ</button>
+  <button data-view="games" onclick="switchView('games')"><span class="bn-ico">⚔️</span>Arena</button>
   <button type="button" onclick="openMoreSheet()"><span class="bn-ico">☰</span>More</button>
 </nav>
 
@@ -300,40 +302,6 @@
 
 <!-- ============ DASHBOARD ============ -->
 <section class="view active vd-dash" id="view-dashboard">
-
-  <!-- ===== QUICK ACCESS ===== -->
-  <div class="vh-quickaccess vd-qa reveal">
-    <button class="vh-qa vd-qa-btn" onclick="switchView('grammar')">
-      <span class="vd-qa-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5v-13Z"/></svg>
-      </span>
-      <span>Academy</span>
-    </button>
-    <button class="vh-qa vd-qa-btn" onclick="switchView('pyq')">
-      <span class="vd-qa-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.3"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
-      </span>
-      <span>PYQ</span>
-    </button>
-    <button class="vh-qa vd-qa-btn" onclick="switchView('games')">
-      <span class="vd-qa-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5 17 7M6.5 6.5 17 17M4 20l2.5-2.5M20 4l-2.5 2.5M4 4l3 .5.5 3M20 20l-3-.5-.5-3"/></svg>
-      </span>
-      <span>Arena</span>
-    </button>
-    <button class="vh-qa vd-qa-btn" onclick="switchView('vocab')">
-      <span class="vd-qa-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5C4 5.1 5.1 4 6.5 4H18a1 1 0 0 1 1 1v13.5a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 17V6.5Z"/><path d="M4 17c0-1.1.9-2 2-2h13"/><path d="M8 8h7"/></svg>
-      </span>
-      <span>Vocab</span>
-    </button>
-    <button class="vh-qa vd-qa-btn" onclick="switchView('profile')">
-      <span class="vd-qa-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5"/></svg>
-      </span>
-      <span>Profile</span>
-    </button>
-  </div>
 
   <!-- ===== HERO — Mission Briefing plate ===== -->
   <div class="vd-hero reveal">
@@ -407,11 +375,30 @@
 
   </div>
 
-  <!-- ===== MISTAKE NOTEBOOK (spaced review) -->
-  <div class="card vd-card reveal review-widget" id="reviewWidgetCard" style="margin-top:22px;padding:26px">
-    <div class="panel-title"><span class="bar"></span>Mistake Notebook</div>
-    <div id="reviewWidgetBody"></div>
-  </div>
+  <!-- ===== QUICK ACCESS ===== -->
+  <section class="vd-quickaccess-section reveal" aria-labelledby="vdQuickAccessTitle">
+    <div class="vd-section-heading"><div><span class="vd-section-eyebrow">Your workspaces</span><h2 id="vdQuickAccessTitle">Quick Access</h2></div></div>
+    <div class="vh-quickaccess vd-qa">
+      <button class="vh-qa vd-qa-btn" type="button" onclick="switchView('grammar')" aria-label="Open Grammar">
+        <span class="vd-qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5v-13Z"/></svg></span><span>Grammar</span>
+      </button>
+      <button class="vh-qa vd-qa-btn" type="button" onclick="switchView('journey')" aria-label="Open the Grammar Academy">
+        <span class="vd-qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.4 5 5.5.8-4 3.9.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.9 5.5-.8L12 3Z"/></svg></span><span>Academy</span>
+      </button>
+      <button class="vh-qa vd-qa-btn" type="button" onclick="switchView('vocab')" aria-label="Open Vocabulary">
+        <span class="vd-qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5C4 5.1 5.1 4 6.5 4H18a1 1 0 0 1 1 1v13.5a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 17V6.5Z"/><path d="M4 17c0-1.1.9-2 2-2h13"/><path d="M8 8h7"/></svg></span><span>Vocabulary</span>
+      </button>
+      <button class="vh-qa vd-qa-btn" type="button" onclick="switchView('pyq')" aria-label="Open Previous Year Questions">
+        <span class="vd-qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.3"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span><span>PYQ</span>
+      </button>
+      <button class="vh-qa vd-qa-btn" type="button" onclick="switchView('games')" aria-label="Open Arena">
+        <span class="vd-qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5 17 7M6.5 6.5 17 17M4 20l2.5-2.5M20 4l-2.5 2.5M4 4l3 .5.5 3M20 20l-3-.5-.5-3"/></svg></span><span>Arena</span>
+      </button>
+      <button class="vh-qa vd-qa-btn" type="button" onclick="switchView('books')" aria-label="Open Book Reading">
+        <span class="vd-qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5v-13Z"/><path d="M7 8h2M15 8h2"/></svg></span><span>Book Reading</span>
+      </button>
+    </div>
+  </section>
 
   <!-- ===== MISSION BRIEFING — Today's Focus + Continue + Recommended, one frame ===== -->
   <div class="vd-briefing reveal">
@@ -474,10 +461,16 @@
         <button class="btn ghost" style="margin-top:8px;width:100%;justify-content:center" id="dashWordToBook" type="button">＋ Save to Book Reading Register</button>
       </div>
       <div style="padding:22px 26px">
-        <div class="panel-title"><span class="bar"></span>Daily Missions</div>
+        <div class="panel-title"><span class="bar"></span>Today's Plan</div>
         <div id="missionList"></div>
       </div>
     </div>
+  </div>
+
+  <!-- ===== MISTAKE NOTEBOOK (spaced review) -->
+  <div class="card vd-card reveal review-widget" id="reviewWidgetCard" style="margin-top:22px;padding:26px">
+    <div class="panel-title"><span class="bar"></span>Mistake Notebook</div>
+    <div id="reviewWidgetBody"></div>
   </div>
 
   <!-- ===== XP ARCADE ===== -->

@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(path.join(repoRoot, 'index.html'), 'utf8');
 const css = readFileSync(path.join(repoRoot, 'vaani-visual-system.css'), 'utf8');
+const app = readFileSync(path.join(repoRoot, 'js', 'app.js'), 'utf8');
 
-assert.match(html, /<link\b[^>]*href=["']vaani-visual-system\.css\?v=20261210-3["'][^>]*>/i);
-assert.ok(html.indexOf('vaani-visual-system.css?v=20261210-3') > html.indexOf('vaani-dynamic.css?v=20261030-dynamic1'), 'visual system stylesheet must load after the existing stylesheet stack');
+assert.match(html, /<link\b[^>]*href=["']vaani-visual-system\.css\?v=20261210-dashboard1["'][^>]*>/i);
+assert.ok(html.indexOf('vaani-visual-system.css?v=20261210-dashboard1') > html.indexOf('vaani-dynamic.css?v=20261030-dynamic1'), 'visual system stylesheet must load after the existing stylesheet stack');
 
 for (const token of ['--vaani-canvas', '--vaani-surface', '--vaani-ink', '--vaani-muted', '--vaani-brass', '--vaani-line', '--vaani-radius-card']) {
   assert.match(css, new RegExp(`${token}\\s*:`), `missing canonical token ${token}`);
@@ -50,6 +51,7 @@ assert.ok(contrast(darkMuted, darkCanvas) >= 4.5, 'dark muted text must meet WCA
 assert.ok(contrast(darkBrass, darkCanvas) >= 4.5, 'dark brass accents must remain readable');
 
 assert.match(css, /\[data-theme=["']dark["']\]/, 'dark theme overrides must remain explicit');
+assert.match(css, /#view-dashboard\s*\{[^}]*--bg:\s*var\(--vaani-canvas\)/s, 'dashboard should follow the active light/dark canvas tokens');
 assert.match(css, /@media\s*\([^)]*(?:max-width\s*:\s*3[2-9]\dpx|min-width\s*:\s*320px)/i, 'include narrow mobile layout rules for 320px screens');
 assert.match(css, /prefers-reduced-motion\s*:\s*reduce/i, 'motion must respect reduced-motion preferences');
 assert.match(css, /@media\s*\(max-width:\s*380px\)[\s\S]*?\.top-right\s+\.streak-pill\s*\{[^}]*display:\s*flex/i, 'compact mobile header must keep streak status visible');
@@ -61,5 +63,14 @@ for (const selector of ['#vaaniMainNav', '.bottomnav', '.bottom-sheet', '#view-d
 for (const id of ['view-dashboard', 'view-grammar', 'view-vocab', 'view-books', 'view-pyq', 'view-games', 'bottomNav', 'moreSheet', 'themeBtn']) {
   assert.match(html, new RegExp(`id=["']${id}["']`), `existing feature hook ${id} must remain in the application shell`);
 }
+
+assert.match(html, /id=["']hamburgerBtn["'][^>]*aria-controls=["']vaaniMainNav["']/, 'mobile navigation toggle must be present and linked to the main navigation');
+const bottomNav = html.match(/<nav class="bottomnav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+for (const route of ['dashboard', 'grammar', 'journey', 'pyq', 'games']) {
+  assert.ok(bottomNav.includes(`data-view="${route}"`), `mobile primary navigation must include ${route}`);
+}
+assert.match(app, /const bottomNavView = name === 'journey' \? 'journey' : navView;/, 'Academy route should receive its own active mobile state');
+assert.match(app, /label:'Vocabulary',action:"sheetGo\('vocab'\)"/, 'More menu should retain a direct Vocabulary route');
+assert.match(app, /label:'Arena',action:"sheetGo\('games'\)"/, 'More menu should retain a direct Arena route');
 
 console.log('VAANI visual system checks passed: final stylesheet order, canonical light/dark tokens, six priority screens, mobile and reduced-motion hooks.');

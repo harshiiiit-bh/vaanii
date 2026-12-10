@@ -615,6 +615,7 @@ function switchView(name, options={}){
   // Keep both navigation surfaces in sync and expose the current destination
   // to assistive technology. Detail views inherit their parent section's state.
   const navView = ({journey:'grammar',topic:'grammar','compare-detail':'compare',worddetail:'vocab',vocab90:'vocab'})[name] || name;
+  const bottomNavView = name === 'journey' ? 'journey' : navView;
   document.querySelectorAll('#vaaniMainNav button').forEach(b=>{
     const current=b.dataset.view===navView;
     b.classList.toggle('active',current);
@@ -622,7 +623,7 @@ function switchView(name, options={}){
     else b.removeAttribute('aria-current');
   });
   document.querySelectorAll('.bottomnav button').forEach(b=>{
-    const current=b.dataset.view===navView;
+    const current=b.dataset.view===bottomNavView;
     b.classList.toggle('active',current);
     if(current)b.setAttribute('aria-current','page');
     else b.removeAttribute('aria-current');
@@ -683,16 +684,18 @@ function forceRevealIn(viewEl){
 }
 function toggleMobileNav(){
   const nav=document.getElementById('vaaniMainNav'), btn=document.getElementById('hamburgerBtn');
+  if(!nav||!btn)return;
   const open=nav.classList.toggle('open');
   btn.classList.toggle('open',open);
   btn.textContent=open?'✕':'☰';
+  btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
   btn.setAttribute('aria-expanded',open?'true':'false');
   document.body.style.overflow=open?'hidden':'';
 }
 function closeMobileNav(){
   const nav=document.getElementById('vaaniMainNav'), btn=document.getElementById('hamburgerBtn');
   nav.classList.remove('open');
-  if(btn){btn.classList.remove('open');btn.textContent='☰';btn.setAttribute('aria-expanded','false');}
+  if(btn){btn.classList.remove('open');btn.textContent='☰';btn.setAttribute('aria-label','Open navigation menu');btn.setAttribute('aria-expanded','false');}
   document.body.style.overflow='';
 }
 document.addEventListener('keydown',(e)=>{
@@ -6388,6 +6391,8 @@ function showSheetMenu(){
   document.getElementById('sheetTitle').textContent='More';
   document.getElementById('sheetBackBtn').style.display='none';
   const items=[
+    {icon:'📚',label:'Vocabulary',action:"sheetGo('vocab')"},
+    {icon:'⚔️',label:'Arena',action:"sheetGo('games')"},
     {icon:'👤',label:'Profile',action:"sheetGo('profile')"},
     {icon:'🎖️',label:'Achievements',action:"sheetGo('games')"},
     {icon:'★',label:'Bookmarks',action:"showSheetBookmarks()"},
