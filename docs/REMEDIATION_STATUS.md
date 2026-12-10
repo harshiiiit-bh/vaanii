@@ -6,6 +6,8 @@ All code changes in this remediation are on branch `remediation/audit-fixes-dec-
 ## Implemented in this branch
 
 - Express static-file serving now uses an explicit public-asset allowlist. Request paths are repeatedly decoded and normalized before file-serving decisions; dot-directories and internal configuration/repository paths are blocked.
+- Production Express now fails closed for the legacy six-digit-code-only account, progress mutation, leaderboard-sync and Arena routes until authenticated ownership is implemented. Local development retains these routes for compatibility and regression tests.
+- Leaderboard search is name-only; it no longer matches raw account codes and displays no account-code fragments.
 - Express reverse-proxy trust is opt-in and bounded using `VAANI_TRUST_PROXY_HOPS`; it is not blindly set to `true`.
 - The Express rate limiter now expires old IP buckets, has a capacity limit, and uses a lower global threshold. The synthetic `x-vaani-test-ratelimit` header only works in an isolated test process.
 - Account sync now sends `merge: true` so the server merges supported progress maps instead of replacing a complete record from a stale tab.
@@ -26,7 +28,7 @@ The inspected live privileges showed anonymous execution for the current public 
 
 ## Remaining work — not safely fixable through repository-only edits
 
-1. **Account authentication:** the Express API still trusts a six-digit code as the sole credential. A proper solution needs a data-preserving account-claim/recovery migration (preferably Supabase Auth), server-side authorization, and frontend changes. Do not expose the Express backend publicly until this is resolved or its account APIs are disabled.
+1. **Account authentication:** the six-digit code remains the only credential in the legacy data model. Production account/progress endpoints are now disabled by default, but the final solution still needs a data-preserving account-claim/recovery migration (preferably Supabase Auth), server-side authorization and frontend changes.
 2. **Express Arena:** match registration and score submission still need durable ownership and server-side scoring. A secure redesign must preserve active matches and coordinate the Express routes and clients.
 3. **Supabase Arena:** public `SECURITY DEFINER` leaderboard/submission RPCs remain. Removing anonymous execution immediately could break the existing browser Arena client; move the client to an authenticated Edge Function/API first, then revoke the RPC grants and verify scoring against frozen question snapshots.
 4. **Live hosting:** the Express backend hosting provider/URL has not been identified. Deploying the patched `server.js` and setting `VAANI_TRUST_PROXY_HOPS` must be done in the actual host dashboard after confirming the provider's proxy topology.
