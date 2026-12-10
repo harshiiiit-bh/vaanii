@@ -61,6 +61,8 @@ jobs:
         run: node scripts/test-backend-master.mjs
       - name: Test Infrastructure, CORS, Health Probes, Disaster Recovery & 23 User Journeys
         run: node scripts/test-infrastructure-master.mjs
+      - name: Verify production blocks legacy unauthenticated identity APIs
+        run: node scripts/test-production-api-guard.mjs
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
