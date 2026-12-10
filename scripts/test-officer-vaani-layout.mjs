@@ -17,7 +17,7 @@ assert.match(officerPanel, /<h2[^>]*>Officer Vaani<\/h2>/i, 'Officer Vaani must 
 assert.match(officerPanel, /Your Training Officer/i, 'the heading must include its short subtitle');
 assert.match(officerPanel, /<div class="vd-officer-heading">/i, 'Officer Vaani heading must not use the global sticky header element');
 assert.doesNotMatch(officerPanel, /<header\\b/i, 'Officer panel must not nest a global page header');
-assert.match(officerPanel, /src="assets\\/officer-vaani\\.svg"/i, 'dashboard must use the local commissioned Officer Vaani artwork');
+assert.match(officerPanel, /src="assets\/officer-vaani\.svg"/i, 'dashboard must use the local commissioned Officer Vaani artwork');
 assert.doesNotMatch(officerPanel, /cdn-ai-hs\.picsart\.com/i, 'the old remote cartoon artwork must not remain in the Officer panel');
 assert.match(officerPanel, /class="vd-officer-stage"/, 'the artwork must remain inside its dedicated stage');
 assert.match(officerPanel, /class="vd-officer-image"[^>]*object-fit|class="vd-officer-image"/, 'the original artwork element must remain available');
