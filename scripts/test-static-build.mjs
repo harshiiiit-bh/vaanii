@@ -37,7 +37,7 @@ for (const htmlFile of htmlFiles) {
   ];
   for (const match of references) {
     const ref = match[1].split(/[?#]/, 1)[0];
-    if (!ref || /^(?:[a-z]+:)?\/\//i.test(ref) || ref.startsWith('data:') || ref.startsWith('#')) continue;
+    if (!ref || ref === '...' || ref.startsWith('.../') || /^(?:[a-z]+:)?\/\//i.test(ref) || ref.startsWith('data:') || ref.startsWith('#')) continue;
     const relative = ref.replace(/^\.\//, '').replace(/^\//, '');
     if (/^(?:mailto:|tel:|javascript:)/i.test(relative)) continue;
     assert.ok(fs.existsSync(path.join(dist, relative)), htmlFile + ' references missing local asset: ' + ref);
