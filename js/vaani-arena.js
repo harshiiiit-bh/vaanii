@@ -865,9 +865,8 @@
     }
 
     // Older local matches may have been created while Supabase rejected
-    // registration. Their compact local history stores only the match code,
-    // not the frozen question payload. Rebuild that deterministic snapshot
-    // before trying to register the match again.
+    // registration. Rebuild their deterministic question snapshot before
+    // allowing the host to publish or submit against the match.
     try {
       freezeMatchQuestions(m);
       var ids = Array.isArray(m.frozenQuestionIds) ? m.frozenQuestionIds : [];
@@ -882,12 +881,43 @@
     }
 
     return A.sync.registerMatch(m).then(function(payload) {
+      if (!payload || payload.ok !== true || payload.code !== m.code) {
+        throw new Error((payload && payload.error) || 'Supabase did not confirm the match record.');
+      }
       S._boardErrorMessage = '';
       return applySharedMatchMetadata(m, payload);
     }).catch(function(error) {
       S._boardErrorMessage = error && error.message ? error.message : 'Match registration failed.';
       console.error('[Arena] Shared match registration failed:', error);
       return null;
+    });
+  }
+
+  // Every participant must verify the shared match exists before the test can
+  // start. Hosts register it; joiners fetch its server-stored question snapshot.
+  function ensureSharedMatchRegistered(m) {
+    if (!m || !m.code || !A.sync) {
+      return Promise.reject(new Error('No valid Arena match is available.'));
+    }
+    if (isHost(m.code)) {
+      return registerSharedMatchMetadata(m).then(function(saved) {
+        if (!saved) throw new Error(S._boardErrorMessage || 'The host match has not been saved to the shared database.');
+        return saved;
+      });
+    }
+    if (typeof A.sync.getMatchMetadata !== 'function') {
+      return Promise.reject(new Error('Shared match verification is unavailable. Please reload VAANI.'));
+    }
+    return A.sync.getMatchMetadata(m.code).then(function(meta) {
+      if (!meta || meta.ok !== true || meta.code !== m.code) {
+        throw new Error('This invite is not registered on the shared server yet. Ask the host to create and share a newly saved match.');
+      }
+      applySharedMatchMetadata(m, meta);
+      S._boardErrorMessage = '';
+      return meta;
+    }).catch(function(error) {
+      S._boardErrorMessage = error && error.message ? error.message : 'Could not verify the shared match.';
+      throw error;
     });
   }
 
@@ -1280,27 +1310,55 @@
       var cancel=el('button','vx-btn ghost','Cancel');cancel.type='button';cancel.addEventListener('click',function(){go('home');});
       var make=el('button','vx-btn primary','Generate Arena invite →');make.type='button';
       if(max<1||seconds<=0){make.disabled=true;make.textContent='No valid questions / clock';}
+      var pendingMatch = null;
+      var deployStatus = el('p','vx-sub');
+      deployStatus.setAttribute('role','status');
+      deployStatus.setAttribute('aria-live','polite');
+      deployStatus.style.margin = '10px 0 0';
+      actionBar.appendChild(deployStatus);
+
       make.addEventListener('click',function(){
-        var expiresAt=new Date(d.deadline).getTime();
-        if(!expiresAt||expiresAt<=Date.now()){say('Pick a closing time in the future.');return;}
-        var match={
-          source:d.source,count:d.count,seconds:seconds,cap:Math.min(d.cap,MAX_PLAYERS),
-          shuffleOrder:d.shuffleOrder,seed:Math.floor(Math.random()*2176782335),expiresAt:expiresAt,
-          type:d.type,paperKey:d.paperKey,perQSeconds:d.perQOn?d.perQSeconds:0,negMark:d.negMark,
-          hostName:playerName(),hostAvatar:profileAvatarSnapshot()
-        };
-        match.code=A.encode(match);
-        var parsed=A.decode(match.code);
-        if(!parsed){say('Could not build a code from those settings.');return;}
-        parsed.hostName=match.hostName;
-        parsed.hostAvatar=match.hostAvatar;
-        freezeMatchQuestions(parsed);
-        S.match=parsed;
-        S.hostName=match.hostName;
-        markHost(parsed.code);
-        rememberMatch(parsed);
-        registerSharedMatchMetadata(parsed);
-        go('share');
+        if (make.disabled) return;
+
+        if (!pendingMatch) {
+          var expiresAt=new Date(d.deadline).getTime();
+          if(!expiresAt||expiresAt<=Date.now()){say('Pick a closing time in the future.');return;}
+          var match={
+            source:d.source,count:d.count,seconds:seconds,cap:Math.min(d.cap,MAX_PLAYERS),
+            shuffleOrder:d.shuffleOrder,seed:Math.floor(Math.random()*2176782335),expiresAt:expiresAt,
+            type:d.type,paperKey:d.paperKey,perQSeconds:d.perQOn?d.perQSeconds:0,negMark:d.negMark,
+            hostName:playerName(),hostAvatar:profileAvatarSnapshot()
+          };
+          match.code=A.encode(match);
+          pendingMatch=A.decode(match.code);
+          if(!pendingMatch){say('Could not build a code from those settings.');return;}
+          pendingMatch.hostName=match.hostName;
+          pendingMatch.hostAvatar=match.hostAvatar;
+          freezeMatchQuestions(pendingMatch);
+          S.match=pendingMatch;
+          S.hostName=match.hostName;
+          markHost(pendingMatch.code);
+          rememberMatch(pendingMatch);
+        }
+
+        make.disabled=true;
+        make.textContent='Saving match…';
+        deployStatus.textContent='Saving the match and its exact question set to the shared Arena database.';
+
+        registerSharedMatchMetadata(pendingMatch).then(function(saved){
+          if(!saved) throw new Error(S._boardErrorMessage || 'Supabase did not confirm this match. Please retry.');
+          S.match=pendingMatch;
+          S._boardError=false;
+          S._boardErrorMessage='';
+          go('share');
+        }).catch(function(error){
+          S._boardError=true;
+          S._boardErrorMessage=error && error.message ? error.message : 'Match registration failed.';
+          deployStatus.textContent='NOT SHARED · ' + S._boardErrorMessage + ' Select Retry match save. The invite has not been published.';
+          make.disabled=false;
+          make.textContent='Retry match save';
+          console.error('[Arena] Match deployment blocked:',error);
+        });
       });
       actionButtons.appendChild(cancel);actionButtons.appendChild(make);actionBar.appendChild(actionButtons);
       form.appendChild(actionBar);
@@ -1310,7 +1368,6 @@
 
   function screenShareV2(w) {
     var m = hydrateMatch(S.match);
-    registerSharedMatchMetadata(m);
     S.match = m;
     var hostName = matchHostName(m);
     var ownHost = isHost(m.code);
@@ -2158,9 +2215,28 @@
     var deploy=el('aside','vx-briefing-deploy');
     deploy.innerHTML='<div class="vx-briefing-deploy-mark">VAANI <span>ARENA</span></div><div class="vx-briefing-deploy-orbit" aria-hidden="true">✦</div><div class="vx-briefing-deploy-kicker">CADET, ARE YOU READY?</div><h3>Focus. Think.<br>Execute.</h3><p>Stay calm, manage your time and trust your preparation.</p>';
     var start=el('button','vx-btn primary vx-briefing-start','Begin match <span aria-hidden="true">→</span>');start.type='button';
-    start.addEventListener('click',function(){beginRun(qs);});
+    var hint=el('div','vx-briefing-hint');hint.textContent='Your timer starts after the shared match is verified.';
+    start.addEventListener('click',function(){
+      if(start.disabled)return;
+      start.disabled=true;
+      start.textContent='Verifying match…';
+      hint.textContent='Checking the host registration and locked question set…';
+      ensureSharedMatchRegistered(m).then(function(){
+        var activeMatch=S.match && S.match.code===m.code ? S.match : m;
+        var verifiedQuestions=A.questionsFor(activeMatch,playerName());
+        if(verifiedQuestions.length < Number(activeMatch.count || 0)){
+          throw new Error('The saved match question set is incomplete on this device. Ask the host to create a fresh invite.');
+        }
+        beginRun(verifiedQuestions);
+      }).catch(function(error){
+        start.disabled=false;
+        start.textContent='Retry match verification';
+        hint.textContent=error && error.message ? error.message : 'The shared match could not be verified. Your attempt has not started.';
+        console.error('[Arena] Join verification failed:',error);
+      });
+    });
     deploy.appendChild(start);
-    var hint=el('div','vx-briefing-hint');hint.textContent='Your timer starts immediately.';deploy.appendChild(hint);
+    deploy.appendChild(hint);
     lower.appendChild(deploy);panel.appendChild(lower);w.appendChild(panel);
   }
 
@@ -2469,17 +2545,27 @@
     recordAttempt(m.code,entry);
     if(typeof global.addXP==='function')global.addXP(score*2,'Arena match');
 
-    // Put the just-finished attempt into the local board immediately. The shared
-    // fetch can then fill in the other players without leaving the result page blank.
+    // Keep the local result immediately, but never submit it before the match
+    // is confirmed on the server. This removes the registration/submission race
+    // for the host and prevents joiners from writing scores to missing matches.
     S._boardError=false;
+    S._boardErrorMessage='';
     S.rows=reconcileLocalAttempt((Array.isArray(S.rows)?S.rows:[]).concat([entry]));
 
-    A.sync.submit(m.code,entry).then(function(){
+    ensureSharedMatchRegistered(m).then(function(){
+      return A.sync.submit(m.code,entry);
+    }).then(function(){
+      return A.sync.fetch(m.code);
+    }).then(function(rows){
+      S._boardError=false;
+      S._boardErrorMessage='';
+      S.rows=reconcileLocalAttempt(rows);
       go('result');
-    },function(){
+    }).catch(function(error){
       S._boardError=true;
-      // Keep the local result visible even when the network is temporarily down.
+      S._boardErrorMessage=error && error.message ? error.message : 'Your result is saved on this device but could not sync to the shared board.';
       S.rows=reconcileLocalAttempt(S.rows);
+      console.error('[Arena] Attempt sync failed:',error);
       go('result');
     });
   }
@@ -2528,19 +2614,11 @@
     S._boardError = false;
     S._boardErrorMessage = '';
     var own = S.result || previousAttempt(S.match.code);
-    var hostMustRegister = isHost(S.match.code);
-    var register = hostMustRegister ? registerSharedMatchMetadata(S.match) : Promise.resolve(true);
 
-    // IMPORTANT: submit only after registration has completed. Starting the
-    // fetch while constructing this chain caused the score request to race
-    // ahead of the match insert, so the RPC rejected it as "match not found".
-    return register.then(function(registered) {
-      if (hostMustRegister && !registered) {
-        throw new Error(S._boardErrorMessage || 'The match could not be registered on the shared board.');
-      }
-      if (own && own.pid) {
-        return A.sync.submit(S.match.code, own);
-      }
+    // Hosts must confirm registration; joiners must confirm the host's shared
+    // record exists. Only then may a saved score be retried or the board read.
+    return ensureSharedMatchRegistered(S.match).then(function() {
+      if (own && own.pid) return A.sync.submit(S.match.code, own);
       return true;
     }).then(function() {
       return A.sync.fetch(S.match.code);
