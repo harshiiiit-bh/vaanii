@@ -1564,7 +1564,7 @@ function pyqLearnConcept(qid){
    ============================================================ */
 const letters = ['a','b','c','d'];
 const TOPIC_ICONS = { 'Spotting Errors':'🔍', 'Vocabulary':'📚', 'Grammar':'✍️', 'Reading Comprehension':'📖', 'Sentence Arrangement (PQRS)':'🔀' };
-const PV = { screen:'home', paperKey:null, session:null, archiveEra:null, archiveYear:null, paperReturn:null, examType:null };
+const PV = { screen:'home', paperKey:null, session:null, archiveEra:null, archiveYear:null, paperReturn:null, examType:null, explorerFilters:{exam:'',year:'',topic:'',status:'',query:''}, explorerFiltersLoaded:false, explorerPage:0 };
 
 function pvShuffle(arr){
   const a = arr.slice();
@@ -1800,14 +1800,10 @@ function pvRender(){
   const root = document.getElementById('pvApp'); if(!root) return;
   if(PV.screen==='home') {
     root.innerHTML = pvHomeHTML();
-    const topicGrid=root.querySelector('#pvTopicGrid');
-    if(topicGrid)topicGrid.addEventListener('click',event=>{
-      const card=event.target.closest('.pv-topic-card');
-      if(card&&topicGrid.contains(card))pvLaunchTopic(decodeURIComponent(card.dataset.topic||''));
-    });
-    const topicSearch=root.querySelector('#pvTopicSearch');
-    if(topicSearch)topicSearch.addEventListener('input',()=>pvFilterTopicCards(topicSearch.value));
   }
+  else if(PV.screen==='explorer') { pvRestoreExplorerFilters(); root.innerHTML = pvExplorerHTML(); }
+  else if(PV.screen==='topics') root.innerHTML = pvTopicsHTML();
+  else if(PV.screen==='modes') root.innerHTML = pvModesHTML();
   else if(PV.screen==='examtype') root.innerHTML = pvExamTypeHTML();
   else if(PV.screen==='archive') {
     root.innerHTML = pvArchiveHTML();
@@ -1825,6 +1821,28 @@ function pvRender(){
     const report=root.querySelector('.pv-summary-hero');
     if(report&&briefing)report.appendChild(briefing);
   }
+  const hasPracticeNav = !['session','summary','exampicker'].includes(PV.screen);
+  if(hasPracticeNav){
+    const screen=root.querySelector('.pv-screen');
+    if(screen)screen.insertAdjacentHTML('afterbegin',pvInternalNavHTML());
+  }
+  const topicGrid=root.querySelector('#pvTopicGrid');
+  if(topicGrid)topicGrid.addEventListener('click',event=>{
+    const card=event.target.closest('.pv-topic-card');
+    if(card&&topicGrid.contains(card))pvLaunchTopic(decodeURIComponent(card.dataset.topic||''));
+  });
+  const topicSearch=root.querySelector('#pvTopicSearch');
+  if(topicSearch)topicSearch.addEventListener('input',()=>pvFilterTopicCards(topicSearch.value));
+  const explorerSearch=root.querySelector('#pvExplorerSearch');
+  if(explorerSearch)explorerSearch.addEventListener('input',()=>{PV.explorerFilters.query=explorerSearch.value.trim();PV.explorerPage=0;pvSaveExplorerFilters();});
+  root.querySelectorAll('[data-pv-filter]').forEach(control=>control.addEventListener('change',()=>{
+    PV.explorerFilters[control.dataset.pvFilter]=control.value;
+    PV.explorerPage=0;
+    pvSaveExplorerFilters();
+    pvRender();
+  }));
+  const explorerForm=root.querySelector('#pvExplorerForm');
+  if(explorerForm)explorerForm.addEventListener('submit',event=>{event.preventDefault();PV.explorerFilters.query=String(root.querySelector('#pvExplorerSearch')?.value||'').trim();PV.explorerPage=0;pvSaveExplorerFilters();pvRender();});
   document.body.classList.toggle('pv-session-active', PV.screen==='session');
   if(typeof window.VAANI_SET_ASSESSMENT_ACTIVE==='function')window.VAANI_SET_ASSESSMENT_ACTIVE(PV.screen==='session'||PV.screen==='summary');
   const isMobileViewport = !!(window.matchMedia && window.matchMedia('(max-width:767px)').matches);
@@ -1833,6 +1851,22 @@ function pvRender(){
   setTimeout(()=>{ if(typeof initReveal==='function') initReveal(); },30);
 }
 function pvGoHome(){ pvStopTimer(); PV.screen='home'; PV.session=null; PV.paperReturn=null; pvRender(); }
+
+function pvInternalNavHTML(){
+  const items=[['home','Overview'],['explorer','PYQ Explorer'],['topics','Topics & Skills'],['modes','Practice Modes'],['archive','Previous Papers']];
+  const archiveActive=['archive','examtype','archiveSessions','paper'].includes(PV.screen);
+  return `<nav class="pv-workspace-nav" aria-label="Practice workspace">${items.map(([screen,label])=>{
+    const active=screen==='archive'?archiveActive:PV.screen===screen;
+    const action=screen==='archive'?'pvGoExamType()':`pvGoWorkspace('${screen}')`;
+    return `<button type="button" class="${active?'active':''}" aria-current="${active?'page':'false'}" onclick="${action}">${label}</button>`;
+  }).join('')}</nav>`;
+}
+function pvGoWorkspace(screen){
+  if(!['home','explorer','topics','modes','examtype','archive','archiveSessions','paper'].includes(screen))return;
+  PV.screen=screen;
+  if(screen==='archive'||screen==='examtype'){PV.archiveEra=null;PV.archiveYear=null;}
+  pvRender();
+}
 
 /* ============================================================
    MILITARY ARCHIVE — Era → Year → Session hierarchy
@@ -2051,150 +2085,115 @@ function pvArchiveSessionsHTML(){
 /* ============================================================
    HOME DASHBOARD
    ============================================================ */
+/* Compact workspace views share the original question and progress data. */
 function pvHomeHTML(){
-  const st = ensurePyqStats();
-  const totalQ = PYQ_ALL.length;
-  const solvedIds = Object.keys(st.attempts).filter(id=>!!PYQ_BY_ID[id]);
-  const solved = solvedIds.length;
-  const acc = pyqAccuracyFor(PYQ_ALL);
-  const bm = getBookmarks().filter(b=>(b.startsWith('pyq:')&&!!PYQ_BY_ID[b.slice(4)])||(b.startsWith('book:')&&!!VAANI_BOOK_PRACTICE_BY_ID[b.slice(5)])).length;
-  const bookStats=ensureBookPracticeStats();
-  const bookAttempted=Object.keys(bookStats.attempts).filter(id=>!!VAANI_BOOK_PRACTICE_BY_ID[id]).length;
+  const st=ensurePyqStats(),total=PYQ_ALL.length;
+  const attempted=PYQ_ALL.filter(q=>st.attempts[q._id]!==undefined).length;
+  const correct=PYQ_ALL.filter(q=>st.attempts[q._id]===true).length;
+  const accuracy=pyqAccuracyFor(PYQ_ALL);
+  const bookmarkCount=getBookmarks().filter(key=>(key.startsWith('pyq:')&&!!PYQ_BY_ID[key.slice(4)])||(key.startsWith('book:')&&!!VAANI_BOOK_PRACTICE_BY_ID[key.slice(5)])).length;
+  const continueC=State.pyqContinue;
+  const continueHTML=continueC?'<button type="button" class="pv-continue" onclick="pvResumeContinue()"><span class="pv-continue-icon" aria-hidden="true">▶</span><span class="pv-continue-body"><strong class="pv-continue-title">Continue: '+escapeHtmlVaani(continueC.title)+'</strong><span class="pv-continue-sub">Question '+((continueC.index||0)+1)+' of '+continueC.qids.length+'</span></span><span class="pv-continue-arrow" aria-hidden="true">→</span></button>':'';
+  const recent=st.history.slice(0,4).map(h=>{
+    const q=PYQ_BY_ID[h.qid];if(!q)return '';
+    const exam=(PYQ_EXAM_INFO[q._exam]&&PYQ_EXAM_INFO[q._exam].short)||q._exam;
+    return '<button type="button" class="pv-recent-item" onclick="pvReviewFromRecent(\''+escapeHtmlVaani(h.qid)+'\')"><span class="pv-recent-dot '+(h.correct?'ok':'no')+'" aria-hidden="true">'+(h.correct?'✓':'×')+'</span><span class="pv-recent-body"><span class="pv-recent-meta">'+escapeHtmlVaani(exam+' · '+q.y+' · '+pvOriginalTopicTag(q))+'</span><span class="pv-recent-q">'+escapeHtmlVaani(String(q.q||'').slice(0,110))+'</span></span></button>';
+  }).join('');
+  const cards=[['explorer','⌕','PYQ Explorer','Search by exam, year, skill and attempt status'],['topics','▤','Topics & Skills',pvTopics().length+' skills grouped for focused practice'],['modes','▶','Practice Modes','Practice, quiz, rapid fire, exam, revision and more'],['papers','▣','Previous Papers',PYQ_PAPERS.length+' papers across '+Object.keys(PYQ_EXAM_INFO).length+' exams']];
+  return '<div class="pv-screen pv-overview"><header class="pv-overview-hero"><div><p class="pv-eyebrow">VAANI · PRACTICE</p><h1>Practice &amp; PYQ Command Center</h1><p>Find a question, build a skill, or continue where you left off.</p></div></header>'+continueHTML+
+    '<section class="pv-overview-stats" aria-label="Your practice progress"><article><span>Questions attempted</span><strong>'+attempted+' / '+total+'</strong><small>'+correct+' correct</small></article><article><span>Accuracy</span><strong>'+(accuracy===null?'—':accuracy+'%')+'</strong><small>'+(attempted<10?'Not enough attempts yet':correct+' correct of '+attempted+' attempted')+'</small></article><article><span>Day streak</span><strong>'+(State.streak||0)+'</strong><small>Current learning streak</small></article><article><span>Saved questions</span><strong>'+bookmarkCount+'</strong><small>Bookmarks across practice</small></article></section>'+
+    '<section class="pv-overview-section"><div class="pv-workspace-heading"><div><h2>Choose your workspace</h2><p>Go directly to the task you want to work on.</p></div></div><div class="pv-workspace-cards">'+cards.map(([screen,icon,title,desc])=>'<button type="button" class="pv-workspace-card" onclick="'+(screen==='papers'?'pvGoExamType()':'pvGoWorkspace(\''+screen+'\')')+'"><span aria-hidden="true">'+icon+'</span><strong>'+title+'</strong><small>'+desc+'</small><b aria-hidden="true">→</b></button>').join('')+'</div></section>'+
+    '<section class="pv-overview-section"><div class="pv-workspace-heading"><div><h2>Quick practice</h2><p>Start a familiar mode with one action.</p></div><button type="button" class="pv-link-btn" onclick="pvGoWorkspace(\'modes\')">All modes →</button></div><div class="pv-quick-modes"><button type="button" onclick="pvLaunchMode(\'practice\')">📘 Practice</button><button type="button" onclick="pvLaunchMode(\'quiz\')">🎲 Quiz · 20 questions</button><button type="button" onclick="pvLaunchMode(\'rapidfire\')">⚡ Rapid Fire</button><button type="button" onclick="pvLaunchMode(\'exam\')">🎖️ Exam Mode</button></div></section>'+
+    '<section class="pv-overview-section"><div class="pv-workspace-heading"><div><h2>Recent activity</h2><p>Your latest answered questions.</p></div></div><div class="pv-recent-list">'+(recent||'<div class="pv-empty-note">Answer a few questions and your recent activity will appear here.</div>')+'</div></section></div>';
+}
+
+function pvModesHTML(){
+  const st=ensurePyqStats(),solved=PYQ_ALL.filter(q=>st.attempts[q._id]!==undefined).length;
+  const mistakes=PYQ_ALL.filter(q=>st.attempts[q._id]===false).length,bm=getBookmarks().filter(b=>b.startsWith('pyq:')&&!!PYQ_BY_ID[b.slice(4)]).length;
+  const bookStats=ensureBookPracticeStats(),bookAttempted=Object.keys(bookStats.attempts).filter(id=>!!VAANI_BOOK_PRACTICE_BY_ID[id]).length;
   const bookAccuracy=bookPracticeAccuracy();
-  const mistakesCount = solvedIds.filter(id=>st.attempts[id]===false).length;
-  const pct = totalQ ? Math.round(solved/totalQ*100) : 0;
-  const streakDays = State.streak || 0;
-
-  const continueC = State.pyqContinue;
-  const continueHTML = continueC ? `
-    <div class="pv-continue reveal" onclick="pvResumeContinue()">
-      <div class="pv-continue-icon">▶</div>
-      <div class="pv-continue-body">
-        <div class="pv-continue-title">Continue: ${continueC.title}</div>
-        <div class="pv-continue-sub">Question ${(continueC.index||0)+1} of ${continueC.qids.length}</div>
-      </div>
-      <div class="pv-continue-arrow">→</div>
-    </div>` : '';
-
-  const modes = [
-    {icon:'📘', title:'Practice Mode', sub:'Learn at your own pace', fn:"pvLaunchMode('practice')"},
-    {icon:'📗', title:'Book-based Grammar', sub:bookAttempted+' / '+VAANI_BOOK_PRACTICE.length+' attempted'+(bookAccuracy===null?'':' · '+bookAccuracy+'% accuracy'), fn:"pvLaunchMode('bookpractice')"},
-    {icon:'🎲', title:'Quiz Mode', sub:'20 random questions', fn:"pvLaunchMode('quiz')"},
-    {icon:'⚡', title:'Rapid Fire', sub:'30 Qs · 20 sec each', fn:"pvLaunchMode('rapidfire')"},
-    {icon:'🎖️', title:'Exam Mode', sub:'Full paper · timed', fn:"pvLaunchMode('exam')"},
-    {icon:'📖', title:'Revision', sub:solved+' solved so far', fn:"pvLaunchMode('revision')"},
-    {icon:'🔖', title:'Bookmarks', sub:bm+' saved question'+(bm!==1?'s':''), fn:"pvLaunchMode('bookmarks')"},
-    {icon:'🎯', title:'Mistakes Only', sub:mistakesCount+' to review', fn:"pvLaunchMode('mistakes')"},
+  const modes=[
+    ['📘','Practice Mode','Learn at your own pace','practice'],['📗','Book-based Grammar',bookAttempted+' / '+VAANI_BOOK_PRACTICE.length+' attempted'+(bookAccuracy===null?'':' · '+bookAccuracy+'% accuracy'),'bookpractice'],
+    ['🎲','Quiz Mode','20 random questions','quiz'],['⚡','Rapid Fire','30 questions · 20 seconds each','rapidfire'],['🎖️','Exam Mode','Full paper · timed','exam'],
+    ['📖','Revision',solved+' attempted questions to review','revision'],['🔖','Bookmarks',bm+' saved questions','bookmarks'],['🎯','Mistakes Only',mistakes+' questions to revisit','mistakes']
   ];
-  const modesHTML = modes.map(m=>`
-    <div class="pv-mode-card" onclick="${m.fn}">
-      <div class="pv-mode-icon">${m.icon}</div>
-      <div class="pv-mode-title">${m.title}</div>
-      <div class="pv-mode-sub">${m.sub}</div>
-    </div>`).join('');
+  return '<div class="pv-screen pv-modes-view"><header class="pv-view-heading"><p class="pv-eyebrow">PRACTICE</p><h1>Practice Modes</h1><p>Choose a pace and format. Your progress is saved as you work.</p></header><div class="pv-modes-grid">'+modes.map(m=>'<button type="button" class="pv-mode-card" onclick="pvLaunchMode(\''+m[3]+'\')"><span class="pv-mode-icon" aria-hidden="true">'+m[0]+'</span><strong class="pv-mode-title">'+m[1]+'</strong><span class="pv-mode-sub">'+m[2]+'</span><span class="pv-mode-action">Start →</span></button>').join('')+'</div></div>';
+}
 
-  const eraGroups = pvEraGroups();
-  const archiveGateHTML = `<div class="ma-gate-card" role="button" tabindex="0" aria-label="Browse previous-year papers" onkeydown="pvActivateOnKey(event)" onclick="pvGoExamType()">
-    <div class="ma-gate-icon">🗃️</div>
-    <div class="ma-gate-body">
-      <div class="ma-gate-title">Previous Years Papers</div>
-      <div class="ma-gate-sub">Every paper on file, filed by Era — browse the full dossier vault.</div>
-      <div class="ma-gate-stats"><span><b>${eraGroups.length}</b> Eras</span><span><b>${PYQ_PAPERS.length}</b> Papers</span><span><b>${totalQ}</b> Qs</span></div>
-    </div>
-    <div class="ma-gate-arrow">→</div>
-  </div>`;
-
-  const topicList = pvTopics();
-  const topicStats = pvTopicStatsMap();
-  const topicGroups = pvTopicGroups(topicList);
-  const topicCardsHTML = items => items.map(entry=>{
-    const t=entry.topic, ts=topicStats[t]||{total:0,attempted:0,correct:0};
-    const acc=ts.attempted?Math.round(ts.correct/ts.attempted*100):null;
-    const progress=ts.total?Math.round(ts.attempted/ts.total*100):0;
-    const accLabel=acc===null?'New':acc+'%';
-    const p=t+' '+pvTopicHint(t);
-    return '<button type="button" class="pv-topic-card" data-topic="'+encodeURIComponent(t)+'" data-topic-search="'+encodeURIComponent(p.toLocaleLowerCase())+'" aria-label="Practice '+escapeHtmlVaani(t)+', '+ts.total+' questions">'+
-      '<span class="pv-topic-emoji" aria-hidden="true">'+pvTopicIcon(t)+'</span>'+
-      '<span class="pv-topic-copy">'+
-        '<span class="pv-topic-name">'+escapeHtmlVaani(t)+'</span>'+
-        '<span class="pv-topic-count">'+ts.total+' questions · '+ts.attempted+' attempted</span>'+
-        '<span class="pv-topic-progress" aria-hidden="true"><span style="width:'+progress+'%"></span></span>'+
-        '<span class="pv-topic-hint">'+escapeHtmlVaani(pvTopicHint(t))+'</span>'+
-      '</span>'+
-      '<span class="pv-topic-side"><span class="pv-topic-acc '+pvAccBadgeClass(acc)+'">'+accLabel+'</span><span class="pv-topic-open">Practice <b aria-hidden="true">→</b></span></span>'+
-    '</button>';
+function pvTopicsHTML(){
+  const list=pvTopics(),stats=pvTopicStatsMap(),groups=pvTopicGroups(list);
+  const groupsHTML=groups.map(group=>{
+    const total=group.items.reduce((sum,item)=>sum+((stats[item.topic]||{}).total||0),0);
+    const attempted=group.items.reduce((sum,item)=>sum+((stats[item.topic]||{}).attempted||0),0);
+    const correct=group.items.reduce((sum,item)=>sum+((stats[item.topic]||{}).correct||0),0);
+    const acc=attempted?Math.round(correct/attempted*100):null;
+    const rows=group.items.map(item=>{
+      const topic=item.topic,ts=stats[topic]||{total:0,attempted:0,correct:0},topicAcc=ts.attempted?Math.round(ts.correct/ts.attempted*100):null;
+      const search=(topic+' '+pvTopicHint(topic)).toLocaleLowerCase();
+      return '<button type="button" class="pv-topic-row" data-topic="'+encodeURIComponent(topic)+'" data-topic-search="'+encodeURIComponent(search)+'" onclick="pvLaunchTopic(decodeURIComponent(this.dataset.topic))"><span class="pv-topic-emoji" aria-hidden="true">'+pvTopicIcon(topic)+'</span><span class="pv-topic-copy"><strong class="pv-topic-name">'+escapeHtmlVaani(topic)+'</strong><small>'+ts.total+' questions · '+ts.attempted+' attempted</small></span><span class="pv-topic-acc '+pvAccBadgeClass(topicAcc)+'">'+(topicAcc===null?'New':topicAcc+'%')+'</span><span class="pv-topic-open" aria-hidden="true">Practice →</span></button>';
+    }).join('');
+    const groupSearch=(group.title+' '+group.desc).toLocaleLowerCase();
+    return '<section class="pv-topic-group" data-topic-group="'+group.id+'" data-topic-group-search="'+encodeURIComponent(groupSearch)+'"><button type="button" class="pv-topic-group-head" onclick="pvToggleTopicGroup(\''+group.id+'\')" aria-expanded="false" aria-controls="pv-topic-group-'+group.id+'"><span class="pv-topic-group-copy"><strong>'+escapeHtmlVaani(group.title)+'</strong><small>'+group.items.length+' skill'+(group.items.length===1?'':'s')+' · '+total+' questions'+(acc===null?'':' · '+acc+'% accuracy')+'</small></span><span class="pv-topic-group-chevron" aria-hidden="true">⌄</span></button><div class="pv-topic-group-body" id="pv-topic-group-'+group.id+'" hidden><div class="pv-topic-group-actions"><span>'+attempted+' attempted'+(acc===null?'':' · '+acc+'% accuracy')+'</span><button type="button" class="pv-topic-group-practice" onclick="pvLaunchTopicGroup(\''+group.id+'\')">Practice group →</button></div><div class="pv-topic-compact-list">'+rows+'</div></div></section>';
   }).join('');
-  const topicsHTML = topicGroups.map(group=>{
-    const gs=group.items.reduce((a,item)=>{ const ts=topicStats[item.topic]||{total:0,attempted:0,correct:0}; a.total+=ts.total; a.attempted+=ts.attempted; a.correct+=ts.correct; return a; },{total:0,attempted:0,correct:0});
-    const gacc=gs.attempted?Math.round(gs.correct/gs.attempted*100):null;
-    const searchText=(group.title+' '+group.desc).toLocaleLowerCase();
-    return '<section class="pv-topic-group" data-topic-group="'+group.id+'" data-topic-group-search="'+encodeURIComponent(searchText)+'">'+
-      '<button type="button" class="pv-topic-group-head" onclick="pvToggleTopicGroup(\''+group.id+'\')" aria-expanded="false" aria-controls="pv-topic-group-'+group.id+'">'+
-        '<span class="pv-topic-group-copy"><span class="pv-topic-group-kicker">GROUPED SKILLS</span><strong>'+escapeHtmlVaani(group.title)+'</strong><small>'+escapeHtmlVaani(group.desc)+'</small></span>'+
-        '<span class="pv-topic-group-head-side"><span class="pv-topic-group-metrics"><span>'+group.items.length+' skills</span><span>'+gs.total+' Q</span><span>'+(gacc===null?'New':gacc+'% acc')+'</span></span><span class="pv-topic-group-chevron" aria-hidden="true">⌄</span></span>'+
-      '</button>'+
-      '<div class="pv-topic-group-body" id="pv-topic-group-'+group.id+'" hidden>'+
-        '<div class="pv-topic-group-actions"><div class="pv-topic-group-summary"><b>'+gs.total+' questions</b><span>'+gs.attempted+' attempted · '+(gacc===null?'No attempts yet':gacc+'% accuracy')+'</span></div><button type="button" class="pv-topic-group-practice" onclick="pvLaunchTopicGroup(\''+group.id+'\')">Practice all →</button></div>'+
-        '<div class="pv-topic-grid pv-topic-subgrid">'+topicCardsHTML(group.items)+'</div>'+
-      '</div>'+
-    '</section>';
+  return '<div class="pv-screen pv-topics-view"><header class="pv-view-heading"><p class="pv-eyebrow">PRACTICE</p><h1>Topics &amp; Skills</h1><p>'+list.length+' skills from the question bank, grouped for faster discovery.</p></header><div class="pv-topic-tools"><label class="pv-topic-search"><span class="search-mark" aria-hidden="true">⌕</span><input id="pvTopicSearch" type="search" maxlength="60" autocomplete="off" placeholder="Search skills or groups…" aria-label="Search skills or groups"><button type="button" class="pv-topic-clear" id="pvTopicClear" onclick="pvClearTopicSearch()" aria-label="Clear topic search" hidden>×</button></label><span class="pv-topic-results" id="pvTopicResults">'+list.length+' skills · '+groups.length+' groups</span></div><div class="pv-topic-group-list" id="pvTopicGrid">'+groupsHTML+'</div><div class="pv-empty-note pv-topic-empty" id="pvTopicEmpty" hidden>No matching skill. Try another search.</div></div>';
+}
+
+function pvExplorerQuestions(){
+  const f=PV.explorerFilters,st=ensurePyqStats(),term=String(f.query||'').trim().toLocaleLowerCase();
+  return PYQ_ALL.filter(q=>{
+    const result=st.attempts[q._id];
+    if(f.exam&&q._exam!==f.exam)return false;
+    if(f.year&&String(q.y)!==String(f.year))return false;
+    if(f.topic&&q.sec!==f.topic)return false;
+    if(f.status==='attempted'&&result===undefined)return false;
+    if(f.status==='unattempted'&&result!==undefined)return false;
+    if(f.status==='correct'&&result!==true)return false;
+    if(f.status==='incorrect'&&result!==false)return false;
+    if(f.status==='bookmarked'&&!isBookmarked('pyq:'+q._id))return false;
+    if(term){const hay=[q.q,q.sec,q.sub,q.exp,q.passage,...(Array.isArray(q.o)?q.o:[])].filter(Boolean).join(' ').toLocaleLowerCase();if(!hay.includes(term))return false;}
+    return true;
+  });
+}
+function pvRestoreExplorerFilters(){
+  if(PV.explorerFiltersLoaded)return;
+  PV.explorerFiltersLoaded=true;
+  try{
+    const saved=JSON.parse(sessionStorage.getItem('vaani:pyq-explorer-filters:v1')||'null');
+    if(!saved||typeof saved!=='object')return;
+    const exams=Object.keys(PYQ_EXAM_INFO),years=new Set(PYQ_ALL.map(q=>String(q.y))),topics=new Set(pvTopics());
+    const statuses=new Set(['','unattempted','attempted','correct','incorrect','bookmarked']);
+    PV.explorerFilters={
+      exam:exams.includes(saved.exam)?saved.exam:'',year:years.has(String(saved.year))?String(saved.year):'',
+      topic:topics.has(saved.topic)?saved.topic:'',status:statuses.has(saved.status)?saved.status:'',
+      query:typeof saved.query==='string'?saved.query.slice(0,120):''
+    };
+  }catch(_error){/* Storage may be unavailable in private or restricted contexts. */}
+}
+function pvSaveExplorerFilters(){
+  try{sessionStorage.setItem('vaani:pyq-explorer-filters:v1',JSON.stringify(PV.explorerFilters));}catch(_error){/* Keep the in-memory filters when storage is blocked or full. */}
+}
+function pvExplorerHTML(){
+  const filters=PV.explorerFilters,all= pvExplorerQuestions(),pageSize=30,maxPage=Math.max(0,Math.ceil(all.length/pageSize)-1);
+  PV.explorerPage=Math.max(0,Math.min(PV.explorerPage||0,maxPage));
+  const start=PV.explorerPage*pageSize,visible=all.slice(start,start+pageSize),st=ensurePyqStats();
+  const exams=Object.keys(PYQ_EXAM_INFO),years=[...new Set(PYQ_ALL.map(q=>String(q.y)))].sort((a,b)=>Number(b)-Number(a)),topics=pvTopics().slice().sort((a,b)=>a.localeCompare(b));
+  const select=(label,key,options)=>'<label class="pv-filter-field"><span>'+label+'</span><select data-pv-filter="'+key+'"><option value="">All '+label.toLocaleLowerCase()+'</option>'+options.map(([value,text])=>'<option value="'+escapeHtmlVaani(value)+'" '+(filters[key]===value?'selected':'')+'>'+escapeHtmlVaani(text)+'</option>').join('')+'</select></label>';
+  const rows=visible.map((q,i)=>{
+    const status=st.attempts[q._id]===true?'Correct':st.attempts[q._id]===false?'Incorrect':'Not attempted';
+    const exam=(PYQ_EXAM_INFO[q._exam]&&PYQ_EXAM_INFO[q._exam].short)||q._exam;
+    const label=exam+' · '+q.y+' · '+(q.s||'Paper');
+    return '<article class="pv-explorer-row"><div class="pv-explorer-row-meta"><span>'+escapeHtmlVaani(label)+'</span><span>'+escapeHtmlVaani(q.sec||'Unclassified')+'</span><span class="pv-explorer-status '+status.toLocaleLowerCase().replace(' ','-')+'">'+status+'</span></div><div class="pv-explorer-prompt">'+pyqPromptHTML(q)+'</div><button type="button" onclick="pvExploreQuestion(\''+escapeHtmlVaani(q._id)+'\')">Open question →</button></article>';
   }).join('');
-
-  const recent = st.history.slice(0,5);
-  const recentHTML = recent.length ? recent.map(h=>{
-    const q = PYQ_BY_ID[h.qid]; if(!q) return '';
-    return `<div class="pv-recent-item" onclick="pvReviewFromRecent('${h.qid}')">
-      <div class="pv-recent-dot ${h.correct?'ok':'no'}">${h.correct?'✓':'✕'}</div>
-      <div class="pv-recent-body">
-        <div class="pv-recent-q">${pyqPromptHTML(q)}</div>
-        <div class="pv-recent-meta">${(PYQ_EXAM_INFO[q._exam]&&PYQ_EXAM_INFO[q._exam].short)||'NDA'} ${q.s} ${q.y} · ${pvOriginalTopicTag(q)}</div>
-      </div>
-    </div>`;
-  }).join('') : `<div class="pv-empty-note">Solve a few questions and your recent activity will show up here.</div>`;
-
-  return `<div class="pv-screen">
-    <div class="pv-hero reveal">
-      <div class="pv-hero-top">
-        <div class="pv-hero-id">
-          <div class="pv-hero-badge">🎖️</div>
-          <div>
-            <div class="pv-hero-title">PYQ Command Center</div>
-          </div>
-        </div>
-        <div class="pv-hero-target" onclick="pvLaunchMode('quiz')" title="Quick quiz">🎯</div>
-      </div>
-      <div class="pv-progress-card">
-        <div class="pv-ring-wrap">
-          ${pvRingSVG(pct,108,10,'--gold')}
-          <div class="pv-ring-center"><div class="pv-ring-pct">${pct}%</div><div class="pv-ring-lbl">Overall<br>Progress</div></div>
-        </div>
-        <div class="pv-stat-grid">
-          <div class="pv-stat-box"><span class="pv-stat-icon">📊</span><div><div class="pv-stat-n">${solved} / ${totalQ}</div><div class="pv-stat-l">Solved</div></div></div>
-          <div class="pv-stat-box"><span class="pv-stat-icon">🎯</span><div><div class="pv-stat-n">${acc===null?'—':acc+'%'}</div><div class="pv-stat-l">Accuracy</div></div></div>
-          <div class="pv-stat-box"><span class="pv-stat-icon">🔥</span><div><div class="pv-stat-n">${streakDays}</div><div class="pv-stat-l">Day Streak</div></div></div>
-          <div class="pv-stat-box"><span class="pv-stat-icon">🔖</span><div><div class="pv-stat-n">${bm}</div><div class="pv-stat-l">Bookmarked</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    ${continueHTML}
-
-    <div class="pv-section-title"><h3><span class="bar"></span>Practice Modes</h3></div>
-    <div class="pv-modes-grid">${modesHTML}</div>
-
-    <div class="pv-section-title"><h3><span class="bar"></span>Previous Years Papers</h3></div>
-    ${archiveGateHTML}
-
-    <div class="pv-section-title"><h3><span class="bar"></span>Topic-Wise Practice</h3></div>
-    <div class="pv-topic-tools">
-      <div class="pv-topic-tools-copy"><strong>Choose a skill</strong><small>Grouped for speed. Open a group, then launch a skill or the whole group.</small></div>
-      <label class="pv-topic-search"><span class="search-mark" aria-hidden="true">⌕</span><input id="pvTopicSearch" type="search" maxlength="60" autocomplete="off" placeholder="Search skills, groups or keywords…" aria-label="Search topic-wise practice"><button type="button" class="pv-topic-clear" id="pvTopicClear" onclick="pvClearTopicSearch()" aria-label="Clear topic search" hidden>×</button></label>
-      <div class="pv-topic-tool-actions" aria-label="Topic group controls"><button type="button" class="pv-topic-tool-btn" onclick="pvSetAllTopicGroups(true)">Expand all</button><button type="button" class="pv-topic-tool-btn" onclick="pvSetAllTopicGroups(false)">Collapse all</button></div>
-      <span class="pv-topic-results" id="pvTopicResults" aria-live="polite">${topicList.length} skills</span>
-    </div>
-    <div class="pv-topic-group-list" id="pvTopicGrid">${topicsHTML}</div>
-    <div class="pv-empty-note pv-topic-empty" id="pvTopicEmpty" hidden>No matching topic. Try another search.</div>
-  </div>`;
+  const active=[['exam','Exam'],['year','Year'],['topic','Topic'],['status','Status']].filter(([key])=>filters[key]);
+  return '<div class="pv-screen pv-explorer-view"><header class="pv-view-heading"><p class="pv-eyebrow">PRACTICE</p><h1>PYQ Explorer</h1><p>Search the original question bank and combine exam, year, skill and progress filters.</p></header><form id="pvExplorerForm" class="pv-explorer-search"><label for="pvExplorerSearch">Search questions</label><div><input id="pvExplorerSearch" type="search" autocomplete="off" maxlength="120" placeholder="Question text, answer, explanation…" value="'+escapeHtmlVaani(filters.query)+'"><button type="submit">Search</button></div></form><details class="pv-explorer-filters"><summary>Filters <span>'+(active.length?active.length+' active':'All questions')+'</span></summary><div class="pv-filter-grid">'+select('Exam','exam',exams.map(v=>[v,v]))+select('Year','year',years.map(v=>[v,v]))+select('Topic','topic',topics.map(v=>[v,v]))+select('Attempt status','status',[['unattempted','Not attempted'],['attempted','Attempted'],['correct','Correct'],['incorrect','Incorrect'],['bookmarked','Bookmarked']])+'<button type="button" class="pv-filter-clear" onclick="pvClearExplorerFilters()">Clear all</button></div></details><div class="pv-filter-chips" aria-label="Active filters">'+active.map(([key,label])=>'<span>'+label+': '+escapeHtmlVaani(filters[key])+'</span>').join('')+(filters.query?'<span>Search: '+escapeHtmlVaani(filters.query)+'</span>':'')+'</div><div class="pv-explorer-results-head"><strong>'+all.length.toLocaleString()+' questions</strong><span>'+(all.length?'Showing '+(start+1)+'–'+Math.min(start+pageSize,all.length):'')+'</span></div><div class="pv-explorer-list">'+(rows||'<div class="pv-empty-note">No questions match these filters. Clear a filter or try a different search.</div>')+'</div><div class="pv-explorer-pagination"><button type="button" '+(PV.explorerPage===0?'disabled':'')+' onclick="pvExplorerPageBy(-1)">← Previous</button><span>Page '+(PV.explorerPage+1)+' of '+Math.max(1,maxPage+1)+'</span><button type="button" '+(PV.explorerPage>=maxPage?'disabled':'')+' onclick="pvExplorerPageBy(1)">Next →</button></div></div>';
+}
+function pvExplorerPageBy(delta){PV.explorerPage=Math.max(0,(PV.explorerPage||0)+delta);pvRender();}
+function pvClearExplorerFilters(){PV.explorerFilters={exam:'',year:'',topic:'',status:'',query:''};PV.explorerPage=0;pvSaveExplorerFilters();pvRender();}
+function pvExploreQuestion(qid){
+  const list=pvExplorerQuestions();
+  const index=list.findIndex(q=>q._id===qid);
+  if(index<0){toast('This question is no longer in the current results.');return;}
+  pvStartSession('section',list,{title:'PYQ Explorer',resumeIndex:index,returnScreen:'explorer'});
 }
 
 function pvSetTopicGroupState(group,open){
@@ -2209,7 +2208,9 @@ function pvToggleTopicGroup(groupId){
   const group=document.querySelector('.pv-topic-group[data-topic-group="'+CSS.escape(groupId)+'"]');
   if(!group)return;
   const body=group.querySelector('.pv-topic-group-body');
-  pvSetTopicGroupState(group,!!body && body.hidden);
+  const opening=!!body && body.hidden;
+  if(opening)document.querySelectorAll('#pvTopicGrid .pv-topic-group').forEach(item=>{if(item!==group)pvSetTopicGroupState(item,false);});
+  pvSetTopicGroupState(group,opening);
 }
 function pvSetAllTopicGroups(open){
   document.querySelectorAll('#pvTopicGrid .pv-topic-group').forEach(group=>pvSetTopicGroupState(group,!!open));
@@ -2238,8 +2239,9 @@ function pvOriginalTopicTag(q){
 function pvFilterTopicCards(value){
   const grid=document.getElementById('pvTopicGrid');if(!grid)return;
   const term=String(value||'').trim().toLocaleLowerCase();
-  const cards=Array.from(grid.querySelectorAll('.pv-topic-card'));
+  const cards=Array.from(grid.querySelectorAll('.pv-topic-card,.pv-topic-row'));
   let visible=0, visibleGroups=0;
+  let searchGroupOpened=false;
   cards.forEach(card=>{
     const topic=decodeURIComponent(String(card.dataset.topic||'')).toLocaleLowerCase();
     const searchText=decodeURIComponent(String(card.dataset.topicSearch||''));
@@ -2248,12 +2250,12 @@ function pvFilterTopicCards(value){
   grid.querySelectorAll('.pv-topic-group').forEach(group=>{
     const groupText=decodeURIComponent(String(group.dataset.topicGroupSearch||''));
     const groupMatch=!!term && groupText.includes(term);
-    const groupCards=Array.from(group.querySelectorAll('.pv-topic-card'));
+    const groupCards=Array.from(group.querySelectorAll('.pv-topic-card,.pv-topic-row'));
     if(groupMatch) groupCards.forEach(card=>{card.hidden=false;});
-    const groupVisible=group.querySelectorAll('.pv-topic-card:not([hidden])').length;
+    const groupVisible=groupCards.filter(card=>!card.hidden).length;
     group.hidden=groupVisible===0;
     if(groupVisible>0){visibleGroups++;visible+=groupVisible;}
-    if(term&&groupVisible>0)pvSetTopicGroupState(group,true);
+    if(term&&groupVisible>0&&!searchGroupOpened){pvSetTopicGroupState(group,true);searchGroupOpened=true;}
   });
   const results=document.getElementById('pvTopicResults');
   if(results)results.textContent=term?(visible+' skills · '+visibleGroups+' groups'):(cards.length+' skills · '+visibleGroups+' groups');
@@ -2416,6 +2418,7 @@ function pvStartSession(mode, questions, opts){
   pvStopTimer();
   const s = {
     mode, title: opts.title || mode, bookChapterId:typeof opts.bookChapterId==='string'?opts.bookChapterId:null,
+    returnScreen:opts.returnScreen||'home',
     questions: questions.slice(),
     index: opts.resumeIndex || 0,
     answers: opts.resumeAnswers || {},
@@ -2641,7 +2644,15 @@ function pvSessionHTML(){
     explainHTML = `<div class="pv-feedback" style="background:rgba(201,162,75,.1);border-left:3px solid var(--gold);color:var(--gold)">✓ Answer saved — answers and explanations will be revealed after submission.</div>`;
   }
 
-  const qgrid = s.questions.map((qq,i)=>{
+  const gridSize=30,gridStart=Math.max(0,Math.min(s.questions.length-gridSize,s.index-Math.floor(gridSize/2)));
+  const gridEnd=Math.min(s.questions.length,gridStart+gridSize);
+  const gridIndices=[];
+  if(gridStart>0)gridIndices.push(0,-1);
+  for(let i=gridStart;i<gridEnd;i++)gridIndices.push(i);
+  if(gridEnd<s.questions.length)gridIndices.push(-1,s.questions.length-1);
+  const qgrid = gridIndices.map(i=>{
+    if(i<0)return '<span class="pv-qgrid-ellipsis" aria-hidden="true">…</span>';
+    const qq=s.questions[i];
     let cls='';
     if(i===s.index)cls='current';
     else if(s.answers[qq._id])cls=s.mode==='exam'?'answered':(s.answers[qq._id].correct?'solved':'incorrect');
@@ -2691,7 +2702,7 @@ ${pvPaperChipHTML(q)}
     </div>
 
     <div class="pv-qgrid-wrap">
-      <div class="pv-qgrid-title">Question Navigation</div>
+      <div class="pv-qgrid-title">Question list</div>
       <div class="pv-qgrid">${qgrid}</div>
       <div class="pv-qgrid-legend">
         <span><i class="solved"></i>Solved</span>
@@ -2702,7 +2713,10 @@ ${pvPaperChipHTML(q)}
     </div>
   </div>`;
 }
-function pvExitSession(){ pvStopTimer(); pvGoHome(); }
+function pvExitSession(){
+  const destination=PV.session&&PV.session.returnScreen==='explorer'?'explorer':'home';
+  pvStopTimer();PV.session=null;PV.screen=destination;pvRender();
+}
 function pvConfirmExitExam(){
   if(confirm('Leave the exam simulation now? Your progress on this attempt will be lost.')){ pvStopTimer(); PV.session=null; pvClearContinue(); pvGoHome(); }
 }
@@ -2830,7 +2844,8 @@ function pvReturnFromSummary(){
     if(chapter)PV.bookChapterId=chapter;
     pvRender();return;
   }
-  pvGoHome();
+  const destination=s&&s.returnScreen==='explorer'?'explorer':'home';
+  pvStopTimer();PV.session=null;PV.screen=destination;pvRender();
 }
 
 function pvReviewExamQ(i){
