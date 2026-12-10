@@ -69,6 +69,8 @@ jobs:
         run: deno check supabase/functions/arena-leaderboard/index.ts
       - name: Check HTML IDs and local dependencies
         run: node scripts/check-quality.mjs
+      - name: Run complete website audit suite
+        run: node scripts/test-complete-audit.mjs
 
   browser-smoke:
     name: Desktop browser smoke test
