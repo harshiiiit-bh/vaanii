@@ -69,7 +69,7 @@
 #view-dashboard .vd-officer-image-sprite{
   display:block;position:absolute;inset:0;width:100%;height:100%;
   background-image:url("https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png");
-  background-size:400% 300%;background-position:33.333% 0;background-repeat:no-repeat;
+  background-size:400% 300%;background-position:0 0;background-repeat:no-repeat;
   transform:scale(1.08);transform-origin:center bottom;
   filter:drop-shadow(0 12px 18px rgba(0,0,0,.28));
 }
@@ -223,12 +223,34 @@ input[type="range"]:active{cursor:grabbing}
 .ve-header-mini,.ve-surface-mini{
   background-image:url("https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png")!important;
   background-size:400% 300%!important;
-  background-position:33.333% 0!important;
+  background-position:0 0!important;
   background-repeat:no-repeat!important;
 }
 .vaani-result-briefing-art .vaani-officer-cutout{
   display:block;width:100%;height:100%;min-height:76px;
   background-image:url("https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png");
-  background-size:400% 300%;background-position:33.333% 0;background-repeat:no-repeat;
+  background-size:400% 300%;background-position:0 0;background-repeat:no-repeat;
   filter:drop-shadow(0 4px 5px rgba(0,0,0,.16));
 }
+
+
+/* Dark theme: retain the navy-and-brass identity without a bright Officer card. */
+:root[data-theme="dark"] #view-dashboard .vd-officer-panel,
+body[data-theme="dark"] #view-dashboard .vd-officer-panel{
+  background:linear-gradient(155deg,#172733,#101d27);
+  border-color:rgba(223,193,110,.3);color:#edf1f4;
+}
+:root[data-theme="dark"] #view-dashboard .vd-officer-heading h2,
+body[data-theme="dark"] #view-dashboard .vd-officer-heading h2{color:#f6f0e3}
+:root[data-theme="dark"] #view-dashboard .vd-officer-heading p,
+body[data-theme="dark"] #view-dashboard .vd-officer-heading p{color:#b9c6d0}
+:root[data-theme="dark"] #view-dashboard .vaani-hero-directive-box,
+body[data-theme="dark"] #view-dashboard .vaani-hero-directive-box{
+  background:linear-gradient(145deg,#1d303c,#172731);border-color:rgba(223,193,110,.22);color:#e7edf1;
+}
+:root[data-theme="dark"] #view-dashboard .vaani-hero-directive-box :where(p,span,small),
+body[data-theme="dark"] #view-dashboard .vaani-hero-directive-box :where(p,span,small){color:#d0dbe2}
+:root[data-theme="dark"] body:has(#view-dashboard.active) #bgRadar,
+body[data-theme="dark"]:has(#view-dashboard.active) #bgRadar{opacity:.1!important}
+:root[data-theme="light"] body:has(#view-dashboard.active) #bgRadar,
+body[data-theme="light"]:has(#view-dashboard.active) #bgRadar{opacity:.18!important}
