@@ -2753,11 +2753,10 @@ function vaaniResultBriefingNode(score,label){
   section.className='vaani-result-briefing';
   const art=document.createElement('div');
   art.className='vaani-result-briefing-art';
-  const portrait=document.createElement('img');
-  portrait.src='https://cdn-ai-hs.picsart.com/ai-hot-storage/2a136339-4163-42a0-b366-0541c84cc19a.png';
-  portrait.alt='Officer VAANI';
-  portrait.loading='lazy';
-  portrait.decoding='async';
+  const portrait=document.createElement('div');
+  portrait.className='vaani-officer-cutout';
+  portrait.setAttribute('role','img');
+  portrait.setAttribute('aria-label','Officer VAANI, mature Indian Army training officer');
   art.appendChild(portrait);
   section.setAttribute('aria-label','Officer VAANI after-action briefing');
   const kicker=document.createElement('span');
