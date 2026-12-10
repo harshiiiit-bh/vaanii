@@ -298,6 +298,37 @@ app.use((req, _res, next) => {
   next();
 });
 
+// Fail closed for the legacy six-digit-code identity API in production.
+// The public/static frontend does not require these endpoints. Keep them
+// available in development for local tests while an authenticated migration
+// (Supabase Auth + ownership checks) is being implemented.
+const LEGACY_CODE_AUTH_ROUTES = [
+  '/api/accounts',
+  '/api/pyq/solve',
+  '/api/pyq/bookmark',
+  '/api/pyq/drill',
+  '/api/vocab/mastery',
+  '/api/vocab/bookmark',
+  '/api/leaderboard/sync',
+  '/api/arena'
+];
+
+app.use((req, res, next) => {
+  if (NODE_ENV !== 'production') return next();
+  const pathname = String(req.path || '').toLowerCase();
+  const requiresIdentity = LEGACY_CODE_AUTH_ROUTES.some(prefix =>
+    pathname === prefix || pathname.startsWith(prefix + '/') || pathname.startsWith(prefix + ':')
+  );
+  if (!requiresIdentity) return next();
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Retry-After', '3600');
+  return res.status(503).json({
+    ok: false,
+    code: 'AUTH_MIGRATION_REQUIRED',
+    error: 'This legacy account endpoint is disabled in production until authenticated account ownership is enabled.'
+  });
+});
+
 function isPlainRecord(val) {
   return !!val && typeof val === 'object' && !Array.isArray(val);
 }
@@ -1996,12 +2027,9 @@ app.get('/api/leaderboard/global', (req, res) => {
     rows = rows.filter(r => r.serviceForce === forceFilter);
   }
   if (search) {
-    rows = rows.filter(r => {
-      const nameMatch = String(r.name || '').toLowerCase().includes(search);
-      const codeHint = r.code ? (r.code.slice(0, 2) + '••' + r.code.slice(4)).toLowerCase() : '';
-      const codeMatch = String(r.code || '').toLowerCase().includes(search) || codeHint.includes(search);
-      return nameMatch || codeMatch;
-    });
+    // Account codes are credentials in the legacy identity model. Search names only;
+    // never permit the leaderboard to confirm or enumerate a code.
+    rows = rows.filter(r => String(r.name || '').toLowerCase().includes(search));
   }
 
   // Deterministic sorting & tie-breaking: primary metric DESC -> XP DESC -> Streak DESC -> Accuracy DESC -> Code ASC
@@ -2022,7 +2050,7 @@ app.get('/api/leaderboard/global', (req, res) => {
     const rankObj = getServiceRankProgress(row.xp, force);
     return {
       rank: idx + 1,
-      codeHint: row.code ? row.code.slice(0, 2) + '••' + row.code.slice(4) : '••••',
+      codeHint: '••••••',
       isCurrentCadet: Boolean(activeCode && row.code === activeCode),
       isBenchmark: Boolean(row.isBenchmark),
       sourceLabel: row.isBenchmark ? 'ACADEMY BENCHMARK' : 'LIVE CADET',
