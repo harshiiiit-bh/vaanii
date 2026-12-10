@@ -15,6 +15,10 @@ const officerPanel = html.match(/<aside\b[^>]*class="vd-officer-panel"[^>]*>([\s
 assert.ok(officerPanel, 'dashboard must provide a dedicated Officer Vaani layout container');
 assert.match(officerPanel, /<h2[^>]*>Officer Vaani<\/h2>/i, 'Officer Vaani must be the component heading');
 assert.match(officerPanel, /Your Training Officer/i, 'the heading must include its short subtitle');
+assert.match(officerPanel, /<div class="vd-officer-heading">/i, 'Officer Vaani heading must not use the global sticky header element');
+assert.doesNotMatch(officerPanel, /<header\\b/i, 'Officer panel must not nest a global page header');
+assert.match(officerPanel, /src="assets\\/officer-vaani\\.svg"/i, 'dashboard must use the local commissioned Officer Vaani artwork');
+assert.doesNotMatch(officerPanel, /cdn-ai-hs\\.picsart\\.com/i, 'the old remote cartoon artwork must not remain in the Officer panel');
 assert.match(officerPanel, /class="vd-officer-stage"/, 'the artwork must remain inside its dedicated stage');
 assert.match(officerPanel, /class="vd-officer-image"[^>]*object-fit|class="vd-officer-image"/, 'the original artwork element must remain available');
 assert.match(officerPanel, /id="vaaniHeroDirectiveBox"/, 'dynamic message and response modes must mount in the Officer panel');
@@ -23,6 +27,7 @@ const poseKeys = [...engine.matchAll(/^\s{4}([a-z]+):\s*\{/gm)].map(match => mat
 const poseDefinitionStart = engine.indexOf('const OFFICER_POSES = {');
 const poseDefinitionEnd = engine.indexOf('const LEGACY_POSE_MAP', poseDefinitionStart);
 const poseDefinitions = engine.slice(poseDefinitionStart, poseDefinitionEnd);
+assert.match(engine, /assets\\/officer-vaani\\.svg/, 'all Officer Vaani pose renders must reuse the commissioned local artwork');
 for (const pose of ['welcome', 'teaching', 'thinking', 'motivational', 'congratulatory', 'exam', 'celebration', 'guidance']) {
   assert.ok(poseKeys.includes(pose), `existing ${pose} response mode must remain defined`);
 }
