@@ -10,7 +10,12 @@ import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { arenaCodeChecksum, normalizeArenaMatchCode, sanitizeArenaRows } from '../supabase/functions/_shared/arena-leaderboard.mjs';
-import serverModule from '../server.js';
+
+// The test-only rate-limit hook is enabled only for this isolated process.
+process.env.NODE_ENV = 'test';
+process.env.VAANI_ENABLE_TEST_HOOKS = 'true';
+const serverModuleImport = await import('../server.js');
+const serverModule = serverModuleImport.default || serverModuleImport;
 
 const {
   app,
