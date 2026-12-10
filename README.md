@@ -19,6 +19,8 @@
 
 VAANI supports both **full-stack dynamic mode** (via Node.js & Express in `server.js`) and **static hosting mode** (such as GitHub Pages).
 
+**Production security note:** The legacy Express identity APIs still use six-digit codes rather than authenticated user sessions. In `NODE_ENV=production`, account, progress-write, leaderboard-sync and Express Arena endpoints are intentionally disabled until the Supabase Auth migration is completed. Read-only learning content and health endpoints remain available. Local development keeps the legacy flows enabled for compatibility and testing.
+
 ### Option A — Full-Stack Dynamic Server (Recommended)
 
 1. Install dependencies and start the Express server on port `3000`:
