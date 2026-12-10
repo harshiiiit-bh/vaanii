@@ -12,6 +12,8 @@ const server = await new Promise(resolve => {
 try {
   const base = 'http://127.0.0.1:' + server.address().port;
   const blocked = [
+    ['GET', '/api/metrics'],
+    ['GET', '/api/status'],
     ['GET', '/api/accounts/123456'],
     ['POST', '/api/accounts/register'],
     ['POST', '/api/accounts/login'],
