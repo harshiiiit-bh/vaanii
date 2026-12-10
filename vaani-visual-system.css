@@ -520,3 +520,265 @@ input::placeholder, textarea::placeholder { color: var(--placeholder-color); opa
     transition-duration: .01ms !important;
   }
 }
+
+/* Officer Vaani dashboard panel: one responsive layout source of truth. */
+#view-dashboard .vd-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: stretch;
+  min-width: 0;
+}
+#view-dashboard .vd-hero-inner {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding: clamp(28px, 3.2vw, 48px);
+}
+#view-dashboard .vd-officer-panel,
+#view-dashboard .vd-officer-panel * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#view-dashboard .vd-officer-panel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  margin: 20px 20px 20px 0;
+  padding: clamp(14px, 1.6vw, 20px);
+  border: 1px solid var(--vaani-line);
+  border-radius: var(--vaani-radius-card);
+  background: var(--vaani-surface);
+  color: var(--vaani-ink);
+  box-shadow: var(--vaani-shadow-card);
+}
+#view-dashboard .vd-officer-heading h2 {
+  margin: 0;
+  color: var(--vaani-heading);
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.08rem, 1.5vw, 1.35rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#view-dashboard .vd-officer-heading p {
+  margin: 3px 0 0;
+  color: var(--vaani-muted);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+#view-dashboard .vd-officer-panel-body {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+#view-dashboard .vd-officer-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 212px;
+  overflow: hidden;
+  border: 1px solid rgba(184, 125, 30, .22);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 38%, rgba(184, 125, 30, .13), transparent 66%), linear-gradient(155deg, #1c2b3a, #101a23);
+}
+#view-dashboard .vd-officer-halo {
+  position: absolute;
+  inset: 12% 6% 5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(223, 193, 110, .19), rgba(223, 193, 110, .04) 48%, transparent 72%);
+  pointer-events: none;
+}
+#view-dashboard .vd-officer-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .24));
+}
+#view-dashboard .vd-officer-stage.has-vaani-rig .vd-officer-image {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: .01;
+  pointer-events: none;
+}
+#view-dashboard .vaani-hero-rig-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 8px 6px 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#view-dashboard .vaani-rig-svg-holder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 210px);
+  height: auto;
+  aspect-ratio: 8 / 9;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .28));
+}
+#view-dashboard .vaani-rig-svg-holder svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#view-dashboard .vaani-hero-directive-box {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--vaani-ink);
+  backdrop-filter: none;
+}
+#view-dashboard .vaani-hero-message {
+  min-width: 0;
+  padding: 0;
+}
+#view-dashboard .vaani-hero-directive-title {
+  margin: 0 0 5px;
+  color: var(--vaani-heading);
+  font-family: var(--serif, Georgia, serif);
+  font-size: .96rem;
+  line-height: 1.32;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#view-dashboard .vaani-hero-directive-text {
+  margin: 0;
+  color: var(--vaani-muted);
+  font-size: .82rem;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+#view-dashboard .vaani-pose-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+#view-dashboard .vaani-pose-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 38px;
+  padding: 5px 4px;
+  border: 1px solid var(--vaani-line);
+  border-radius: 9px;
+  background: var(--vaani-surface-soft);
+  color: var(--vaani-ink);
+  font-family: var(--body, Inter, sans-serif);
+  font-size: .68rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+#view-dashboard .vaani-pose-btn:hover {
+  border-color: var(--vaani-brass);
+  background: var(--vaani-surface-raised);
+}
+#view-dashboard .vaani-pose-btn.active,
+#view-dashboard .vaani-pose-btn[aria-pressed="true"] {
+  border-color: var(--vaani-brass);
+  background: var(--vaani-brass);
+  color: var(--vaani-navy);
+  font-weight: 750;
+}
+#view-dashboard .vaani-pose-btn:focus-visible {
+  outline: 2px solid var(--vaani-brass);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  #view-dashboard .vd-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #view-dashboard .vd-hero-inner {
+    padding: 30px clamp(20px, 4vw, 40px) 22px;
+  }
+  #view-dashboard .vd-officer-panel {
+    margin: 0 20px 20px;
+  }
+  #view-dashboard .vd-officer-panel-body {
+    grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr);
+  }
+  #view-dashboard .vaani-pose-switcher {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  #view-dashboard .vd-hero-inner {
+    padding: 26px 18px 18px;
+  }
+  #view-dashboard .vd-officer-panel {
+    gap: 10px;
+    margin: 0 12px 12px;
+    padding: 12px;
+  }
+  #view-dashboard .vd-officer-panel-body {
+    grid-template-columns: minmax(76px, .32fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  #view-dashboard .vd-officer-stage {
+    min-height: 150px;
+    border-radius: 11px;
+  }
+  #view-dashboard .vaani-rig-svg-holder {
+    width: 100%;
+    max-width: 112px;
+  }
+  #view-dashboard .vaani-hero-directive-box {
+    gap: 9px;
+  }
+  #view-dashboard .vaani-pose-switcher {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #view-dashboard .vaani-pose-btn {
+    min-height: 36px;
+    padding: 5px 6px;
+    font-size: clamp(.64rem, 2.6vw, .72rem);
+  }
+}
+@media (max-width: 360px) {
+  #view-dashboard .vd-officer-panel-body {
+    grid-template-columns: minmax(72px, .3fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  #view-dashboard .vd-officer-stage { min-height: 136px; }
+  #view-dashboard .vaani-hero-directive-title { font-size: .9rem; }
+  #view-dashboard .vaani-hero-directive-text { font-size: .77rem; }
+}

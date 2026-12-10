@@ -320,31 +320,6 @@
     max-width:240px!important;
     opacity:.16!important;
   }
-  #view-dashboard .vd-officer-stage{
-    position:absolute!important;
-    z-index:2!important;
-    right:2px!important;
-    top:12px!important;
-    width:35%!important;
-    max-width:150px!important;
-    min-width:0!important;
-    transform:none!important;
-  }
-  #view-dashboard .vd-officer-image{
-    width:100%!important;
-    height:auto!important;
-    object-fit:contain!important;
-  }
-  #view-dashboard .vd-officer-halo{
-    transform:scale(.78)!important;
-    opacity:.5!important;
-  }
-  #view-dashboard .vd-officer-badge{
-    transform:scale(.72)!important;
-    transform-origin:right top;
-    right:0!important;
-    top:6px!important;
-  }
   #view-dashboard .vd-hero-inner{
     z-index:3!important;
     width:100%!important;

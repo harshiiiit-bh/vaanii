@@ -441,63 +441,6 @@
     min-width:0!important;
   }
 
-  /* Officer VAANI — show the complete figure inside the hero instead of
-     letting the old compact-stage rules clip the upper/lower body. */
-  #view-dashboard .vd-hero{
-    overflow:hidden!important;
-  }
-  #view-dashboard .vd-officer-stage{
-    width:154px!important;
-    height:74%!important;
-    min-height:300px!important;
-    max-height:none!important;
-    right:-2px!important;
-    bottom:0!important;
-    opacity:1!important;
-    align-items:flex-end!important;
-    justify-content:center!important;
-    overflow:visible!important;
-  }
-  #view-dashboard .vd-officer-image{
-    width:auto!important;
-    height:100%!important;
-    max-width:100%!important;
-    max-height:none!important;
-    object-fit:contain!important;
-    object-position:center bottom!important;
-    transform:none!important;
-    animation:none!important;
-  }
-  #view-dashboard .vd-officer-halo{
-    width:108%!important;
-    height:70%!important;
-    right:-4%!important;
-    bottom:3%!important;
-  }
-  #view-dashboard .vd-officer-badge{
-    right:0!important;
-    bottom:8px!important;
-    transform:scale(.78)!important;
-    transform-origin:right bottom!important;
-    white-space:nowrap!important;
-  }
-  #view-dashboard .vd-hero-inner{
-    position:relative!important;
-    z-index:5!important;
-    max-width:100%!important;
-    padding-right:122px!important;
-  }
-  @media (max-width:390px){
-    #view-dashboard .vd-officer-stage{
-      width:132px!important;
-      height:70%!important;
-      min-height:280px!important;
-      right:-3px!important;
-    }
-    #view-dashboard .vd-hero-inner{padding-right:108px!important}
-    #view-dashboard .vd-officer-badge{transform:scale(.68)!important}
-  }
-
   /* ---------------- MOBILE MISSION NAVIGATOR ----------------
      Turns an endless document into finite chapters: 01/05,
      current mission, dots, and previous/next. It is an overlay,
@@ -614,7 +557,7 @@
   }
 }
 
-/* FINAL MOBILE CLEANUP — remove experimental chrome and the oversized officer badge. */
+/* FINAL MOBILE CLEANUP — remove experimental mission chrome. */
 @media (max-width:767px){
   #mobileMissionDeck,
   #mobileMissionDeck *{
@@ -623,42 +566,6 @@
     pointer-events:none!important;
   }
 
-  /* The officer artwork should stand on its own on small screens.
-     The desktop badge is too large/overlapping on the compact mobile hero. */
-  #view-dashboard .vd-officer-badge{
-    display:none!important;
-  }
-
-  #view-dashboard .vd-officer-stage{
-    width:122px!important;
-    height:66%!important;
-    min-height:250px!important;
-    right:-2px!important;
-    bottom:0!important;
-    overflow:visible!important;
-  }
-  #view-dashboard .vd-officer-image{
-    height:100%!important;
-    width:auto!important;
-    max-width:100%!important;
-    object-fit:contain!important;
-    object-position:center bottom!important;
-    transform:none!important;
-    animation:none!important;
-  }
-  #view-dashboard .vd-hero-inner{
-    padding-right:92px!important;
-  }
-}
-@media (max-width:390px){
-  #view-dashboard .vd-officer-stage{
-    width:108px!important;
-    height:62%!important;
-    min-height:225px!important;
-  }
-  #view-dashboard .vd-hero-inner{
-    padding-right:82px!important;
-  }
 }
 
 

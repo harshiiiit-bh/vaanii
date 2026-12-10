@@ -7,8 +7,8 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const html = readFileSync(path.join(repoRoot, 'index.html'), 'utf8');
 const css = readFileSync(path.join(repoRoot, 'vaani-visual-system.css'), 'utf8');
 
-assert.match(html, /<link\b[^>]*href=["']vaani-visual-system\.css\?v=20261210-1["'][^>]*>/i);
-assert.ok(html.indexOf('vaani-visual-system.css?v=20261210-1') > html.indexOf('vaani-dynamic.css?v=20261030-dynamic1'), 'visual system stylesheet must load after the existing stylesheet stack');
+assert.match(html, /<link\b[^>]*href=["']vaani-visual-system\.css\?v=20261210-2["'][^>]*>/i);
+assert.ok(html.indexOf('vaani-visual-system.css?v=20261210-2') > html.indexOf('vaani-dynamic.css?v=20261030-dynamic1'), 'visual system stylesheet must load after the existing stylesheet stack');
 
 for (const token of ['--vaani-canvas', '--vaani-surface', '--vaani-ink', '--vaani-muted', '--vaani-brass', '--vaani-line', '--vaani-radius-card']) {
   assert.match(css, new RegExp(`${token}\\s*:`), `missing canonical token ${token}`);

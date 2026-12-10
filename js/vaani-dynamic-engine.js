@@ -538,8 +538,8 @@
       if (heroSvgHolder) {
         heroSvgHolder.innerHTML = renderOfficerRigSVG(poseKey);
       }
-      const badgeEl = document.getElementById('vaaniHeroDirectiveBadge');
-      if (badgeEl) badgeEl.textContent = poseObj.badge + ' · POSE: ' + poseObj.label.toUpperCase();
+      const titleEl = document.getElementById('vaaniHeroDirectiveTitle');
+      if (titleEl) titleEl.textContent = poseObj.title;
       const textEl = document.getElementById('vaaniHeroDirectiveText');
       if (textEl) textEl.textContent = poseObj.directive;
 
@@ -567,27 +567,19 @@
           '<div class="vaani-rig-svg-holder" id="vaaniHeroRigSvg">' +
             renderOfficerRigSVG(this.currentPose) +
           '</div>';
-        const badge = stage.querySelector('.vd-officer-badge');
-        if (badge) {
-          stage.insertBefore(rigWrap, badge);
-        } else {
-          stage.appendChild(rigWrap);
-        }
+        stage.appendChild(rigWrap);
       }
 
-      const heroInner = document.querySelector('#view-dashboard .vd-hero-inner');
-      if (heroInner && !document.getElementById('vaaniHeroDirectiveBox')) {
+      const box = document.getElementById('vaaniHeroDirectiveBox');
+      if (box && box.dataset.vaaniMounted !== 'true') {
         const poseObj = OFFICER_POSES[this.currentPose] || OFFICER_POSES.welcome;
-        const box = document.createElement('div');
-        box.id = 'vaaniHeroDirectiveBox';
-        box.className = 'vaani-hero-directive-box';
+        box.dataset.vaaniMounted = 'true';
         box.innerHTML =
-          '<div class="vaani-hero-directive-top">' +
-            '<span>OFFICER VAANI · YOUR TRAINING OFFICER</span>' +
-            '<span id="vaaniHeroDirectiveBadge">' + escHtml(poseObj.badge) + ' · POSE: ' + escHtml(poseObj.label.toUpperCase()) + '</span>' +
+          '<div class="vaani-hero-message" aria-live="polite">' +
+            '<h3 class="vaani-hero-directive-title" id="vaaniHeroDirectiveTitle">' + escHtml(poseObj.title) + '</h3>' +
+            '<p class="vaani-hero-directive-text" id="vaaniHeroDirectiveText">' + escHtml(poseObj.directive) + '</p>' +
           '</div>' +
-          '<p class="vaani-hero-directive-text" id="vaaniHeroDirectiveText">' + escHtml(poseObj.directive) + '</p>' +
-          '<div class="vaani-pose-switcher" role="group" aria-label="Officer VAANI expressions and poses">' +
+          '<div class="vaani-pose-switcher" role="group" aria-label="Choose a response style">' +
             Object.keys(OFFICER_POSES).map(function (k) {
               const item = OFFICER_POSES[k];
               const isAct = k === VaaniOfficerRig.currentPose;
@@ -598,7 +590,6 @@
               );
             }).join('') +
           '</div>';
-        heroInner.appendChild(box);
 
         box.addEventListener('click', function (e) {
           const btn = e.target.closest('[data-vaani-pose-btn]');
