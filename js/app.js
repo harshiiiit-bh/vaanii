@@ -1304,7 +1304,7 @@ function pyqOptionLabels(q){
     // The UI adds its own A/B/C/D option markers. Strip the source's
     // repeated (a)/(b)/(c)/(d) prefixes while preserving each printed fragment.
     if(optionsAreSentenceFragments){
-      return q.o.map(value=>String(value||'').replace(/^\\s*\\([a-d]\\)\\s*/i,''));
+      return q.o.map(value=>String(value||'').replace(/^\s*\([a-d]\)\s*/i,''));
     }
     if(!parts&&!explicit&&q.spottingNoError===undefined&&!hasDChoice&&!hasNoError)return q.o;
     const count=format==='four-part'?4:format==='three-part-no-error'?3:parts&&parts.length===4?4:3;
