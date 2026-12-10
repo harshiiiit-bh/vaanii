@@ -126,3 +126,96 @@ body[data-theme="dark"] {
     transition: none !important;
   }
 }
+
+
+/* Screenshot follow-up: desktop header and Officer Vaani panel */
+/* Keep the small status indicators readable on the light navigation bar. */
+.top-right .streak-pill,
+.top-right .xp-pill {
+  color: #202b36 !important;
+  background: #ffffff !important;
+  border: 1px solid #c7d0d9 !important;
+  font-weight: 750 !important;
+  opacity: 1 !important;
+  box-shadow: 0 2px 7px rgba(20, 32, 44, .07) !important;
+}
+.top-right .streak-pill span,
+.top-right .xp-pill span {
+  color: #202b36 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: currentColor;
+}
+.top-right .theme-toggle {
+  color: #263645 !important;
+  background: #ffffff !important;
+  border: 1px solid #c7d0d9 !important;
+  opacity: 1 !important;
+}
+
+:root[data-theme="dark"] .top-right .streak-pill,
+:root[data-theme="dark"] .top-right .xp-pill,
+body[data-theme="dark"] .top-right .streak-pill,
+body[data-theme="dark"] .top-right .xp-pill {
+  color: #f0f4f7 !important;
+  background: #17232e !important;
+  border-color: rgba(220, 192, 133, .32) !important;
+}
+:root[data-theme="dark"] .top-right .streak-pill span,
+:root[data-theme="dark"] .top-right .xp-pill span,
+body[data-theme="dark"] .top-right .streak-pill span,
+body[data-theme="dark"] .top-right .xp-pill span {
+  color: #f0f4f7 !important;
+}
+:root[data-theme="dark"] .top-right .theme-toggle,
+body[data-theme="dark"] .top-right .theme-toggle {
+  color: #f0f4f7 !important;
+  background: #17232e !important;
+  border-color: rgba(220, 192, 133, .32) !important;
+}
+
+/* A nested semantic <header> inside the Officer card was inheriting the
+   site's sticky page-header treatment and its background pseudo-element.
+   Reset only this card heading; the real site header remains unchanged. */
+#view-dashboard .vd-officer-panel > .vd-officer-heading {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#view-dashboard .vd-officer-panel > .vd-officer-heading::before {
+  display: none !important;
+  content: none !important;
+}
+#view-dashboard .vd-officer-heading h2 {
+  color: #17222d !important;
+  opacity: 1 !important;
+}
+#view-dashboard .vd-officer-heading p {
+  color: #425160 !important;
+  opacity: 1 !important;
+}
+:root[data-theme="dark"] #view-dashboard .vd-officer-heading h2,
+body[data-theme="dark"] #view-dashboard .vd-officer-heading h2 {
+  color: #fffaf0 !important;
+}
+:root[data-theme="dark"] #view-dashboard .vd-officer-heading p,
+body[data-theme="dark"] #view-dashboard .vd-officer-heading p {
+  color: #cbd5df !important;
+}
+
+/* The isolated compass is a decorative radar layer, not a control.
+   Reduce its prominence on the light dashboard so it doesn't resemble a
+   stray floating widget beside the quick-access cards. */
+:root[data-theme="light"] #bgRadar,
+body[data-theme="light"] #bgRadar {
+  opacity: .2;
+}
