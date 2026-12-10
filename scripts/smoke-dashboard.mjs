@@ -1744,7 +1744,12 @@ try {
       probe.width<=0||probe.height<=0||probe.documentWidth>probe.viewportWidth+2)));
   console.log('PASS mobile flicker probe: 40 animation frames across 8 redesigned views remained visible and within viewport');
   await clickMainView('books');
-  await page.locator('#vbv-mainnav button[data-route="academy"]').click();
+  const academyNavLink = page.locator('#vbv-mainnav button[data-route="academy"]');
+  if (!(await academyNavLink.isVisible())) {
+    await page.locator('#hamburger').click();
+    await academyNavLink.waitFor({ state:'visible', timeout:5000 });
+  }
+  await academyNavLink.click();
   await page.waitForSelector('#app .academy-page', { timeout: 15000 });
   assert.equal(await page.locator('#app .academy-card').count(), 4, 'Mobile Academy gallery is incomplete');
   const academyMobile = await page.evaluate(() => ({ width:innerWidth, scrollWidth:document.documentElement.scrollWidth }));
