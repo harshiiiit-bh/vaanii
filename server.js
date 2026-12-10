@@ -6,6 +6,9 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
+const configuredProxyHops = Number(process.env.VAANI_TRUST_PROXY_HOPS || 0);
+const TRUST_PROXY_HOPS = Number.isInteger(configuredProxyHops) && configuredProxyHops >= 0 && configuredProxyHops <= 5 ? configuredProxyHops : 0;
+app.set('trust proxy', TRUST_PROXY_HOPS);
 const NODE_ENV = ['development', 'staging', 'production', 'test'].includes(process.env.NODE_ENV)
   ? process.env.NODE_ENV
   : 'development';
@@ -29,6 +32,10 @@ function validateEnvironmentConfig(env = process.env) {
   if (!Number.isInteger(portNum) || portNum < 1 || portNum > 65535) {
     errors.push('PORT must be a valid TCP port (1-65535).');
   }
+  const proxyHops = Number(env.VAANI_TRUST_PROXY_HOPS || 0);
+  if (!Number.isInteger(proxyHops) || proxyHops < 0 || proxyHops > 5) {
+    warnings.push('VAANI_TRUST_PROXY_HOPS must be an integer from 0 to 5.');
+  }
 
   const supabaseUrl = String(env.SUPABASE_URL || 'https://pccavdwwhykwyeitxixc.supabase.co').trim();
   if (supabaseUrl && !/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(supabaseUrl)) {
@@ -45,6 +52,7 @@ function validateEnvironmentConfig(env = process.env) {
     ok: errors.length === 0,
     environment: mode,
     port: portNum,
+    trustProxyHops: Number.isInteger(proxyHops) && proxyHops >= 0 && proxyHops <= 5 ? proxyHops : 0,
     requestTimeoutMs: REQUEST_TIMEOUT_MS,
     supabaseConfigured: Boolean(supabaseUrl),
     supabaseServiceRolePresent: Boolean(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SECRET_KEYS),
@@ -169,52 +177,68 @@ app.use((req, res, next) => {
   next();
 });
 
-// Block direct public HTTP access to internal server/infrastructure files
+// Normalize raw request paths before static-file decisions. Express static decodes URLs,
+// so a check against only req.path can miss encoded separators or dots.
+function normalizeRequestPath(req) {
+  let raw = String(req.originalUrl || req.url || '/').split('?', 1)[0];
+  for (let i = 0; i < 4; i++) {
+    let decoded;
+    try { decoded = decodeURIComponent(raw); } catch (_error) { return null; }
+    if (decoded === raw) break;
+    raw = decoded;
+  }
+  if (/%[0-9a-f]{2}/i.test(raw) || raw.includes('\\')) return null;
+  const segments = raw.split('/').filter(Boolean);
+  if (segments.some(s => s === '.' || s === '..' || s.includes('\\0'))) return null;
+  return '/' + segments.join('/').toLowerCase();
+}
+
 const BLOCKED_PATH_PREFIXES = [
-  '/.env',
-  '/.git',
-  '/.github',
-  '/supabase',
-  '/cloudflare',
-  '/backups',
-  '/scripts',
-  '/server.js',
-  '/package.json',
-  '/package-lock.json',
-  '/data/runtime-store.json'
+  '/.env', '/.git', '/.github', '/.aistudio', '/node_modules',
+  '/supabase', '/cloudflare', '/backups', '/scripts',
+  '/server.js', '/package.json', '/package-lock.json', '/data/runtime-store.json'
 ];
 
 app.use((req, res, next) => {
-  const normPath = String(req.path || '').toLowerCase();
-  if (BLOCKED_PATH_PREFIXES.some(prefix => normPath === prefix || normPath.startsWith(prefix + '/') || normPath.startsWith(prefix + '.'))) {
-    return res.status(403).json({
-      ok: false,
-      code: 'FORBIDDEN_RESOURCE',
-      error: 'Access to internal infrastructure configuration is restricted.'
-    });
-  }
+  const normalizedPath = normalizeRequestPath(req);
+  if (!normalizedPath) return res.status(400).json({ ok: false, code: 'INVALID_PATH', error: 'Invalid request path.' });
+  req.vaaniNormalizedPath = normalizedPath;
+  const parts = normalizedPath.split('/').filter(Boolean);
+  const hidden = parts.some(part => part.startsWith('.'));
+  const blocked = BLOCKED_PATH_PREFIXES.some(prefix =>
+    normalizedPath === prefix || normalizedPath.startsWith(prefix + '/') || normalizedPath.startsWith(prefix + '.')
+  );
+  const runtimeFile = parts.some(part => /^runtime-store(?:\\.|$)/i.test(part));
+  if (hidden || blocked || runtimeFile) return res.status(404).json({ ok: false, code: 'NOT_FOUND', error: 'Resource not found.' });
   return next();
 });
 
-// Per-IP sliding-window rate limiter for API routes
+// Per-IP rate limiting with expiry pruning and a fixed in-memory capacity.
 const rateBuckets = new Map();
 const RATE_WINDOW_MS = 60 * 1000;
-const RATE_MAX_REQUESTS = 600;
+const RATE_MAX_REQUESTS = 300;
+const RATE_BUCKET_MAX = 10000;
+
+function pruneRateBuckets(now) {
+  for (const [ip, bucket] of rateBuckets) {
+    if (!bucket || now - bucket.windowStart >= RATE_WINDOW_MS) rateBuckets.delete(ip);
+  }
+}
 
 function checkRateLimit(req, res, next) {
   if (!req.path.startsWith('/api/')) return next();
-  const forceLimit = req.headers['x-vaani-test-ratelimit'];
-  if (forceLimit === 'exceed') {
+  if (NODE_ENV === 'test' && process.env.VAANI_ENABLE_TEST_HOOKS === 'true' &&
+      req.headers['x-vaani-test-ratelimit'] === 'exceed') {
     serverMetrics.rateLimitHits++;
-    return res.status(429).json({
-      ok: false,
-      code: 'RATE_LIMIT_EXCEEDED',
-      error: 'Too many requests. Please wait a moment before retrying.'
-    });
+    return res.status(429).json({ ok: false, code: 'RATE_LIMIT_EXCEEDED', error: 'Too many requests. Please wait a moment before retrying.' });
   }
   const ip = String(req.ip || req.socket?.remoteAddress || 'local');
   const now = Date.now();
+  if (serverMetrics.totalRequests % 250 === 0 || rateBuckets.size >= RATE_BUCKET_MAX) pruneRateBuckets(now);
   let bucket = rateBuckets.get(ip);
+  if (!bucket && rateBuckets.size >= RATE_BUCKET_MAX) {
+    return res.status(503).json({ ok: false, code: 'RATE_LIMIT_CAPACITY', error: 'The request limiter is temporarily at capacity. Please retry shortly.' });
+  }
   if (!bucket || now - bucket.windowStart >= RATE_WINDOW_MS) {
     bucket = { windowStart: now, count: 0 };
     rateBuckets.set(ip, bucket);
@@ -222,11 +246,7 @@ function checkRateLimit(req, res, next) {
   bucket.count++;
   if (bucket.count > RATE_MAX_REQUESTS) {
     serverMetrics.rateLimitHits++;
-    return res.status(429).json({
-      ok: false,
-      code: 'RATE_LIMIT_EXCEEDED',
-      error: 'Too many requests. Please wait a moment before retrying.'
-    });
+    return res.status(429).json({ ok: false, code: 'RATE_LIMIT_EXCEEDED', error: 'Too many requests. Please wait a moment before retrying.' });
   }
   return next();
 }
@@ -2414,18 +2434,39 @@ app.use('/api/*', (_req, res) => {
   res.status(404).json({ ok: false, code: 'ENDPOINT_NOT_FOUND', error: 'API endpoint not found.' });
 });
 
-app.use(express.static(rootDir, {
+const PUBLIC_ROOT_FILES = new Set(['index.html', 'exam.html', 'styles.css', 'styles-vbv.css', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml']);
+
+function isPublicStaticAssetPath(normalizedPath) {
+  if (!normalizedPath || normalizedPath === '/') return true;
+  const parts = normalizedPath.split('/').filter(Boolean);
+  if (!parts.length) return true;
+  const extension = path.posix.extname(normalizedPath).toLowerCase();
+  if (parts[0] === 'assets') return ['.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.woff', '.woff2', '.ttf'].includes(extension);
+  if (parts[0] === 'data') return ['.js', '.json'].includes(extension);
+  if (parts[0] === 'js') return ['.js', '.mjs'].includes(extension);
+  if (parts.length !== 1) return false;
+  return PUBLIC_ROOT_FILES.has(parts[0]) || /^vaani-[a-z0-9-]+\\.css$/i.test(parts[0]);
+}
+
+const publicStaticMiddleware = express.static(rootDir, {
   extensions: ['html'],
+  dotfiles: 'deny',
+  fallthrough: true,
   setHeaders(res, servedPath) {
     const base = path.basename(servedPath).toLowerCase();
     const ext = path.extname(servedPath).toLowerCase();
     if (ext === '.html' || base === 'sw.js' || base === 'manifest.webmanifest') {
       res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-    } else if (['.css', '.js', '.mjs', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.woff2', '.json'].includes(ext)) {
+    } else if (['.css', '.js', '.mjs', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.woff', '.woff2', '.ttf', '.json'].includes(ext)) {
       res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
     }
   }
-}));
+});
+
+app.use((req, res, next) => {
+  if (!['GET', 'HEAD'].includes(req.method) || !isPublicStaticAssetPath(req.vaaniNormalizedPath)) return next();
+  return publicStaticMiddleware(req, res, next);
+});
 
 app.use((req, res, next) => {
   if (req.method === 'GET' && req.accepts('html') && !path.extname(req.path) && !req.path.startsWith('/api/')) {
