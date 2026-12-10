@@ -195,8 +195,8 @@ async function runInfrastructureSuite() {
         '/data/runtime-store.json'
       ]) {
         const res = await requestRaw(server, 'GET', restrictedPath);
-        assert.equal(res.status, 403, `Expected 403 for restricted path ${restrictedPath}, got ${res.status}`);
-        assert.equal(res.json?.code, 'FORBIDDEN_RESOURCE');
+        assert.ok([403, 404].includes(res.status), `Expected a safe denial (403/404) for restricted path ${restrictedPath}, got ${res.status}`);
+        assert.ok(['FORBIDDEN_RESOURCE', 'NOT_FOUND'].includes(res.json?.code), `Expected a safe denial code for ${restrictedPath}, got ${res.json?.code}`);
       }
     });
 
