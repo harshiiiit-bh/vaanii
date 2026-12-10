@@ -453,11 +453,15 @@
   }
 
   function init(){
-    if(!mobile()) return;
+    // Install the V3 menu override even when the page first loads at desktop
+    // width. Automated tests, tablets and users can resize into mobile later.
     overrideMoreGlobals();
-    hideLegacyQuickNav();
-    replaceMobileDashboardShortcut();
-    setupMobileRooms(document.querySelector('.view.active')?.id?.replace(/^view-/,'')||'dashboard');
+
+    if(mobile()){
+      hideLegacyQuickNav();
+      replaceMobileDashboardShortcut();
+      setupMobileRooms(document.querySelector('.view.active')?.id?.replace(/^view-/,'')||'dashboard');
+    }
 
     // Defensive: a More-sheet open must never leave an invisible blocker behind.
     qs('#moreSheetBackdrop')?.addEventListener('click',closeMore,{passive:true});
@@ -467,11 +471,16 @@
       if(e.key==='Escape' && document.body.classList.contains('mobile-more-open')) closeMore();
     });
 
+    // Listen from every initial viewport so a desktop -> mobile resize receives
+    // the same V3 navigation and room setup as a mobile-first page load.
     window.addEventListener('resize',()=>{
       if(mobile()){
+        overrideMoreGlobals();
+        hideLegacyQuickNav();
         replaceMobileDashboardShortcut();
         setupMobileRooms(document.querySelector('.view.active')?.id?.replace(/^view-/,'')||'dashboard');
       }else{
+        closeMore();
         qsa('.mobile-room-hidden').forEach(el=>{
           el.classList.remove('mobile-room-hidden');
           el.removeAttribute('aria-hidden');
