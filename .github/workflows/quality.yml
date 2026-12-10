@@ -71,6 +71,8 @@ jobs:
         run: node scripts/check-quality.mjs
       - name: Run complete website audit suite
         run: node scripts/test-complete-audit.mjs
+      - name: Verify safe Vercel static output
+        run: node scripts/test-static-build.mjs
 
   browser-smoke:
     name: Desktop browser smoke test
