@@ -32,6 +32,7 @@ jobs:
           node --check scripts/smoke-dashboard.mjs
           node --check scripts/update-defence-notifications.mjs
           node --check scripts/test-arena-leaderboard.mjs
+          node --check scripts/test-arena-client-sync.mjs
           node --check scripts/test-government-exam-desk.mjs
           node --check scripts/notification-sync-utils.mjs
           node --check scripts/test-notification-sync-utils.mjs
@@ -46,6 +47,8 @@ jobs:
           node --check supabase/functions/_shared/arena-leaderboard.mjs
       - name: Test Arena leaderboard contract
         run: node scripts/test-arena-leaderboard.mjs
+      - name: Test Arena client synchronization gates
+        run: node scripts/test-arena-client-sync.mjs
       - name: Test Grammar Academy contract
         run: node scripts/test-grammar-academy.mjs
       - name: Test Government Exam Desk data rules
