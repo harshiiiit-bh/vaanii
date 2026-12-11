@@ -159,6 +159,17 @@ begin
 end;
 $function$;
 
+-- SECURITY DEFINER functions are executable by PUBLIC by default. Account
+-- synchronization accepts caller-supplied account state, so keep it on the
+-- trusted backend path only. The repository's Express API remains the client
+-- account boundary; it does not call this RPC from the browser.
+revoke all on function public.vaani_sync_cadet_account(
+  text, text, text, integer, integer, integer, integer, jsonb, jsonb
+) from public, anon, authenticated;
+grant execute on function public.vaani_sync_cadet_account(
+  text, text, text, integer, integer, integer, integer, jsonb, jsonb
+) to service_role;
+
 -- 6. Public Cohort Leaderboard RPC (exposes only non-sensitive summary fields)
 create or replace function public.vaani_get_cohort_leaderboard(
   p_force text default 'all',
@@ -222,3 +233,10 @@ begin
   return jsonb_build_object('ok', true, 'rows', v_rows);
 end;
 $function$;
+
+-- This RPC intentionally returns public leaderboard summaries only. Remove
+-- PostgreSQL's implicit PUBLIC grant, then allow the two client API roles.
+revoke all on function public.vaani_get_cohort_leaderboard(text, text, text, integer)
+  from public, anon, authenticated;
+grant execute on function public.vaani_get_cohort_leaderboard(text, text, text, integer)
+  to anon, authenticated;
