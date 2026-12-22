@@ -1,345 +1,345 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T15:54:13.301Z",
+  "generatedAt": "2026-12-22T21:29:04.974Z",
   "source": "VAANI Government & Defence Notification Engine",
   "checkedSources": [
     {
       "source": "UPSC — Active Examinations",
       "ok": false,
       "found": 0,
-      "durationMs": 521,
+      "durationMs": 668,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Forthcoming Examinations",
       "ok": false,
       "found": 0,
-      "durationMs": 438,
+      "durationMs": 629,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Examination Notifications",
       "ok": false,
       "found": 0,
-      "durationMs": 434,
+      "durationMs": 631,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Official Home",
       "ok": false,
       "found": 0,
-      "durationMs": 456,
+      "durationMs": 626,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Indian Air Force — AFCAT",
       "ok": false,
       "found": 0,
-      "durationMs": 1426,
+      "durationMs": 1713,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Indian Army — Join Indian Army",
       "ok": false,
       "found": 0,
-      "durationMs": 14849,
+      "durationMs": 15057,
       "error": "fetch failed"
     },
     {
       "source": "Indian Navy — Join Indian Navy",
       "ok": false,
       "found": 0,
-      "durationMs": 31538,
+      "durationMs": 31839,
       "error": "fetch failed"
     },
     {
       "source": "Agniveervayu",
       "ok": false,
       "found": 0,
-      "durationMs": 1524,
+      "durationMs": 1745,
       "error": "fetch failed"
     },
     {
       "source": "BSF Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 995,
+      "durationMs": 1347,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "CRPF Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 13267,
+      "durationMs": 13831,
       "error": "fetch failed"
     },
     {
       "source": "SSC — Official Notice Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31619,
+      "durationMs": 31780,
       "error": "fetch failed"
     },
     {
       "source": "Railway Recruitment Boards — Employment Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 31714,
+      "durationMs": 31764,
       "error": "fetch failed"
     },
     {
       "source": "IBPS — CRP Updates",
       "ok": true,
-      "found": 23,
-      "durationMs": 2200
+      "found": 22,
+      "durationMs": 1380
     },
     {
       "source": "SBI — Current Openings",
       "ok": false,
       "found": 0,
-      "durationMs": 1671,
+      "durationMs": 1695,
       "error": "fetch failed"
     },
     {
       "source": "CTET — Official Documents",
       "ok": true,
       "found": 5,
-      "durationMs": 2071
+      "durationMs": 2145
     },
     {
       "source": "KVS — Recruitment Notices",
       "ok": true,
       "found": 0,
-      "durationMs": 3351
+      "durationMs": 3602
     },
     {
       "source": "BPSC — Official Notices",
       "ok": true,
       "found": 16,
-      "durationMs": 1914
+      "durationMs": 1801
     },
     {
       "source": "UPPSC — Official Notices",
       "ok": true,
       "found": 1,
-      "durationMs": 2486
+      "durationMs": 2186
     },
     {
       "source": "ISRO — Current Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 324
+      "durationMs": 1871
     },
     {
       "source": "DRDO — Vacancies",
       "ok": false,
       "found": 0,
-      "durationMs": 2036,
+      "durationMs": 2430,
       "error": "fetch failed"
     },
     {
       "source": "NTA — Official Exam Directory",
       "ok": false,
       "found": 0,
-      "durationMs": 2793,
+      "durationMs": 4207,
       "error": "fetch failed"
     },
     {
       "source": "JEE Main — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 602,
+      "durationMs": 584,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "NEET UG — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 658,
+      "durationMs": 624,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UGC NET — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 346,
+      "durationMs": 331,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "CSBC Bihar — Police Recruitment",
       "ok": true,
       "found": 43,
-      "durationMs": 1352
+      "durationMs": 1328
     },
     {
       "source": "BPSSC Bihar — Police Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 3528,
+      "durationMs": 3989,
       "error": "fetch failed"
     },
     {
       "source": "UPPRPB — Police Recruitment",
       "ok": true,
       "found": 0,
-      "durationMs": 2784
+      "durationMs": 1888
     },
     {
       "source": "UPSC — Recruitment Advertisements",
       "ok": false,
       "found": 0,
-      "durationMs": 357,
+      "durationMs": 348,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Territorial Army — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 931,
+      "durationMs": 996,
       "error": "fetch failed"
     },
     {
       "source": "CISF — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 31715,
+      "durationMs": 31908,
       "error": "fetch failed"
     },
     {
       "source": "ITBP — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 31680,
+      "durationMs": 31852,
       "error": "fetch failed"
     },
     {
       "source": "SSB — Recruitment Portal",
       "ok": true,
       "found": 2,
-      "durationMs": 1685
+      "durationMs": 2055
     },
     {
       "source": "Assam Rifles — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 31590,
+      "durationMs": 31916,
       "error": "fetch failed"
     },
     {
       "source": "Indian Coast Guard — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 2080,
+      "durationMs": 5689,
       "error": "fetch failed"
     },
     {
       "source": "Indian Coast Guard — Official Website",
       "ok": false,
       "found": 0,
-      "durationMs": 3138,
+      "durationMs": 3384,
       "error": "fetch failed"
     },
     {
       "source": "India Post — Vacancies",
       "ok": true,
       "found": 3,
-      "durationMs": 1761
+      "durationMs": 1708
     },
     {
       "source": "India Post — GDS Engagement",
       "ok": true,
       "found": 0,
-      "durationMs": 892
+      "durationMs": 836
     },
     {
       "source": "National Career Service — Government Job Directory",
       "ok": true,
       "found": 1,
-      "durationMs": 2653
+      "durationMs": 2675
     },
     {
       "source": "Haryana Staff Selection Commission — Advertisements",
       "ok": true,
       "found": 1,
-      "durationMs": 1223
+      "durationMs": 1289
     },
     {
       "source": "Madhya Pradesh Employees Selection Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31709,
+      "durationMs": 31876,
       "error": "fetch failed"
     },
     {
       "source": "Rajasthan Staff Selection Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31967,
+      "durationMs": 31971,
       "error": "fetch failed"
     },
     {
       "source": "UPSSSC — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 31967,
+      "durationMs": 31970,
       "error": "fetch failed"
     },
     {
       "source": "Bihar Staff Selection Commission",
       "ok": false,
       "found": 0,
-      "durationMs": 3532,
+      "durationMs": 4849,
       "error": "fetch failed"
     },
     {
       "source": "NIELIT — Recruitments",
       "ok": true,
       "found": 0,
-      "durationMs": 1138
+      "durationMs": 1061
     },
     {
       "source": "CSIR — Career Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 3179
+      "durationMs": 3087
     },
     {
       "source": "RRB Ajmer — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 31616,
+      "durationMs": 31969,
       "error": "fetch failed"
     },
     {
       "source": "RBI — Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 1816
+      "durationMs": 1312
     },
     {
       "source": "NABARD — Career Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 31761,
+      "durationMs": 31768,
       "error": "fetch failed"
     },
     {
       "source": "SEBI — Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 2405
+      "durationMs": 1029
     },
     {
       "source": "JEE Advanced — Official Portal",
       "ok": true,
       "found": 0,
-      "durationMs": 118
+      "durationMs": 224
     },
     {
       "source": "Common Law Admission Test — Official Portal",
       "ok": true,
       "found": 0,
-      "durationMs": 733
+      "durationMs": 990
     }
   ],
   "pruneIds": [],
@@ -357,7 +357,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -373,7 +373,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -389,7 +389,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -405,7 +405,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -421,7 +421,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -437,7 +437,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -453,7 +453,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -469,7 +469,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -485,7 +485,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -501,7 +501,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -517,7 +517,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -533,7 +533,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -549,7 +549,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -565,7 +565,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -581,7 +581,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -597,7 +597,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -613,7 +613,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -629,7 +629,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -645,7 +645,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -661,7 +661,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -677,7 +677,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -693,7 +693,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -709,7 +709,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -725,7 +725,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -741,7 +741,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -757,7 +757,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -773,7 +773,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -789,7 +789,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -804,7 +804,7 @@
       "sourceName": "National Career Service — Government Job Directory",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -819,7 +819,7 @@
       "sourceName": "Haryana Staff Selection Commission — Advertisements",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -834,7 +834,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -849,7 +849,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -865,7 +865,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -881,7 +881,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -896,7 +896,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -911,7 +911,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -926,7 +926,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -941,7 +941,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -956,7 +956,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -971,7 +971,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -986,7 +986,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-25T22:32:39.924Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1001,7 +1001,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-25T22:32:39.924Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1016,7 +1016,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-25T22:32:39.924Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1031,7 +1031,7 @@
       "sourceName": "SSB — Recruitment Portal",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1046,7 +1046,7 @@
       "sourceName": "SSB — Recruitment Portal",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1061,7 +1061,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-12-07T21:53:21.138Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1076,7 +1076,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-12-07T21:53:21.138Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1091,7 +1091,7 @@
       "sourceName": "India Post — Vacancies",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1106,7 +1106,7 @@
       "sourceName": "India Post — Vacancies",
       "official": true,
       "firstSeen": "2026-10-19T06:18:02.710Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1121,7 +1121,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1136,7 +1136,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1151,7 +1151,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1166,7 +1166,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1181,7 +1181,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1197,7 +1197,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1213,7 +1213,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1229,7 +1229,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1245,7 +1245,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1261,7 +1261,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1276,7 +1276,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1291,7 +1291,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-11-30T22:33:41.424Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1306,7 +1306,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-12-13T02:53:25.485Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1321,22 +1321,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-12-17T21:13:52.421Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "15-dec-26-scores-of-online-main-examination-for-crp-spl-xvi-https-www-ibps-in-index-php-specialist-officers-xv",
-      "title": "15 Dec 26 Scores of Online Main Examination for CRP-SPL-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "update",
-      "status": "update",
-      "url": "https://www.ibps.in/index.php/specialist-officers-xvi/",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-17T21:13:52.421Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1351,7 +1336,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-12-17T21:13:52.421Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1366,7 +1351,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-12-17T21:13:52.421Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1381,7 +1366,7 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-12-18T13:53:00.592Z",
-      "lastSeen": "2026-12-22T15:54:13.301Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1396,6 +1381,21 @@
       "sourceName": "IBPS — CRP Updates",
       "official": true,
       "firstSeen": "2026-12-21T17:56:10.791Z",
+      "lastSeen": "2026-12-22T21:29:04.974Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "15-dec-26-scores-of-online-main-examination-for-crp-spl-xvi-https-www-ibps-in-index-php-specialist-officers-xv",
+      "title": "15 Dec 26 Scores of Online Main Examination for CRP-SPL-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "update",
+      "status": "update",
+      "url": "https://www.ibps.in/index.php/specialist-officers-xvi/",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-17T21:13:52.421Z",
       "lastSeen": "2026-12-22T15:54:13.301Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
