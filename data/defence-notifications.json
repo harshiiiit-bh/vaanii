@@ -1,345 +1,347 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T22:53:50.582Z",
+  "generatedAt": "2026-12-25T03:07:07.092Z",
   "source": "VAANI Government & Defence Notification Engine",
   "checkedSources": [
     {
       "source": "UPSC — Active Examinations",
       "ok": false,
       "found": 0,
-      "durationMs": 596,
+      "durationMs": 501,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Forthcoming Examinations",
       "ok": false,
       "found": 0,
-      "durationMs": 471,
+      "durationMs": 406,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Examination Notifications",
       "ok": false,
       "found": 0,
-      "durationMs": 477,
+      "durationMs": 402,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Official Home",
       "ok": false,
       "found": 0,
-      "durationMs": 478,
+      "durationMs": 407,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Indian Air Force — AFCAT",
       "ok": false,
       "found": 0,
-      "durationMs": 1212,
+      "durationMs": 1429,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Indian Army — Join Indian Army",
       "ok": false,
       "found": 0,
-      "durationMs": 31493,
+      "durationMs": 31579,
       "error": "fetch failed"
     },
     {
       "source": "Indian Navy — Join Indian Navy",
       "ok": false,
       "found": 0,
-      "durationMs": 31490,
+      "durationMs": 31577,
       "error": "fetch failed"
     },
     {
       "source": "Agniveervayu",
       "ok": false,
       "found": 0,
-      "durationMs": 1489,
+      "durationMs": 1516,
       "error": "fetch failed"
     },
     {
       "source": "BSF Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 1003,
+      "durationMs": 993,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "CRPF Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 13341,
+      "durationMs": 13305,
       "error": "fetch failed"
     },
     {
       "source": "SSC — Official Notice Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31778,
+      "durationMs": 31660,
       "error": "fetch failed"
     },
     {
       "source": "Railway Recruitment Boards — Employment Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 31635,
+      "durationMs": 31744,
       "error": "fetch failed"
     },
     {
       "source": "IBPS — CRP Updates",
       "ok": true,
       "found": 24,
-      "durationMs": 2730
+      "durationMs": 2001
     },
     {
       "source": "SBI — Current Openings",
       "ok": false,
       "found": 0,
-      "durationMs": 1670,
-      "error": "fetch failed"
+      "durationMs": 1340,
+      "error": "HTTP 404 Not Found"
     },
     {
       "source": "CTET — Official Documents",
       "ok": true,
       "found": 5,
-      "durationMs": 1755
+      "durationMs": 2129
     },
     {
       "source": "KVS — Recruitment Notices",
       "ok": true,
       "found": 0,
-      "durationMs": 3581
+      "durationMs": 3441
     },
     {
       "source": "BPSC — Official Notices",
       "ok": true,
       "found": 18,
-      "durationMs": 1845
+      "durationMs": 1940
     },
     {
       "source": "UPPSC — Official Notices",
       "ok": true,
       "found": 1,
-      "durationMs": 2131
+      "durationMs": 2107
     },
     {
       "source": "ISRO — Current Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 637
+      "durationMs": 1587
     },
     {
       "source": "DRDO — Vacancies",
       "ok": false,
       "found": 0,
-      "durationMs": 2410,
+      "durationMs": 2033,
       "error": "fetch failed"
     },
     {
       "source": "NTA — Official Exam Directory",
       "ok": false,
       "found": 0,
-      "durationMs": 3366,
+      "durationMs": 3729,
       "error": "fetch failed"
     },
     {
       "source": "JEE Main — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 573,
+      "durationMs": 337,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "NEET UG — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 558,
+      "durationMs": 346,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UGC NET — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 371,
+      "durationMs": 337,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "CSBC Bihar — Police Recruitment",
       "ok": true,
       "found": 43,
-      "durationMs": 1359
+      "durationMs": 1353
     },
     {
       "source": "BPSSC Bihar — Police Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 3902,
+      "durationMs": 3552,
       "error": "fetch failed"
     },
     {
       "source": "UPPRPB — Police Recruitment",
       "ok": true,
       "found": 0,
-      "durationMs": 1862
+      "durationMs": 1826
     },
     {
       "source": "UPSC — Recruitment Advertisements",
       "ok": false,
       "found": 0,
-      "durationMs": 343,
+      "durationMs": 101,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Territorial Army — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 995,
+      "durationMs": 916,
       "error": "fetch failed"
     },
     {
       "source": "CISF — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 31674,
+      "durationMs": 31738,
       "error": "fetch failed"
     },
     {
       "source": "ITBP — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 31664,
+      "durationMs": 31640,
       "error": "fetch failed"
     },
     {
       "source": "SSB — Recruitment Portal",
       "ok": true,
       "found": 2,
-      "durationMs": 1660
+      "durationMs": 1706
     },
     {
       "source": "Assam Rifles — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 31763,
+      "durationMs": 31726,
       "error": "fetch failed"
     },
     {
       "source": "Indian Coast Guard — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 1868,
+      "durationMs": 1660,
       "error": "fetch failed"
     },
     {
       "source": "Indian Coast Guard — Official Website",
       "ok": false,
       "found": 0,
-      "durationMs": 3213,
+      "durationMs": 2719,
       "error": "fetch failed"
     },
     {
       "source": "India Post — Vacancies",
-      "ok": true,
-      "found": 3,
-      "durationMs": 12325
+      "ok": false,
+      "found": 0,
+      "durationMs": 24901,
+      "error": "HTTP 503 Backend fetch failed"
     },
     {
       "source": "India Post — GDS Engagement",
-      "ok": true,
+      "ok": false,
       "found": 0,
-      "durationMs": 1227
+      "durationMs": 24737,
+      "error": "HTTP 503 Backend fetch failed"
     },
     {
       "source": "National Career Service — Government Job Directory",
       "ok": true,
       "found": 1,
-      "durationMs": 2604
+      "durationMs": 2621
     },
     {
       "source": "Haryana Staff Selection Commission — Advertisements",
       "ok": true,
       "found": 1,
-      "durationMs": 1198
+      "durationMs": 1214
     },
     {
       "source": "Madhya Pradesh Employees Selection Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31510,
+      "durationMs": 31982,
       "error": "fetch failed"
     },
     {
       "source": "Rajasthan Staff Selection Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31966,
+      "durationMs": 31854,
       "error": "fetch failed"
     },
     {
       "source": "UPSSSC — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 31966,
+      "durationMs": 31956,
       "error": "fetch failed"
     },
     {
       "source": "Bihar Staff Selection Commission",
       "ok": false,
       "found": 0,
-      "durationMs": 3531,
+      "durationMs": 3563,
       "error": "fetch failed"
     },
     {
       "source": "NIELIT — Recruitments",
       "ok": true,
       "found": 0,
-      "durationMs": 959
+      "durationMs": 1117
     },
     {
       "source": "CSIR — Career Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 2773
+      "durationMs": 2659
     },
     {
       "source": "RRB Ajmer — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 31692,
+      "durationMs": 31882,
       "error": "fetch failed"
     },
     {
       "source": "RBI — Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 1043
+      "durationMs": 1760
     },
     {
       "source": "NABARD — Career Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 32026,
+      "durationMs": 31978,
       "error": "fetch failed"
     },
     {
       "source": "SEBI — Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 2131
+      "durationMs": 1515
     },
     {
       "source": "JEE Advanced — Official Portal",
       "ok": true,
       "found": 0,
-      "durationMs": 161
+      "durationMs": 96
     },
     {
       "source": "Common Law Admission Test — Official Portal",
       "ok": true,
       "found": 0,
-      "durationMs": 698
+      "durationMs": 719
     }
   ],
   "pruneIds": [],
@@ -357,7 +359,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -373,7 +375,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -389,7 +391,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -405,7 +407,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -421,7 +423,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -437,7 +439,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -453,7 +455,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -469,7 +471,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.647Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -485,7 +487,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -501,7 +503,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -517,7 +519,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -533,7 +535,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -549,7 +551,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -565,7 +567,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -581,7 +583,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -597,7 +599,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -613,7 +615,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -629,7 +631,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -645,7 +647,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -661,7 +663,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -677,7 +679,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -693,7 +695,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.646Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -709,7 +711,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -725,7 +727,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -741,7 +743,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -757,7 +759,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -773,7 +775,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -789,7 +791,7 @@
       "sourceName": "CSBC Bihar — Police Recruitment",
       "official": true,
       "firstSeen": "2026-09-28T14:39:55.645Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -804,7 +806,7 @@
       "sourceName": "National Career Service — Government Job Directory",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -819,7 +821,7 @@
       "sourceName": "Haryana Staff Selection Commission — Advertisements",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -834,7 +836,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -849,7 +851,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -865,7 +867,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -881,7 +883,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -896,7 +898,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-16T20:30:01.347Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -911,7 +913,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -926,7 +928,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -941,7 +943,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -956,7 +958,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -971,7 +973,7 @@
       "sourceName": "CTET — Official Documents",
       "official": true,
       "firstSeen": "2026-09-29T00:59:54.852Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -986,7 +988,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-25T22:32:39.924Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1001,7 +1003,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-25T22:32:39.924Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1016,7 +1018,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-11-25T22:32:39.924Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1031,7 +1033,7 @@
       "sourceName": "SSB — Recruitment Portal",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1046,7 +1048,7 @@
       "sourceName": "SSB — Recruitment Portal",
       "official": true,
       "firstSeen": "2026-10-12T23:00:44.209Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1061,7 +1063,7 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-12-07T21:53:21.138Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1076,7 +1078,332 @@
       "sourceName": "BPSC — Official Notices",
       "official": true,
       "firstSeen": "2026-12-07T21:53:21.138Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "01-jul-26-notification-for-common-recruitment-process-for-crp-po-mts-xvi-https-www-ibps-in-wp-content-uploads-",
+      "title": "01 Jul 26 Notification for Common Recruitment Process for CRP- PO/MTs-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "01-jul-26-notification-for-common-recruitment-process-for-crp-spl-xvi-https-www-ibps-in-wp-content-uploads-det",
+      "title": "01 Jul 26 Notification for Common Recruitment Process for CRP- SPL-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "30-jun-26-window-notification-for-crp-po-mts-xvi-and-spl-xvi-https-www-ibps-in-wp-content-uploads-po-spl-combi",
+      "title": "30 Jun 26 Window Notification for CRP-PO/MTs -XVI and SPL-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "url": "https://www.ibps.in/wp-content/uploads/PO_SPL_Combined_Window_CRP-XVI.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "27-apr-26-notification-on-fraudulent-websites-resembling-ibps-https-www-ibps-in-wp-content-uploads-ibps-notifi",
+      "title": "27 Apr 26 Notification on Fraudulent Websites Resembling IBPS",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "url": "https://www.ibps.in/wp-content/uploads/IBPS-Notification-Fraud-Websites-27April26.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "03-feb-26-notification-regarding-revised-advisory-and-standard-operating-procedure-sop-to-handle-the-cases-of-",
+      "title": "03 Feb 26 Notification Regarding Revised Advisory and Standard Operating Procedure (SOP) to handle the cases of PwBD",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "url": "https://www.ibps.in/wp-content/uploads/Revised-Advisory-and-Standard-Operating-Procedure-SOP-to-handle-the-cases-of-PwBD-candidates.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "15-jan-26-notice-dated-15-01-2026-in-connection-with-crp-po-mt-xiv-https-www-ibps-in-wp-content-uploads-po-mt-",
+      "title": "15 Jan 26 Notice dated 15.01.2026 in connection with CRP-PO/MT-XIV",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "update",
+      "status": "update",
+      "notificationDate": "15.01.2026",
+      "url": "https://www.ibps.in/wp-content/uploads/PO-MT-XIV-Notice-15.1.2026.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "15-jan-26-notice-dated-15-01-2026-in-connection-with-crp-spl-xiv-https-www-ibps-in-wp-content-uploads-spl-xiv-",
+      "title": "15 Jan 26 Notice dated 15.01.2026 in connection with CRP-SPL-XIV",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "update",
+      "status": "update",
+      "notificationDate": "15.01.2026",
+      "url": "https://www.ibps.in/wp-content/uploads/SPL-XIV-Notice-15.1.2026.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "28-oct-25-caution-notice-regarding-misuse-of-ibps-proprietary-rights-https-www-ibps-in-wp-content-uploads-noti",
+      "title": "28 Oct 25 Caution Notice regarding misuse of IBPS proprietary rights.",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "notificationDate": "14.11.2025",
+      "url": "https://www.ibps.in/wp-content/uploads/notice-final-1.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "14-oct-25-trade-mark-caution-notice-https-www-ibps-in-wp-content-uploads-ibps-trademark-caution-notice-pdf",
+      "title": "14 Oct 25 Trade Mark Caution Notice",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "notificationDate": "27.10.2025",
+      "url": "https://www.ibps.in/wp-content/uploads/IBPS-Trademark-Caution-Notice.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "04-nov-24-corrigendum-regarding-crp-clerks-xiv-https-www-ibps-in-wp-content-uploads-corrigendum-crp-clerks-xiv",
+      "title": "04 Nov 24 Corrigendum Regarding CRP-Clerks-XIV",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "notificationDate": "27.10.2025",
+      "url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-Clerks-XIV-28-10-2024.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "crp-rrbs-crp-clerks-crp-po-mts-crp-specialist-officers-overview-careers-tenders-highlights-academics-gallery-s",
+      "title": "CRP - RRBs CRP - CLERKS CRP - PO/MTs CRP - SPECIALIST OFFICERS OVERVIEW CAREERS TENDERS HIGHLIGHTS ACADEMICS GALLERY SERVICES Personnel Selection Services for Recruitment, Promotio",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "url": "https://www.ibps.in/index.php/regional-rural-bank",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-12T18:56:37.704Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "30-nov-26-provisional-allotment-under-reserve-list-for-crp-rrbs-xiv-officer-scale-i-ii-iii-https-www-ibps-in-i",
+      "title": "30 Nov 26 Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "url": "https://www.ibps.in/index.php/rural-bank-xiv/",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-11-30T22:33:41.424Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "15-dec-26-provisional-allotment-under-reserve-list-for-crp-csa-xv-https-www-ibps-in-index-php-clerical-cadre-x",
+      "title": "15 Dec 26 Provisional Allotment under Reserve List for CRP-CSA-XV",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "update",
+      "status": "update",
+      "url": "https://www.ibps.in/index.php/clerical-cadre-xv/",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-17T21:13:52.421Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "18-dec-26-scores-of-online-preliminary-examination-for-crp-rrbs-xv-officers-scale-i-https-www-ibps-in-index-ph",
+      "title": "18 Dec 26 Scores of Online Preliminary Examination for CRP-RRBs-XV - Officers Scale I",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "update",
+      "status": "update",
+      "url": "https://www.ibps.in/index.php/rural-bank-xv/",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-18T13:53:00.592Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "21-dec-26-online-exam-call-letter-for-direct-recruitment-of-server-administrator-assistant-programming-assista",
+      "title": "21 Dec 26 Online Exam Call Letter for Direct Recruitment of Server Administrator, Assistant & Programming Assistant on Regular Basis",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "url": "https://www.ibps.in/index.php/careers/",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-21T17:56:10.791Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "important-notice-integrated-72nd-combined-preliminary-competitive-examination-https-bpsc-bihar-gov-in-wp-conte",
+      "title": "Important Notice: Integrated 72nd Combined (Preliminary) Competitive Examination.",
+      "organization": "BPSC",
+      "category": "STATE_PSC",
+      "type": "update",
+      "status": "update",
+      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Integrated-72nd-Pre-CCE-Exam_BPSC-20261222-3umnvi.pdf",
+      "sourceUrl": "https://bpsc.bihar.gov.in/",
+      "sourceName": "BPSC — Official Notices",
+      "official": true,
+      "firstSeen": "2026-12-23T09:58:30.792Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "23-dec-26-corrigendum-dated-23-12-2026-in-connection-with-crp-csa-xvi-https-www-ibps-in-wp-content-uploads-cor",
+      "title": "23 Dec 26 Corrigendum dated 23.12.2026 in connection with CRP-CSA-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "notificationDate": "23.12.2026",
+      "url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-CSA_XVI_23.12.2026.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-23T17:17:09.357Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "23-dec-26-updated-vacancies-as-on-23-12-2026-for-common-recruitment-process-for-crp-csa-xvi-https-www-ibps-in-",
+      "title": "23 Dec 26 Updated Vacancies as on 23.12.2026 for Common Recruitment Process for CRP-CSA-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "notificationDate": "23.12.2026",
+      "url": "https://www.ibps.in/wp-content/uploads/Annexure_Corrigendum_23.12.2026.pdf",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-23T17:17:09.357Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "23-dec-26-scores-of-online-preliminary-examination-for-crp-csa-xvi-https-www-ibps-in-index-php-clerical-cadre-",
+      "title": "23 Dec 26 Scores of Online Preliminary Examination for CRP-CSA-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "notification",
+      "status": "notification",
+      "notificationDate": "23.12.2026",
+      "url": "https://www.ibps.in/index.php/clerical-cadre-xvi/",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-23T17:17:09.357Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "24-dec-26-corrigendum-dated-24-12-2026-in-connection-with-crp-po-mts-xvi-https-www-ibps-in-index-php-managemen",
+      "title": "24 Dec 26 Corrigendum dated 24.12.2026 in connection with CRP-PO/MTs-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "update",
+      "status": "update",
+      "notificationDate": "24.12.2026",
+      "url": "https://www.ibps.in/index.php/management-trainees-xvi/",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-24T17:44:53.662Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
+      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
+    },
+    {
+      "id": "24-dec-26-corrigendum-dated-24-12-2026-in-connection-with-crp-spl-xvi-https-www-ibps-in-index-php-specialist-o",
+      "title": "24 Dec 26 Corrigendum dated 24.12.2026 in connection with CRP-SPL-XVI",
+      "organization": "IBPS",
+      "category": "BANKING",
+      "type": "update",
+      "status": "update",
+      "notificationDate": "24.12.2026",
+      "url": "https://www.ibps.in/index.php/specialist-officers-xvi/",
+      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+      "sourceName": "IBPS — CRP Updates",
+      "official": true,
+      "firstSeen": "2026-12-24T17:44:53.662Z",
+      "lastSeen": "2026-12-25T03:07:07.092Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
     {
@@ -1106,331 +1433,6 @@
       "sourceName": "India Post — Vacancies",
       "official": true,
       "firstSeen": "2026-10-19T06:18:02.710Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "01-jul-26-notification-for-common-recruitment-process-for-crp-po-mts-xvi-https-www-ibps-in-wp-content-uploads-",
-      "title": "01 Jul 26 Notification for Common Recruitment Process for CRP- PO/MTs-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "01-jul-26-notification-for-common-recruitment-process-for-crp-spl-xvi-https-www-ibps-in-wp-content-uploads-det",
-      "title": "01 Jul 26 Notification for Common Recruitment Process for CRP- SPL-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "30-jun-26-window-notification-for-crp-po-mts-xvi-and-spl-xvi-https-www-ibps-in-wp-content-uploads-po-spl-combi",
-      "title": "30 Jun 26 Window Notification for CRP-PO/MTs -XVI and SPL-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "url": "https://www.ibps.in/wp-content/uploads/PO_SPL_Combined_Window_CRP-XVI.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "27-apr-26-notification-on-fraudulent-websites-resembling-ibps-https-www-ibps-in-wp-content-uploads-ibps-notifi",
-      "title": "27 Apr 26 Notification on Fraudulent Websites Resembling IBPS",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "url": "https://www.ibps.in/wp-content/uploads/IBPS-Notification-Fraud-Websites-27April26.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "03-feb-26-notification-regarding-revised-advisory-and-standard-operating-procedure-sop-to-handle-the-cases-of-",
-      "title": "03 Feb 26 Notification Regarding Revised Advisory and Standard Operating Procedure (SOP) to handle the cases of PwBD",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "url": "https://www.ibps.in/wp-content/uploads/Revised-Advisory-and-Standard-Operating-Procedure-SOP-to-handle-the-cases-of-PwBD-candidates.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "15-jan-26-notice-dated-15-01-2026-in-connection-with-crp-po-mt-xiv-https-www-ibps-in-wp-content-uploads-po-mt-",
-      "title": "15 Jan 26 Notice dated 15.01.2026 in connection with CRP-PO/MT-XIV",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "update",
-      "status": "update",
-      "notificationDate": "15.01.2026",
-      "url": "https://www.ibps.in/wp-content/uploads/PO-MT-XIV-Notice-15.1.2026.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "15-jan-26-notice-dated-15-01-2026-in-connection-with-crp-spl-xiv-https-www-ibps-in-wp-content-uploads-spl-xiv-",
-      "title": "15 Jan 26 Notice dated 15.01.2026 in connection with CRP-SPL-XIV",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "update",
-      "status": "update",
-      "notificationDate": "15.01.2026",
-      "url": "https://www.ibps.in/wp-content/uploads/SPL-XIV-Notice-15.1.2026.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "28-oct-25-caution-notice-regarding-misuse-of-ibps-proprietary-rights-https-www-ibps-in-wp-content-uploads-noti",
-      "title": "28 Oct 25 Caution Notice regarding misuse of IBPS proprietary rights.",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "notificationDate": "14.11.2025",
-      "url": "https://www.ibps.in/wp-content/uploads/notice-final-1.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "14-oct-25-trade-mark-caution-notice-https-www-ibps-in-wp-content-uploads-ibps-trademark-caution-notice-pdf",
-      "title": "14 Oct 25 Trade Mark Caution Notice",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "notificationDate": "27.10.2025",
-      "url": "https://www.ibps.in/wp-content/uploads/IBPS-Trademark-Caution-Notice.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "04-nov-24-corrigendum-regarding-crp-clerks-xiv-https-www-ibps-in-wp-content-uploads-corrigendum-crp-clerks-xiv",
-      "title": "04 Nov 24 Corrigendum Regarding CRP-Clerks-XIV",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "notificationDate": "27.10.2025",
-      "url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-Clerks-XIV-28-10-2024.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "crp-rrbs-crp-clerks-crp-po-mts-crp-specialist-officers-overview-careers-tenders-highlights-academics-gallery-s",
-      "title": "CRP - RRBs CRP - CLERKS CRP - PO/MTs CRP - SPECIALIST OFFICERS OVERVIEW CAREERS TENDERS HIGHLIGHTS ACADEMICS GALLERY SERVICES Personnel Selection Services for Recruitment, Promotio",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "url": "https://www.ibps.in/index.php/regional-rural-bank",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-12T18:56:37.704Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "30-nov-26-provisional-allotment-under-reserve-list-for-crp-rrbs-xiv-officer-scale-i-ii-iii-https-www-ibps-in-i",
-      "title": "30 Nov 26 Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "url": "https://www.ibps.in/index.php/rural-bank-xiv/",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-11-30T22:33:41.424Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "15-dec-26-provisional-allotment-under-reserve-list-for-crp-csa-xv-https-www-ibps-in-index-php-clerical-cadre-x",
-      "title": "15 Dec 26 Provisional Allotment under Reserve List for CRP-CSA-XV",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "update",
-      "status": "update",
-      "url": "https://www.ibps.in/index.php/clerical-cadre-xv/",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-17T21:13:52.421Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "18-dec-26-scores-of-online-preliminary-examination-for-crp-rrbs-xv-officers-scale-i-https-www-ibps-in-index-ph",
-      "title": "18 Dec 26 Scores of Online Preliminary Examination for CRP-RRBs-XV - Officers Scale I",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "update",
-      "status": "update",
-      "url": "https://www.ibps.in/index.php/rural-bank-xv/",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-18T13:53:00.592Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "21-dec-26-online-exam-call-letter-for-direct-recruitment-of-server-administrator-assistant-programming-assista",
-      "title": "21 Dec 26 Online Exam Call Letter for Direct Recruitment of Server Administrator, Assistant & Programming Assistant on Regular Basis",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "url": "https://www.ibps.in/index.php/careers/",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-21T17:56:10.791Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "important-notice-integrated-72nd-combined-preliminary-competitive-examination-https-bpsc-bihar-gov-in-wp-conte",
-      "title": "Important Notice: Integrated 72nd Combined (Preliminary) Competitive Examination.",
-      "organization": "BPSC",
-      "category": "STATE_PSC",
-      "type": "update",
-      "status": "update",
-      "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Integrated-72nd-Pre-CCE-Exam_BPSC-20261222-3umnvi.pdf",
-      "sourceUrl": "https://bpsc.bihar.gov.in/",
-      "sourceName": "BPSC — Official Notices",
-      "official": true,
-      "firstSeen": "2026-12-23T09:58:30.792Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "23-dec-26-corrigendum-dated-23-12-2026-in-connection-with-crp-csa-xvi-https-www-ibps-in-wp-content-uploads-cor",
-      "title": "23 Dec 26 Corrigendum dated 23.12.2026 in connection with CRP-CSA-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "notificationDate": "23.12.2026",
-      "url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-CSA_XVI_23.12.2026.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-23T17:17:09.357Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "23-dec-26-updated-vacancies-as-on-23-12-2026-for-common-recruitment-process-for-crp-csa-xvi-https-www-ibps-in-",
-      "title": "23 Dec 26 Updated Vacancies as on 23.12.2026 for Common Recruitment Process for CRP-CSA-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "notificationDate": "23.12.2026",
-      "url": "https://www.ibps.in/wp-content/uploads/Annexure_Corrigendum_23.12.2026.pdf",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-23T17:17:09.357Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "23-dec-26-scores-of-online-preliminary-examination-for-crp-csa-xvi-https-www-ibps-in-index-php-clerical-cadre-",
-      "title": "23 Dec 26 Scores of Online Preliminary Examination for CRP-CSA-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "notification",
-      "status": "notification",
-      "notificationDate": "23.12.2026",
-      "url": "https://www.ibps.in/index.php/clerical-cadre-xvi/",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-23T17:17:09.357Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "24-dec-26-corrigendum-dated-24-12-2026-in-connection-with-crp-po-mts-xvi-https-www-ibps-in-index-php-managemen",
-      "title": "24 Dec 26 Corrigendum dated 24.12.2026 in connection with CRP-PO/MTs-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "update",
-      "status": "update",
-      "notificationDate": "24.12.2026",
-      "url": "https://www.ibps.in/index.php/management-trainees-xvi/",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-24T17:44:53.662Z",
-      "lastSeen": "2026-12-24T22:53:50.582Z",
-      "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
-    },
-    {
-      "id": "24-dec-26-corrigendum-dated-24-12-2026-in-connection-with-crp-spl-xvi-https-www-ibps-in-index-php-specialist-o",
-      "title": "24 Dec 26 Corrigendum dated 24.12.2026 in connection with CRP-SPL-XVI",
-      "organization": "IBPS",
-      "category": "BANKING",
-      "type": "update",
-      "status": "update",
-      "notificationDate": "24.12.2026",
-      "url": "https://www.ibps.in/index.php/specialist-officers-xvi/",
-      "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
-      "sourceName": "IBPS — CRP Updates",
-      "official": true,
-      "firstSeen": "2026-12-24T17:44:53.662Z",
       "lastSeen": "2026-12-24T22:53:50.582Z",
       "summary": "Automatically discovered from the organisation's public source page. Open the official source and verify the complete notice before applying."
     },
