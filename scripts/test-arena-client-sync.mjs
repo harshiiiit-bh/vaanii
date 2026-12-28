@@ -54,6 +54,6 @@ assert.ok(
 );
 
 assert.match(index, /js\/vaani-arena\.js\?v=20261210-arena-sync2/);
-assert.match(serviceWorker, /vaani-shell-v13-arena-sync2/);
+assert.match(serviceWorker, /vaani-shell-v14-record-ids/);
 
 console.log("PASS Arena client sync: invite gate, participant verification, serialized score submission, leaderboard refresh, and cache invalidation");

@@ -136,6 +136,47 @@ let ACTIVE_CODE = null;
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function accountKey(code){ return 'veer_bhogya_account_' + code; }
 
+function normalizeLibraryIds(data){
+  const bookLists = ['completed','ongoing','upcoming'];
+  for(const key of [...bookLists, 'vocab']){
+    data[key] = Array.isArray(data[key])
+      ? data[key].filter(record=>record && typeof record==='object' && !Array.isArray(record))
+      : [];
+  }
+  const books = bookLists.flatMap(key=>data[key]);
+  // IDs appear in HTML attributes, quoted inline handlers and route segments.
+  const safe = id=>typeof id==='string' && id.length>0 && !/[^a-zA-Z0-9_-]/.test(id);
+  const used = new Set([
+    ...books.map(book=>book.id),
+    ...data.vocab.map(word=>word.id),
+    ...data.vocab.map(word=>word.sourceBookId)
+  ].filter(safe));
+  let counter = 0;
+  function nextId(){
+    let id;
+    do{ id = 'restored-' + ++counter; }while(used.has(id));
+    used.add(id);
+    return id;
+  }
+  const bookIds = new Map();
+  for(const book of books){
+    if(safe(book.id)) continue;
+    const original = book.id;
+    book.id = nextId();
+    if(!bookIds.has(original)) bookIds.set(original,book.id);
+  }
+  for(const word of data.vocab){
+    if(!safe(word.id)) word.id = nextId();
+    const source = word.sourceBookId;
+    if(source == null || source==='') continue;
+    if(!safe(source)){
+      // Keep provenance even if the source book was removed before the backup.
+      if(!bookIds.has(source)) bookIds.set(source,nextId());
+      word.sourceBookId = bookIds.get(source);
+    }
+  }
+}
+
 /* ---- Session pointer: purely a "remember which code is active on this
    browser" convenience, always kept locally regardless of environment, so
    the site never logs you out until you explicitly log out. ---- */
@@ -178,7 +219,7 @@ function applyLoadedAccount(code, parsed){
   // Clone defaults per account: a shallow Object.assign would share mutable
   // arrays (books, vocab, achievements, quiz history) between new profiles.
   const cleanDefaults = JSON.parse(JSON.stringify(DEFAULT_DATA));
-  DATA = Object.assign({}, cleanDefaults, vbvPart);
+  DATA = { ...cleanDefaults, ...vbvPart };
   DATA.goal = Object.assign({}, cleanDefaults.goal, isRecord(vbvPart.goal)?vbvPart.goal:{});
   ['monthlyBooks','dailyPages'].forEach(key=>{
     const value=Number(DATA.goal[key]);
@@ -204,7 +245,8 @@ function applyLoadedAccount(code, parsed){
     const value=DATA.levels.quizScores[level];
     DATA.levels.quizScores[level]=value===null?null:(Number.isFinite(Number(value))?Math.max(0,Math.min(100,Number(value))):null);
   });
-  ['completed','ongoing','upcoming','vocab','achievements','quizHistory'].forEach(key=>{
+  normalizeLibraryIds(DATA);
+  ['achievements','quizHistory'].forEach(key=>{
     DATA[key]=Array.isArray(DATA[key])?DATA[key].filter(isRecord):[];
   });
   if(typeof DATA.cadetName!=='string') DATA.cadetName='';
@@ -405,10 +447,11 @@ async function handleImportFile(input){
     return;
   }
   __pendingImport = parsed;
+  const count = key=>Array.isArray(parsed[key]) ? parsed[key].length : 0;
   openModal(`
     <h3>Import this backup?</h3>
     <div class="sub">This replaces everything currently in this account with the file's contents.</div>
-    <p style="font-size:13px; color:var(--navy-soft);">${(parsed.completed||[]).length} completed, ${(parsed.ongoing||[]).length} ongoing, ${(parsed.upcoming||[]).length} upcoming, ${(parsed.vocab||[]).length} vocab words.</p>
+    <p style="font-size:13px; color:var(--navy-soft);">${count('completed')} completed, ${count('ongoing')} ongoing, ${count('upcoming')} upcoming, ${count('vocab')} vocab words.</p>
     <div class="modal-actions">
       <button class="vbv-btn btn-outline btn-sm" onclick="closeModal()">Cancel</button>
       <button class="vbv-btn btn-maroon btn-sm" onclick="confirmImport()">Replace My Data</button>
@@ -417,7 +460,8 @@ async function handleImportFile(input){
 }
 async function confirmImport(){
   if(!__pendingImport){ closeModal(); return; }
-  DATA = Object.assign({}, DEFAULT_DATA, __pendingImport);
+  DATA = { ...DEFAULT_DATA, ...__pendingImport };
+  normalizeLibraryIds(DATA);
   DATA.goal = Object.assign({}, DEFAULT_DATA.goal, __pendingImport.goal||{});
   __pendingImport = null;
   await saveData();
