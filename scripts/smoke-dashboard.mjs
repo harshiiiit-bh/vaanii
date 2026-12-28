@@ -212,7 +212,7 @@ try {
   assert.ok(await page.locator('#dashBadgeGrid .badge').count() > 0, 'Dashboard achievements did not render');
   assert.ok(await page.locator('#focusSprintWidget .vd-focus-body').count() > 0, 'Focus Sprint did not render');
   assert.equal(await page.locator('.vd-flag-backdrop').count(),1,'Dashboard must include the Indian flag backdrop');
-  assert.equal(await page.locator('.vd-officer-image').getAttribute('src'),'https://cdn-ai-hs.picsart.com/ai-hot-storage/2a136339-4163-42a0-b366-0541c84cc19a.png','Dashboard must use the AI-cleaned Officer VAANI cutout');
+  assert.ok((await page.locator('.vd-officer-image').evaluate(el => getComputedStyle(el).backgroundImage)).includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png'),'Dashboard must use the AI-cleaned Officer VAANI sprite sheet');
   console.log('PASS dashboard: flag hero, clean officer, roadmap, missions, word, heatmap, badges and focus sprint');
 
   // Officer VAANI must retain image state while either renderer changes poses.
