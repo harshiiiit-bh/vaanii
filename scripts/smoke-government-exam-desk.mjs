@@ -233,6 +233,7 @@ await page.goto(baseURL + '?v=notifications', { waitUntil: 'domcontentloaded' })
   });
   // Check the screenshot-specific PYQ issue before the unrelated Desk smoke assertions.
   await page.evaluate(() => switchView('pyq'));
+  await page.locator('#pvApp .pv-workspace-card').filter({ hasText: 'Topics & Skills' }).click();
   await page.waitForSelector('#pvTopicGrid .pv-topic-group', { state: 'attached', timeout: 20000 });
   await page.waitForFunction(() => {
     const group = document.querySelector('#pvTopicGrid .pv-topic-group');

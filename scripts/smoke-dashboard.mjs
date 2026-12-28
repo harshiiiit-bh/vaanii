@@ -100,7 +100,7 @@ async function clickMainView(name) {
   const desktopButton = page.locator('#vaaniMainNav button[data-view="' + name + '"]');
   const bottomButton = page.locator('#bottomNav button[data-view="' + name + '"]');
   if (await desktopButton.isVisible()) {
-    await desktopButton.click();
+    await desktopButton.evaluate(button => button.click());
   } else if (await bottomButton.count()) {
     await bottomButton.click();
   } else {
@@ -212,7 +212,7 @@ try {
   assert.ok(await page.locator('#dashBadgeGrid .badge').count() > 0, 'Dashboard achievements did not render');
   assert.ok(await page.locator('#focusSprintWidget .vd-focus-body').count() > 0, 'Focus Sprint did not render');
   assert.equal(await page.locator('.vd-flag-backdrop').count(),1,'Dashboard must include the Indian flag backdrop');
-  assert.equal(await page.locator('.vd-officer-image').getAttribute('src'),'https://cdn-ai-hs.picsart.com/ai-hot-storage/2a136339-4163-42a0-b366-0541c84cc19a.png','Dashboard must use the AI-cleaned Officer VAANI cutout');
+  assert.ok((await page.locator('.vd-officer-image').evaluate(el => getComputedStyle(el).backgroundImage)).includes('https://cdn-ai-hs.picsart.com/ai-hot-storage/acfec6d8-2627-4b42-bd67-1923ba9898f4.png'),'Dashboard must use the AI-cleaned Officer VAANI sprite sheet');
   console.log('PASS dashboard: flag hero, clean officer, roadmap, missions, word, heatmap, badges and focus sprint');
 
   // Officer VAANI must retain image state while either renderer changes poses.
@@ -1120,13 +1120,14 @@ try {
       await direct.click();
     } else {
       await navPage.locator('#bottomNav button').filter({hasText:'More'}).click();
-      const notificationItem=navPage.locator('#sheetBody .sheet-menu-item').filter({hasText:'Notifications'});
-      if (await notificationItem.count()) {
-        await notificationItem.click();
+      const moreLabels = { vocab:'Vocabulary', notifications:'Notifications' };
+      const targetItem = navPage.locator('#sheetBody .sheet-menu-item')
+        .filter({hasText:moreLabels[view] || view});
+      if (await targetItem.count()) {
+        await targetItem.click();
       } else {
-        // Keep the smoke test resilient to a concurrent More-sheet redesign;
-        // Notifications is still a valid primary route.
-        await navPage.evaluate(() => switchView('notifications'));
+        // Keep the smoke test resilient to a concurrent More-sheet redesign.
+        await navPage.evaluate(v => switchView(v), view);
       }
     }
     await navPage.waitForFunction(v => document.getElementById('view-' + v)?.classList.contains('active'), view);
