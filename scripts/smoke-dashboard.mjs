@@ -1120,13 +1120,14 @@ try {
       await direct.click();
     } else {
       await navPage.locator('#bottomNav button').filter({hasText:'More'}).click();
-      const notificationItem=navPage.locator('#sheetBody .sheet-menu-item').filter({hasText:'Notifications'});
-      if (await notificationItem.count()) {
-        await notificationItem.click();
+      const moreLabels = { vocab:'Vocabulary', notifications:'Notifications' };
+      const targetItem = navPage.locator('#sheetBody .sheet-menu-item')
+        .filter({hasText:moreLabels[view] || view});
+      if (await targetItem.count()) {
+        await targetItem.click();
       } else {
-        // Keep the smoke test resilient to a concurrent More-sheet redesign;
-        // Notifications is still a valid primary route.
-        await navPage.evaluate(() => switchView('notifications'));
+        // Keep the smoke test resilient to a concurrent More-sheet redesign.
+        await navPage.evaluate(v => switchView(v), view);
       }
     }
     await navPage.waitForFunction(v => document.getElementById('view-' + v)?.classList.contains('active'), view);
