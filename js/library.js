@@ -398,7 +398,10 @@ async function handleImportFile(input){
   try{
     const text = await file.text();
     parsed = JSON.parse(text);
-    const looksValid = parsed && typeof parsed==='object' && ['completed','ongoing','upcoming','vocab'].some(k=>Array.isArray(parsed[k]));
+    const collections = ['completed','ongoing','upcoming','vocab'];
+    const looksValid = parsed && typeof parsed==='object' && !Array.isArray(parsed)
+      && collections.some(k=>Object.hasOwn(parsed,k))
+      && collections.every(k=>!Object.hasOwn(parsed,k) || Array.isArray(parsed[k]));
     if(!looksValid) throw new Error('not a VBV backup file');
   }catch(e){
     vbvToast("That file doesn't look like a valid backup.", 'angry');
@@ -408,12 +411,15 @@ async function handleImportFile(input){
   openModal(`
     <h3>Import this backup?</h3>
     <div class="sub">This replaces everything currently in this account with the file's contents.</div>
-    <p style="font-size:13px; color:var(--navy-soft);">${(parsed.completed||[]).length} completed, ${(parsed.ongoing||[]).length} ongoing, ${(parsed.upcoming||[]).length} upcoming, ${(parsed.vocab||[]).length} vocab words.</p>
+    <p id="vbv-import-counts" style="font-size:13px; color:var(--navy-soft);"></p>
     <div class="modal-actions">
       <button class="vbv-btn btn-outline btn-sm" onclick="closeModal()">Cancel</button>
       <button class="vbv-btn btn-maroon btn-sm" onclick="confirmImport()">Replace My Data</button>
     </div>
   `);
+  const count = key => Object.hasOwn(parsed,key) ? parsed[key].length : 0;
+  document.getElementById('vbv-import-counts').textContent =
+    `${count('completed')} completed, ${count('ongoing')} ongoing, ${count('upcoming')} upcoming, ${count('vocab')} vocab words.`;
 }
 async function confirmImport(){
   if(!__pendingImport){ closeModal(); return; }
