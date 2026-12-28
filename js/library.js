@@ -166,6 +166,84 @@ function migrateLegacyPyqBookmarks(code, account){
   }catch(e){ return false; }
 }
 
+function readingValue(value, minimum, fallback, maximum=Number.MAX_SAFE_INTEGER){
+  const number = typeof value==='number' || (typeof value==='string' && value.trim()) ? Number(value) : NaN;
+  return number>=minimum && number<=maximum ? number : fallback;
+}
+
+function normalizeReadingBooks(data){
+  const records = value => Array.isArray(value) ? value.filter(item=>item && typeof item==='object' && !Array.isArray(item)) : [];
+  const string = value => typeof value==='string' ? value : '';
+  // These records feed HTML templates, including quoted values and inline book actions.
+  ['completed','ongoing','upcoming'].forEach(key=>{
+    data[key] = records(data[key]).map(book=>({
+      ...book,
+      id: typeof book.id==='string' && book.id && !/[^a-z0-9_-]/i.test(book.id) ? book.id : uid(),
+      title: string(book.title),
+      author: string(book.author),
+      category: string(book.category) || null,
+      review: string(book.review),
+      addedAt: string(book.addedAt),
+      startDate: string(book.startDate),
+      endDate: string(book.endDate),
+      startAt: string(book.startAt),
+      endAt: string(book.endAt),
+      activeTimerStart: string(book.activeTimerStart) || null,
+      totalPages: readingValue(book.totalPages, 1, null),
+      rating: Math.floor(readingValue(book.rating, 1, 0, 5)),
+      logs: records(book.logs).map(log=>({
+        ...log,
+        date: string(log.date),
+        pages: readingValue(log.pages, 0, 0),
+        minutes: readingValue(log.minutes, 0, 0)
+      })),
+      notes: records(book.notes).map(note=>({...note, date: string(note.date), text: string(note.text)})),
+      vocabWordIds: Array.isArray(book.vocabWordIds) ? book.vocabWordIds.filter(id=>typeof id==='string') : []
+    }));
+  });
+}
+
+function normalizeLibraryIds(data){
+  const bookLists = ['completed','ongoing','upcoming'];
+  for(const key of [...bookLists, 'vocab']){
+    data[key] = Array.isArray(data[key])
+      ? data[key].filter(record=>record && typeof record==='object' && !Array.isArray(record))
+      : [];
+  }
+  const books = bookLists.flatMap(key=>data[key]);
+  // IDs appear in HTML attributes, quoted inline handlers and route segments.
+  const safe = id=>typeof id==='string' && id.length>0 && !/[^a-zA-Z0-9_-]/.test(id);
+  const used = new Set([
+    ...books.map(book=>book.id),
+    ...data.vocab.map(word=>word.id),
+    ...data.vocab.map(word=>word.sourceBookId)
+  ].filter(safe));
+  let counter = 0;
+  function nextId(){
+    let id;
+    do{ id = 'restored-' + ++counter; }while(used.has(id));
+    used.add(id);
+    return id;
+  }
+  const bookIds = new Map();
+  for(const book of books){
+    if(safe(book.id)) continue;
+    const original = book.id;
+    book.id = nextId();
+    if(!bookIds.has(original)) bookIds.set(original,book.id);
+  }
+  for(const word of data.vocab){
+    if(!safe(word.id)) word.id = nextId();
+    const source = word.sourceBookId;
+    if(source == null || source==='') continue;
+    if(!safe(source)){
+      // Keep provenance even if the source book was removed before the backup.
+      if(!bookIds.has(source)) bookIds.set(source,nextId());
+      word.sourceBookId = bookIds.get(source);
+    }
+  }
+}
+
 function applyLoadedAccount(code, parsed){
   const isRecord=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
   const account=isRecord(parsed)?parsed:{};
@@ -204,7 +282,9 @@ function applyLoadedAccount(code, parsed){
     const value=DATA.levels.quizScores[level];
     DATA.levels.quizScores[level]=value===null?null:(Number.isFinite(Number(value))?Math.max(0,Math.min(100,Number(value))):null);
   });
-  ['completed','ongoing','upcoming','vocab','achievements','quizHistory'].forEach(key=>{
+  normalizeLibraryIds(DATA);
+  normalizeReadingBooks(DATA);
+  ['vocab','achievements','quizHistory'].forEach(key=>{
     DATA[key]=Array.isArray(DATA[key])?DATA[key].filter(isRecord):[];
   });
   if(typeof DATA.cadetName!=='string') DATA.cadetName='';
@@ -423,7 +503,9 @@ async function handleImportFile(input){
 }
 async function confirmImport(){
   if(!__pendingImport){ closeModal(); return; }
-  DATA = Object.assign({}, DEFAULT_DATA, __pendingImport);
+  DATA = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...__pendingImport };
+  normalizeLibraryIds(DATA);
+  normalizeReadingBooks(DATA);
   DATA.goal = Object.assign({}, DEFAULT_DATA.goal, __pendingImport.goal||{});
   __pendingImport = null;
   await saveData();
@@ -841,7 +923,7 @@ async function completeBook(bookId){
   const review = (document.getElementById('complete-review').value || '').trim();
   const b = DATA.ongoing[idx];
   const pagesInput = document.getElementById('complete-total-pages');
-  const totalPages = b.totalPages || (pagesInput ? Number(pagesInput.value) || null : null);
+  const totalPages = b.totalPages || (pagesInput ? readingValue(pagesInput.value, 1, null) : null);
   const nowIso = new Date().toISOString();
   const endIso = date + 'T' + nowIso.slice(11);
   const completedBook = {
@@ -993,8 +1075,8 @@ async function addLog(bookId){
   if(!b) return;
   const g = guardBtn();
   const date = document.getElementById('log-date').value || todayStr();
-  const pages = Number(document.getElementById('log-pages').value || 0);
-  const minutes = Number(document.getElementById('log-minutes').value || 0);
+  const pages = readingValue(document.getElementById('log-pages').value, 0, 0);
+  const minutes = readingValue(document.getElementById('log-minutes').value, 0, 0);
   if(pages<=0 && minutes<=0){ vbvToast('Enter pages or minutes before logging.', 'angry'); g.release(); return; }
   b.logs.push({date, pages, minutes});
   await saveData();
@@ -1019,8 +1101,8 @@ function openSetTotalPagesModal(bookId){
 async function saveTotalPages(bookId){
   const b = DATA.ongoing.find(x=>x.id===bookId);
   if(!b) return;
-  const val = Number(document.getElementById('total-pages-input').value);
-  if(!val || val<=0){ vbvToast('Enter a valid page count.', 'angry'); return; }
+  const val = readingValue(document.getElementById('total-pages-input').value, 1, null);
+  if(val===null){ vbvToast('Enter a valid page count.', 'angry'); return; }
   b.totalPages = val;
   await saveData();
   closeModal();
@@ -1112,8 +1194,7 @@ function openEditCompletedModal(bookId){
 async function saveEditedCompleted(bookId){
   const b = DATA.completed.find(x=>x.id===bookId);
   if(!b){ closeModal(); return; }
-  const pagesVal = Number(document.getElementById('edit-total-pages').value);
-  b.totalPages = pagesVal > 0 ? pagesVal : (b.totalPages || null);
+  b.totalPages = readingValue(document.getElementById('edit-total-pages').value, 1, b.totalPages || null);
   b.rating = __pendingRating;
   b.review = (document.getElementById('complete-review').value || '').trim();
   await saveData();
@@ -1230,7 +1311,7 @@ async function addUpcoming(){
   const g = guardBtn();
   const title = document.getElementById('up-title').value.trim();
   const author = document.getElementById('up-author').value.trim();
-  const totalPages = Number(document.getElementById('up-pages').value) || null;
+  const totalPages = readingValue(document.getElementById('up-pages').value, 1, null);
   const category = document.getElementById('up-category').value || null;
   if(!title){ vbvToast('Enter a book title first.', 'angry'); g.release(); return; }
   DATA.upcoming.unshift({id: uid(), title, author, totalPages, category, addedAt: new Date().toISOString()});
