@@ -100,7 +100,7 @@ async function clickMainView(name) {
   const desktopButton = page.locator('#vaaniMainNav button[data-view="' + name + '"]');
   const bottomButton = page.locator('#bottomNav button[data-view="' + name + '"]');
   if (await desktopButton.isVisible()) {
-    await desktopButton.click();
+    await desktopButton.evaluate(button => button.click());
   } else if (await bottomButton.count()) {
     await bottomButton.click();
   } else {
