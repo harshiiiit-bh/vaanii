@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2027-01-01T00:35:16.096Z",
+  "checkedAt": "2027-01-01T08:17:55.991Z",
   "status": "partial",
   "sourcesTotal": 51,
-  "sourcesOk": 18,
-  "sourcesFailed": 33,
-  "liveItems": 213,
+  "sourcesOk": 19,
+  "sourcesFailed": 32,
+  "liveItems": 216,
   "archiveItems": 323,
   "snapshotRetained": false,
   "concurrency": 4,
@@ -14,340 +14,339 @@
       "source": "UPSC — Active Examinations",
       "ok": false,
       "found": 0,
-      "durationMs": 522,
+      "durationMs": 660,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Forthcoming Examinations",
       "ok": false,
       "found": 0,
-      "durationMs": 466,
+      "durationMs": 629,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Examination Notifications",
       "ok": false,
       "found": 0,
-      "durationMs": 450,
+      "durationMs": 623,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UPSC — Official Home",
       "ok": false,
       "found": 0,
-      "durationMs": 456,
+      "durationMs": 629,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Indian Air Force — AFCAT",
       "ok": false,
       "found": 0,
-      "durationMs": 1174,
+      "durationMs": 1402,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Indian Army — Join Indian Army",
       "ok": false,
       "found": 0,
-      "durationMs": 31519,
+      "durationMs": 31843,
       "error": "fetch failed"
     },
     {
       "source": "Indian Navy — Join Indian Navy",
       "ok": false,
       "found": 0,
-      "durationMs": 31514,
+      "durationMs": 31840,
       "error": "fetch failed"
     },
     {
       "source": "Agniveervayu",
       "ok": false,
       "found": 0,
-      "durationMs": 2781,
+      "durationMs": 13592,
       "error": "fetch failed"
     },
     {
       "source": "BSF Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 989,
+      "durationMs": 1261,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "CRPF Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 13297,
+      "durationMs": 14543,
       "error": "fetch failed"
     },
     {
       "source": "SSC — Official Notice Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31719,
+      "durationMs": 31733,
       "error": "fetch failed"
     },
     {
       "source": "Railway Recruitment Boards — Employment Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 31537,
+      "durationMs": 31622,
       "error": "fetch failed"
     },
     {
       "source": "IBPS — CRP Updates",
       "ok": true,
-      "found": 17,
-      "durationMs": 2019
+      "found": 20,
+      "durationMs": 2061
     },
     {
       "source": "SBI — Current Openings",
       "ok": false,
       "found": 0,
-      "durationMs": 1707,
-      "error": "fetch failed"
+      "durationMs": 2146,
+      "error": "HTTP 404 Not Found"
     },
     {
       "source": "CTET — Official Documents",
       "ok": true,
       "found": 5,
-      "durationMs": 2004
+      "durationMs": 2298
     },
     {
       "source": "KVS — Recruitment Notices",
       "ok": true,
       "found": 0,
-      "durationMs": 3493
+      "durationMs": 4178
     },
     {
       "source": "BPSC — Official Notices",
       "ok": true,
       "found": 20,
-      "durationMs": 1917
+      "durationMs": 1974
     },
     {
       "source": "UPPSC — Official Notices",
       "ok": true,
       "found": 1,
-      "durationMs": 2143
+      "durationMs": 2250
     },
     {
       "source": "ISRO — Current Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 1332
+      "durationMs": 336
     },
     {
       "source": "DRDO — Vacancies",
       "ok": false,
       "found": 0,
-      "durationMs": 2143,
+      "durationMs": 2529,
       "error": "fetch failed"
     },
     {
       "source": "NTA — Official Exam Directory",
       "ok": false,
       "found": 0,
-      "durationMs": 2790,
+      "durationMs": 4118,
       "error": "fetch failed"
     },
     {
       "source": "JEE Main — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 386,
+      "durationMs": 648,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "NEET UG — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 595,
+      "durationMs": 623,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "UGC NET — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 364,
+      "durationMs": 344,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "CSBC Bihar — Police Recruitment",
       "ok": true,
       "found": 43,
-      "durationMs": 1350
+      "durationMs": 1655
     },
     {
       "source": "BPSSC Bihar — Police Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 3633,
+      "durationMs": 4153,
       "error": "fetch failed"
     },
     {
       "source": "UPPRPB — Police Recruitment",
       "ok": true,
       "found": 0,
-      "durationMs": 1940
+      "durationMs": 2385
     },
     {
       "source": "UPSC — Recruitment Advertisements",
       "ok": false,
       "found": 0,
-      "durationMs": 373,
+      "durationMs": 729,
       "error": "HTTP 403 Forbidden"
     },
     {
       "source": "Territorial Army — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 932,
+      "durationMs": 1022,
       "error": "fetch failed"
     },
     {
       "source": "CISF — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 31701,
+      "durationMs": 31876,
       "error": "fetch failed"
     },
     {
       "source": "ITBP — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 31858,
+      "durationMs": 31715,
       "error": "fetch failed"
     },
     {
       "source": "SSB — Recruitment Portal",
       "ok": true,
       "found": 2,
-      "durationMs": 1754
+      "durationMs": 1888
     },
     {
       "source": "Assam Rifles — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 31899,
+      "durationMs": 31969,
       "error": "fetch failed"
     },
     {
       "source": "Indian Coast Guard — Recruitment Portal",
       "ok": false,
       "found": 0,
-      "durationMs": 1717,
+      "durationMs": 1716,
       "error": "fetch failed"
     },
     {
       "source": "Indian Coast Guard — Official Website",
       "ok": false,
       "found": 0,
-      "durationMs": 2778,
+      "durationMs": 3997,
       "error": "fetch failed"
     },
     {
       "source": "India Post — Vacancies",
       "ok": true,
       "found": 3,
-      "durationMs": 1443
+      "durationMs": 1802
     },
     {
       "source": "India Post — GDS Engagement",
       "ok": true,
       "found": 0,
-      "durationMs": 864
+      "durationMs": 729
     },
     {
       "source": "National Career Service — Government Job Directory",
       "ok": true,
       "found": 1,
-      "durationMs": 2870
+      "durationMs": 3484
     },
     {
       "source": "Haryana Staff Selection Commission — Advertisements",
-      "ok": false,
-      "found": 0,
-      "durationMs": 60903,
-      "error": "The operation was aborted due to timeout"
+      "ok": true,
+      "found": 1,
+      "durationMs": 1278
     },
     {
       "source": "Madhya Pradesh Employees Selection Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31980,
+      "durationMs": 31925,
       "error": "fetch failed"
     },
     {
       "source": "Rajasthan Staff Selection Board",
       "ok": false,
       "found": 0,
-      "durationMs": 31979,
+      "durationMs": 31975,
       "error": "fetch failed"
     },
     {
       "source": "UPSSSC — Official Recruitment",
       "ok": false,
       "found": 0,
-      "durationMs": 31981,
+      "durationMs": 31974,
       "error": "fetch failed"
     },
     {
       "source": "Bihar Staff Selection Commission",
       "ok": false,
       "found": 0,
-      "durationMs": 3557,
+      "durationMs": 4171,
       "error": "fetch failed"
     },
     {
       "source": "NIELIT — Recruitments",
       "ok": true,
       "found": 0,
-      "durationMs": 1102
+      "durationMs": 1151
     },
     {
       "source": "CSIR — Career Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 2784
+      "durationMs": 3594
     },
     {
       "source": "RRB Ajmer — Official Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 31978,
+      "durationMs": 31549,
       "error": "fetch failed"
     },
     {
       "source": "RBI — Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 2490
+      "durationMs": 1778
     },
     {
       "source": "NABARD — Career Notices",
       "ok": false,
       "found": 0,
-      "durationMs": 31591,
+      "durationMs": 31693,
       "error": "fetch failed"
     },
     {
       "source": "SEBI — Opportunities",
       "ok": true,
       "found": 0,
-      "durationMs": 2027
+      "durationMs": 2177
     },
     {
       "source": "JEE Advanced — Official Portal",
       "ok": true,
       "found": 0,
-      "durationMs": 109
+      "durationMs": 101
     },
     {
       "source": "Common Law Admission Test — Official Portal",
       "ok": true,
       "found": 0,
-      "durationMs": 744
+      "durationMs": 1574
     }
   ]
 }
